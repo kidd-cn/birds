@@ -1,0 +1,204 @@
+/**
+ * wx / Page / Component / App 测试桩。
+ *
+ * REPO_ROOT = path.resolve(__dirname, '../..')；参数 p 是相对仓库根目录的路径。
+ * 所有 capture 与 create 开头的导出行为以 tests/helpers/wx-mock.test.js 的断言为准。
+ */
+
+const path = require('path');
+
+const REPO_ROOT = path.resolve(__dirname, '../..');
+
+function deepClone(value) {
+  return structuredClone(value);
+}
+
+/**
+ * 把 setData 的补丁合并进 target，支持平铺键、'a.b' 嵌套路径与 'arr[0].k' 数组下标。
+ */
+function parsePath(key) {
+  const segments = [];
+  const pattern = /[^.[\]]+|\[(\d+)\]/g;
+  let match;
+  while ((match = pattern.exec(key)) !== null) {
+    segments.push(match[1] !== undefined ? Number.parseInt(match[1], 10) : match[0]);
+  }
+  return segments;
+}
+
+function applyPatch(target, patch) {
+  Object.keys(patch).forEach((key) => {
+    const value = patch[key];
+    const segments = parsePath(key);
+    let node = target;
+    for (let i = 0; i < segments.length - 1; i += 1) {
+      const segment = segments[i];
+      const nextIsIndex = typeof segments[i + 1] === 'number';
+      if (node[segment] === null || node[segment] === undefined) {
+        node[segment] = nextIsIndex ? [] : {};
+      }
+      node = node[segment];
+    }
+    node[segments[segments.length - 1]] = value;
+  });
+}
+
+/**
+ * 全新的 wx 桩。Storage 三个方法带实现（数据存放在 wx.__storage 这个 Map 里，
+ * 测试夹具可直接读写），其余均为 jest.fn()。
+ */
+function createWxMock() {
+  const storage = new Map();
+  return {
+    __storage: storage,
+    getStorageSync: jest.fn((key) => (storage.has(key) ? storage.get(key) : '')),
+    setStorageSync: jest.fn((key, value) => { storage.set(key, deepClone(value)); }),
+    removeStorageSync: jest.fn((key) => { storage.delete(key); }),
+    showToast: jest.fn(),
+    showModal: jest.fn(),
+    showLoading: jest.fn(),
+    hideLoading: jest.fn(),
+    navigateTo: jest.fn(),
+    redirectTo: jest.fn(),
+    navigateBack: jest.fn(),
+    setNavigationBarTitle: jest.fn(),
+    previewImage: jest.fn(),
+    openSetting: jest.fn(),
+    getWindowInfo: jest.fn(),
+    createSelectorQuery: jest.fn(),
+    canvasToTempFilePath: jest.fn(),
+    saveImageToPhotosAlbum: jest.fn(),
+    cloud: { init: jest.fn(), callFunction: jest.fn() }
+  };
+}
+
+/** jest.resetModules() + global.wx = createWxMock()，返回该 wx。 */
+function installWxMock() {
+  jest.resetModules();
+  const wx = createWxMock();
+  global.wx = wx;
+  return wx;
+}
+
+/** 按仓库根路径 require 一个模块（配合 installWxMock 的 resetModules 可拿到全新实例）。 */
+function loadModule(p) {
+  return require(path.resolve(REPO_ROOT, p));
+}
+
+/** 用捕获版全局构造器加载模块，返回传给该构造器的配置。 */
+function captureWith(apiName, p) {
+  jest.resetModules();
+  const hadWx = Object.prototype.hasOwnProperty.call(global, 'wx');
+  if (!hadWx) global.wx = createWxMock();
+  const hadGetApp = Object.prototype.hasOwnProperty.call(global, 'getApp');
+  if (!hadGetApp) global.getApp = () => ({ globalData: {} });
+  const hadApi = Object.prototype.hasOwnProperty.call(global, apiName);
+  const previousApi = global[apiName];
+  let captured;
+  global[apiName] = (config) => { captured = config; };
+  try {
+    require(path.resolve(REPO_ROOT, p));
+  } finally {
+    if (hadApi) global[apiName] = previousApi; else delete global[apiName];
+    if (!hadGetApp) delete global.getApp;
+    if (!hadWx) delete global.wx;
+  }
+  if (!captured) {
+    throw new Error(`capture${apiName}: 加载 ${p} 时没有调用 ${apiName}()`);
+  }
+  return captured;
+}
+
+/** 用捕获版 global.Page 加载页面模块，返回传给 Page() 的配置。 */
+function capturePage(p) {
+  return captureWith('Page', p);
+}
+
+/** 同 capturePage，针对 Component()。 */
+function captureComponent(p) {
+  return captureWith('Component', p);
+}
+
+/** 同 capturePage，针对 App()。 */
+function captureApp(p) {
+  return captureWith('App', p);
+}
+
+function makeSetData(instance) {
+  return jest.fn((patch, callback) => {
+    applyPatch(instance.data, patch);
+    if (typeof callback === 'function') callback();
+  });
+}
+
+/**
+ * 页面实例：data 深拷贝；绑定 config 上所有函数成员；setData 把补丁合并进 data
+ * 再执行回调；最后合并 overrides。
+ */
+function createPageInstance(config, overrides = {}) {
+  const instance = { data: deepClone(config.data || {}) };
+  Object.keys(config).forEach((key) => {
+    if (typeof config[key] === 'function') {
+      instance[key] = config[key].bind(instance);
+    }
+  });
+  instance.setData = makeSetData(instance);
+  Object.assign(instance, overrides);
+  return instance;
+}
+
+/**
+ * 组件实例：data = 属性默认值 + data；properties = 属性默认值；triggerEvent 为
+ * jest.fn()；绑定 methods 与 lifetimes（兼容顶层遗留生命周期写法）。
+ */
+function createComponentInstance(config) {
+  const defaults = {};
+  Object.keys(config.properties || {}).forEach((name) => {
+    const definition = config.properties[name];
+    defaults[name] = definition && typeof definition === 'object' && 'value' in definition
+      ? deepClone(definition.value)
+      : undefined;
+  });
+  const instance = {};
+  instance.data = Object.assign(deepClone(defaults), deepClone(config.data || {}));
+  instance.properties = Object.assign({}, defaults);
+  instance.triggerEvent = jest.fn();
+  instance.setData = makeSetData(instance);
+  ['methods', 'lifetimes'].forEach((group) => {
+    Object.keys(config[group] || {}).forEach((key) => {
+      if (typeof config[group][key] === 'function') {
+        instance[key] = config[group][key].bind(instance);
+      }
+    });
+  });
+  Object.keys(config).forEach((key) => {
+    if (typeof config[key] === 'function' && !(key in instance)) {
+      instance[key] = config[key].bind(instance);
+    }
+  });
+  return instance;
+}
+
+/** App 实例：globalData 深拷贝 + 绑定函数成员。 */
+function createAppInstance(config) {
+  const instance = { globalData: deepClone(config.globalData || {}) };
+  Object.keys(config).forEach((key) => {
+    if (typeof config[key] === 'function') {
+      instance[key] = config[key].bind(instance);
+    }
+  });
+  return instance;
+}
+
+module.exports = {
+  createWxMock,
+  installWxMock,
+  loadModule,
+  capturePage,
+  captureComponent,
+  captureApp,
+  createPageInstance,
+  createComponentInstance,
+  createAppInstance,
+  applyPatch
+};
