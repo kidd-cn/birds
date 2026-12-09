@@ -36,5 +36,6 @@ it('restartQuiz 与 onUnload 清理挂起的定时器', () => {
 it('进度文案在第 1 题显示 1/N，完成态显示 N/N', () => {
   const wxml = fs.readFileSync(path.resolve(__dirname, '../../../miniprogram/pages/activities/knowledge-quiz.wxml'), 'utf8');
   expect(wxml).toContain('{{quizCompleted ? questions.length : currentQuestion + 1}} / {{questions.length}}');
+  expect(wxml).toContain('percent="{{quizCompleted ? 100 : (currentQuestion / questions.length) * 100}}"');
   expect(wxml).not.toContain('>{{currentQuestion}} / {{questions.length}}<');
 });
