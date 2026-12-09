@@ -15,8 +15,9 @@ birds/
 │   └── utils/                    # 工具模块(birdData、积分、头像、徽章、学堂数据)
 │
 ├── tests/                        # Jest 测试
-│   ├── bird-knowledge-quiz.test.js
-│   └── utils/                    # 针对 miniprogram/utils/ 的单元测试与一次性验证脚本
+│   ├── utils/                    # 针对 miniprogram/utils/ 的单元测试
+│   ├── pages/ · components/      # 页面与组件测试
+│   └── helpers/                  # 微信运行时测试桩
 │
 ├── cloudfunctions/               # 微信云开发云函数
 │   ├── initBirdDatabase/
@@ -84,7 +85,7 @@ birds/
 npm test
 ```
 
-Jest 会运行 `tests/**/*.test.js`,目前包含 1 套根目录测试 + 6 套从 `miniprogram/utils/` 迁出的单元测试。已知有 3 个 pre-existing 失败用例(不阻塞本仓库使用,见 `openspec/changes/housekeeping-cleanup/tasks.md` 的基线说明)。
+Jest 会运行 `tests/**/*.test.js`：工具模块测试在 `tests/utils/`，页面与组件测试在 `tests/pages/`、`tests/components/`，测试桩在 `tests/helpers/`。提交前 `npm test` 必须全部通过。
 
 ## 云函数部署
 

@@ -1,126 +1,111 @@
-// Mock wx global with isolated storage
-const mockStorage = {};
-global.wx = {
-  getStorageSync: (key) => mockStorage[key] || null,
-  setStorageSync: (key, val) => { mockStorage[key] = val; }
-};
+const { installWxMock, loadModule } = require('../helpers/wx-mock');
 
-function clearStorage() { Object.keys(mockStorage).forEach(k => delete mockStorage[k]); }
+describe('avatar-system', () => {
+  let wx;
+  let ps;
+  let av;
 
-// Clear require cache
-delete require.cache[require.resolve('../../miniprogram/utils/avatar-system.js')];
-delete require.cache[require.resolve('../../miniprogram/utils/points-system.js')];
+  beforeEach(() => {
+    wx = installWxMock();
+    ps = loadModule('miniprogram/utils/points-system');
+    av = loadModule('miniprogram/utils/avatar-system');
+  });
 
-const ps = require('../../miniprogram/utils/points-system.js');
-const av = require('../../miniprogram/utils/avatar-system.js');
-const assert = require('assert');
+  test('首次 init 后拥有并装备默认头像 sparrow', () => {
+    av.init();
+    const all = av.getAllAvatars();
+    const sparrow = all.find(a => a.id === 'sparrow');
+    expect(sparrow).toBeTruthy();
+    expect(sparrow.owned).toBe(true);
+    expect(sparrow.equipped).toBe(true);
+    expect(av.getEquippedAvatar().id).toBe('sparrow');
+  });
 
-clearStorage();
-ps.reset();
-av.reset();
+  test('普通档位始终解锁，总获得积分不足 100 时稀有档位未解锁', () => {
+    ps.addPoints('setup', 50);
+    av.reset();
+    av.init();
+    const all = av.getAllAvatars();
+    const normalAvatars = all.filter(a => a.tier === 'normal');
+    expect(normalAvatars.every(a => a.unlocked === true)).toBe(true);
+    const rare = all.filter(a => a.tier === 'rare');
+    expect(rare[0].unlocked).toBe(false);
+  });
 
-// Test 1: 首次启动 init 后拥有 sparrow
-av.init();
-let all = av.getAllAvatars();
-const sparrow = all.find(a => a.id === 'sparrow');
-assert.ok(sparrow, 'sparrow should exist');
-assert.ok(sparrow.owned, 'sparrow should be owned by default');
-assert.strictEqual(sparrow.equipped, true, 'sparrow should be equipped by default');
+  test('总获得积分达到 100 时稀有档位解锁', () => {
+    ps.addPoints('setup', 50);
+    av.reset();
+    av.init();
+    ps.addPoints('more', 50);
+    expect(av.getAllAvatars().find(a => a.id === 'hoopoe').unlocked).toBe(true);
+  });
 
-// Test 2: getEquippedAvatar 默认是 sparrow
-let equipped = av.getEquippedAvatar();
-assert.strictEqual(equipped.id, 'sparrow');
+  test('积分足够时购买 pigeon 成功', () => {
+    ps.addPoints('setup', 50);
+    av.reset();
+    av.init();
+    ps.addPoints('more', 50);
+    ps.addPoints('more2', 200);
+    const r1 = av.purchaseAvatar('pigeon');
+    expect(r1.success).toBe(true);
+    expect(av.getAllAvatars().find(a => a.id === 'pigeon').owned).toBe(true);
+  });
 
-// Test 3: 档位解锁 - 普通默认全部可见
-all = av.getAllAvatars();
-const normalAvatars = all.filter(a => a.tier === 'normal');
-assert.ok(normalAvatars.every(a => a.unlocked === true), 'normal tier always unlocked');
+  test('档位未解锁时购买返回 tier_locked', () => {
+    ps.addPoints('low', 10);
+    av.reset();
+    av.init();
+    const r2 = av.purchaseAvatar('hoopoe');
+    expect(r2.success).toBe(false);
+    expect(r2.reason).toBe('tier_locked');
+  });
 
-const rareAvatars = all.filter(a => a.tier === 'rare');
-const epicAvatars = all.filter(a => a.tier === 'epic');
+  test('已拥有时购买返回 already_owned', () => {
+    ps.addPoints('enough', 500);
+    av.reset();
+    av.init();
+    av.purchaseAvatar('pigeon');
+    const r3 = av.purchaseAvatar('pigeon');
+    expect(r3.success).toBe(false);
+    expect(r3.reason).toBe('already_owned');
+  });
 
-// Test 4: 积分不足时稀有档位未解锁
-ps.reset();
-ps.addPoints('test:setup', 50); // totalEarned=50
-av.reset();
-av.init();
-all = av.getAllAvatars();
-const rare = all.filter(a => a.tier === 'rare');
-assert.strictEqual(rare[0].unlocked, false, 'rare should be locked when totalEarned<100');
+  test('装备已拥有的头像成功，装备未拥有的返回 not_owned', () => {
+    ps.addPoints('enough', 500);
+    av.reset();
+    av.init();
+    av.purchaseAvatar('pigeon');
+    const r4 = av.equipAvatar('pigeon');
+    expect(r4.success).toBe(true);
+    expect(av.getEquippedAvatar().id).toBe('pigeon');
+    av.reset();
+    av.init();
+    const r5 = av.equipAvatar('hoopoe');
+    expect(r5.success).toBe(false);
+    expect(r5.reason).toBe('not_owned');
+  });
 
-// Test 5: 积分达到 100 时稀有档位解锁
-ps.addPoints('test:more', 50); // totalEarned=100
-all = av.getAllAvatars();
-assert.strictEqual(all.find(a => a.id === 'hoopoe').unlocked, true, 'rare unlocked at 100');
+  test('总获得积分异常为 NaN 时 getAllAvatars 不崩溃', () => {
+    const originalGetTotalEarned = ps.getTotalEarned;
+    ps.getTotalEarned = () => NaN;
+    av.reset();
+    av.init();
+    expect(() => av.getAllAvatars()).not.toThrow();
+    expect(av.getAllAvatars().length).toBe(av.AVATARS.length);
+    ps.getTotalEarned = originalGetTotalEarned;
+  });
 
-// Test 6: purchaseAvatar 成功
-ps.addPoints('test:more2', 200); // totalEarned=300
-const r1 = av.purchaseAvatar('pigeon');
-assert.strictEqual(r1.success, true, `should purchase: ${r1.reason}`);
-assert.ok(av.getAllAvatars().find(a => a.id === 'pigeon').owned);
+  test('init 修复「已装备头像不在已拥有列表」的损坏状态', () => {
+    wx.__storage.set('avatar-system', { ownedAvatars: ['sparrow'], equippedAvatar: 'ghost' });
+    av.init();
+    expect(av.getEquippedAvatar().id).toBe('sparrow');
+  });
 
-// Test 7: purchaseAvatar 积分不足
-ps.reset();
-ps.addPoints('test:low', 10); // totalEarned=10
-av.reset();
-av.init();
-const r2 = av.purchaseAvatar('hoopoe'); // hoopoe locked
-assert.strictEqual(r2.success, false);
-assert.strictEqual(r2.reason, 'tier_locked');
-
-// Test 8: purchaseAvatar 已拥有
-ps.addPoints('test:enough', 500);
-av.reset();
-av.init();
-av.purchaseAvatar('pigeon');
-const r3 = av.purchaseAvatar('pigeon');
-assert.strictEqual(r3.success, false);
-assert.strictEqual(r3.reason, 'already_owned');
-
-// Test 9: equipAvatar 成功
-const r4 = av.equipAvatar('pigeon');
-assert.strictEqual(r4.success, true);
-assert.strictEqual(av.getEquippedAvatar().id, 'pigeon');
-
-// Test 10: equipAvatar 未拥有
-av.reset();
-av.init();
-const r5 = av.equipAvatar('hoopoe');
-assert.strictEqual(r5.success, false);
-assert.strictEqual(r5.reason, 'not_owned');
-
-// Test 11: getTotalEarned 返回 NaN 时 getAllAvatars 不应崩溃
-const originalGetTotalEarned = ps.getTotalEarned;
-ps.getTotalEarned = () => NaN;
-av.reset();
-av.init();
-assert.doesNotThrow(() => av.getAllAvatars(), 'getAllAvatars should not throw when totalEarned is NaN');
-const nanAll = av.getAllAvatars();
-assert.strictEqual(nanAll.length, av.AVATARS.length, 'should still return all avatars when totalEarned is NaN');
-ps.getTotalEarned = originalGetTotalEarned;
-
-// Test 12: init() 修复 equippedAvatar 不在 ownedAvatars 中的情况
-clearStorage();
-mockStorage['avatar-system'] = { ownedAvatars: ['sparrow'], equippedAvatar: 'ghost' };
-delete require.cache[require.resolve('../../miniprogram/utils/avatar-system.js')];
-const av2 = require('../../miniprogram/utils/avatar-system.js');
-av2.init();
-assert.strictEqual(
-  av2.getEquippedAvatar().id,
-  'sparrow',
-  'init() should repair equippedAvatar that is not in ownedAvatars'
-);
-
-// Test 13: load() 处理损坏的 ownedAvatars (非数组) - 回退到默认值
-clearStorage();
-mockStorage['avatar-system'] = { ownedAvatars: 'not-an-array', equippedAvatar: 'sparrow' };
-delete require.cache[require.resolve('../../miniprogram/utils/avatar-system.js')];
-const av3 = require('../../miniprogram/utils/avatar-system.js');
-av3.init();
-const corruptAll = av3.getAllAvatars();
-const sparrowAfterCorrupt = corruptAll.find(a => a.id === 'sparrow');
-assert.strictEqual(sparrowAfterCorrupt.owned, true, 'sparrow should be owned after corrupt array fallback');
-const ownedCount = corruptAll.filter(a => a.owned).length;
-assert.strictEqual(ownedCount, 1, 'only default avatar should be owned after corrupt ownedAvatars fallback');
-
-console.log('✓ All avatar-system tests passed');
+  test('ownedAvatars 不是数组时回退为只拥有默认头像', () => {
+    wx.__storage.set('avatar-system', { ownedAvatars: 'not-an-array', equippedAvatar: 'sparrow' });
+    av.init();
+    const corruptAll = av.getAllAvatars();
+    expect(corruptAll.find(a => a.id === 'sparrow').owned).toBe(true);
+    expect(corruptAll.filter(a => a.owned).length).toBe(1);
+  });
+});
