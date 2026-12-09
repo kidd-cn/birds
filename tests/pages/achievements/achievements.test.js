@@ -1,0 +1,81 @@
+const ORIGINAL_TZ = process.env.TZ; process.env.TZ = 'Asia/Shanghai';
+const fs = require('fs'), path = require('path');
+const { installWxMock, capturePage, createPageInstance, loadModule } = require('../../helpers/wx-mock');
+const REPO = path.resolve(__dirname, '../../..');
+let wx, page, ps;
+const canvasNode = () => {
+  const ctx = { fillStyle: '#000', font: '', textAlign: '', scale: jest.fn(), fillRect: jest.fn(), fillText: jest.fn(),
+    beginPath: jest.fn(), arc: jest.fn(), fill: jest.fn(), stroke: jest.fn() };
+  return { width: 375, height: 667, getContext: () => ctx };
+};
+const withCanvas = (saveBehavior) => installWxMock({
+  createSelectorQuery: () => {
+    const node = canvasNode();
+    return { select: () => ({ fields: () => ({ exec: (cb) => cb([{ node, width: 375, height: 667 }]) }) }) };
+  },
+  canvasToTempFilePath: jest.fn((o) => o.success({ tempFilePath: 'tmp://p.png' })),   // jest.fn 包装以便 toHaveBeenCalledWith
+  saveImageToPhotosAlbum: jest.fn(saveBehavior)
+});
+afterAll(() => { if (ORIGINAL_TZ === undefined) delete process.env.TZ; else process.env.TZ = ORIGINAL_TZ; });
+
+beforeEach(() => {
+  wx = withCanvas((o) => o.success({}));
+  page = buildPage();
+  // ps 必须在 buildPage() 之后加载：capturePage 内部会 resetModules，
+  // 先加载会拿到与页面所绑实例不同的另一份模块（同 index.test.js 的 config 约定）
+  ps = loadModule('miniprogram/utils/points-system');
+});
+function buildPage() { return createPageInstance(capturePage('miniprogram/pages/achievements/achievements')); }
+
+it('titleIcon 经 setData 计算且初始称号为学徒', () => {
+  page.onShow();
+  expect(page.data.titleIcon).toBe('🎓');
+  expect(page.data.titles[0]).toBe('观鸟学徒');
+});
+
+it('首次进入不发称号奖励', () => {
+  page.onShow();
+  expect(ps.getTotalEarned()).toBe(0);            // 学徒不发，也不写 previous-title
+  page.onShow();
+  expect(ps.getTotalEarned()).toBe(0);
+});
+
+it('completedLevels 达 4 时升至学者并发 50 分，再次 onShow 不重复', () => {
+  const schoolData = loadModule('miniprogram/utils/school-data');
+  ['eq-1', 'eq-2', 'eq-3', 'sf-1'].forEach(id => schoolData.completeLevel(id, 3));
+  const before = ps.getTotalEarned();
+  page.onShow();
+  expect(page.data.titles[0]).toBe('观鸟学者');
+  expect(ps.getTotalEarned()).toBe(before + 50);
+  const after = ps.getTotalEarned();
+  page.onShow();
+  expect(ps.getTotalEarned()).toBe(after);
+});
+
+it('海报编排：canvasToTempFilePath 收到 canvas，保存成功 toast', () => {
+  page.onShow();
+  page.generatePoster();
+  expect(wx.canvasToTempFilePath).toHaveBeenCalledWith(expect.objectContaining({ canvas: expect.any(Object) }));
+  expect(wx.saveImageToPhotosAlbum).toHaveBeenCalled();
+  expect(wx.showToast).toHaveBeenCalledWith(expect.objectContaining({ title: '海报已保存到相册' }));
+});
+
+it('保存被拒授权时弹窗并引导 openSetting', () => {
+  wx = withCanvas((o) => o.fail({ errMsg: 'saveImageToPhotosAlbum:fail auth deny' }));   // 重装 mock 后同步 wx 引用
+  page = buildPage();
+  page.onShow();
+  page.generatePoster();
+  expect(wx.showModal).toHaveBeenCalled();
+  expect(wx.openSetting).toHaveBeenCalled();
+});
+
+it('口径分离：学堂答对数与积分分开展示', () => {
+  const schoolData = loadModule('miniprogram/utils/school-data');
+  schoolData.completeLevel('eq-1', 3);
+  page.onShow();
+  expect(page.data.schoolCorrectTotal).toBe(3);
+  const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/achievements/achievements.wxml'), 'utf8');
+  expect(wxml).toContain('schoolCorrectTotal');
+  expect(wxml).not.toContain('createCanvasContext');
+  expect(wxml).toContain('type="2d"');
+});

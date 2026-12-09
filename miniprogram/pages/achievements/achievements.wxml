@@ -24,7 +24,7 @@
   <!-- 称号卡片 -->
   <view class="title-card">
     <view class="title-badge-large">
-      <text class="title-icon">{{getTitleIcon()}}</text>
+      <text class="title-icon">{{titleIcon}}</text>
     </view>
     <view class="title-details">
       <text class="user-title">{{titles[0]}}</text>
@@ -34,8 +34,8 @@
       </view>
     </view>
     <view class="score-section">
-      <text class="score-number-large">{{totalScore}}</text>
-      <text class="score-unit">积分</text>
+      <text class="score-number-large">{{schoolCorrectTotal}}</text>
+      <text class="score-unit">学堂答对题数</text>
     </view>
   </view>
 
@@ -61,10 +61,10 @@
       </view>
       <view class="stat-item">
         <view class="stat-ring">
-          <text class="stat-value">{{totalScore}}</text>
-          <text class="stat-max">+</text>
+          <text class="stat-value">{{schoolCorrectTotal}}</text>
+          <text class="stat-max">题</text>
         </view>
-        <text class="stat-label">累计积分</text>
+        <text class="stat-label">学堂答对</text>
       </view>
     </view>
 
@@ -111,10 +111,10 @@
       <text class="card-title">🌟 称号进度</text>
     </view>
     <view class="rank-list">
-      <view class="rank-item {{completedLevels >= 1 ? 'active' : ''}}">
+      <view class="rank-item active">
         <text class="rank-icon">🎓</text>
         <text class="rank-name">观鸟学徒</text>
-        <text class="rank-status">{{completedLevels >= 1 ? '✓' : ''}}</text>
+        <text class="rank-status">✓</text>
       </view>
       <view class="rank-item {{completedLevels >= 4 ? 'active' : ''}}">
         <text class="rank-icon">📚</text>
@@ -143,6 +143,6 @@
     <text>生成成就海报</text>
   </button>
 
-  <!-- 隐藏的 Canvas 用于生成海报 -->
-  <canvas canvas-id="poster-canvas" class="poster-canvas"></canvas>
+  <!-- 隐藏的 Canvas（2D）用于生成海报 -->
+  <canvas type="2d" id="poster-canvas" class="poster-canvas"></canvas>
 </view>

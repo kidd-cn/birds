@@ -5,15 +5,13 @@ Page({
   data: {
     badges: [],
     titles: [],
+    titleIcon: '🎓',
     totalScore: 0,
+    schoolCorrectTotal: 0,
     level: 1,
     completedLevels: 0,
     totalTopics: 4,
     totalBadges: 4
-  },
-
-  onLoad() {
-    this.loadAchievements();
   },
 
   onShow() {
@@ -33,38 +31,28 @@ Page({
 
     const badges = progress.badges.map(bid => badgeMap[bid] || { name: bid, icon: '🏅', desc: '' });
 
-    // 称号计算
-    let title = '观鸟学徒';
-    let level = 1;
-    const completedCount = progress.completedLevels.length;
-    if (completedCount >= 12) {
-      title = '观鸟大师';
-      level = 4;
-    } else if (completedCount >= 8) {
-      title = '观鸟专家';
-      level = 3;
-    } else if (completedCount >= 4) {
-      title = '观鸟学者';
-      level = 2;
-    }
+    // 称号计算（共用算法，见 school-data.getRankTitle）
+    const rank = schoolData.getRankTitle(progress.completedLevels.length);
 
     // 计算进度百分比
     const totalLevels = 12; // 4 topics * 3 levels
-    const progressPercent = Math.round((completedCount / totalLevels) * 100);
+    const progressPercent = Math.round((progress.completedLevels.length / totalLevels) * 100);
 
-    // 称号升级时奖励50积分（用 title 名作为 dedup key，自动幂等）
-    const previousTitle = wx.getStorageSync('previous-title');
-    if (previousTitle !== title) {
-      pointsSystem.addPoints(`title:${title}`, 50);
-      wx.setStorageSync('previous-title', title);
+    // 称号奖励：初始称号「观鸟学徒」不发分也不写 previous-title；
+    // 仅升级到更高称号且与 previous-title 不同时发 50 分（老用户已领过的靠 dedup key 幂等）
+    if (rank.title !== '观鸟学徒' && wx.getStorageSync('previous-title') !== rank.title) {
+      pointsSystem.addPoints(`title:${rank.title}`, 50);
+      wx.setStorageSync('previous-title', rank.title);
     }
 
     this.setData({
       badges,
-      titles: [title],
+      titles: [rank.title],
+      titleIcon: rank.icon,
       totalScore: progress.totalScore,
-      level,
-      completedLevels: completedCount,
+      schoolCorrectTotal: progress.totalScore,
+      level: rank.level,
+      completedLevels: progress.completedLevels.length,
       totalBadges: Object.keys(badgeMap).length,
       progressPercent,
       currentPoints: pointsSystem.getCurrentPoints(),
@@ -92,111 +80,110 @@ Page({
     // 显示加载中
     wx.showLoading({ title: '生成海报中...' });
 
-    // 获取屏幕尺寸
-    const windowInfo = wx.getWindowInfo();
-    const width = windowInfo.windowWidth;
-    const height = windowInfo.windowHeight;
+    const query = wx.createSelectorQuery();
+    query.select('#poster-canvas').fields({ node: true, size: true }).exec((res) => {
+      const { node } = res[0];
+      if (!node) { wx.showToast({ title: '生成失败', icon: 'none' }); return; }
+      const info = wx.getWindowInfo();
+      const dpr = (info && info.pixelRatio) || 2;
+      node.width = info.windowWidth * dpr;
+      node.height = info.windowHeight * 0.8 * dpr;
+      const ctx = node.getContext('2d');
+      ctx.scale(dpr, dpr);
+      this.drawPoster(ctx, info.windowWidth, info.windowHeight * 0.8);
+      wx.canvasToTempFilePath({
+        canvas: node,
+        success: (r) => this.savePoster(r.tempFilePath),
+        fail: () => { wx.hideLoading(); wx.showToast({ title: '生成失败', icon: 'none' }); }
+      });
+    });
+  },
 
-    // 创建离屏 canvas
-    const ctx = wx.createCanvasContext('poster-canvas');
+  drawPoster(ctx, w, h) {
+    // 背景
+    ctx.fillStyle = '#f0f8f4';
+    ctx.fillRect(0, 0, w, h);
 
-    // 绘制背景
-    ctx.setFillStyle('#f0f8f4');
-    ctx.fillRect(0, 0, width, height * 0.8);
+    // 标题栏
+    ctx.fillStyle = '#2e8b57';
+    ctx.fillRect(0, 0, w, 200);
 
-    // 绘制标题栏
-    ctx.setFillStyle('#2e8b57');
-    ctx.fillRect(0, 0, width, 200);
+    // 标题
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 40px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('🏆 我的成就', w / 2, 80);
 
-    // 绘制标题
-    ctx.setFillStyle('#fff');
-    ctx.setFontSize(40);
-    ctx.setTextAlign('center');
-    ctx.fillText('🏆 我的成就', width / 2, 80);
+    // 称号图标与名称
+    ctx.font = '60px sans-serif';
+    ctx.fillText(this.data.titleIcon, w / 2, 160);
 
-    // 绘制称号
-    ctx.setFillStyle('#fff');
-    ctx.setFontSize(60);
-    ctx.fillText(this.getTitleIcon(), width / 2, 160);
+    ctx.font = 'bold 36px sans-serif';
+    ctx.fillText(this.data.titles[0], w / 2, 240);
 
-    // 绘制称号文字
-    ctx.setFontSize(36);
-    ctx.fillText(this.data.titles[0], width / 2, 240);
+    // 统计信息
+    ctx.fillStyle = '#333';
+    ctx.font = '28px sans-serif';
+    ctx.fillText(`已完成 ${this.data.completedLevels} 关 | 获得 ${this.data.badges.length} 枚徽章`, w / 2, 300);
 
-    // 绘制统计信息
-    ctx.setFillStyle('#333');
-    ctx.setFontSize(28);
-    ctx.fillText(`已完成 ${this.data.completedLevels} 关 | 获得 ${this.data.badges.length} 枚徽章`, width / 2, 300);
-
-    // 绘制徽章区域
+    // 徽章区域
     const badgeStartX = 50;
     const badgeY = 380;
-    const badgeSpacing = (width - 100) / Math.max(this.data.badges.length, 1);
+    const badgeSpacing = (w - 100) / Math.max(this.data.badges.length, 1);
 
     this.data.badges.forEach((badge, index) => {
       const x = badgeStartX + index * badgeSpacing;
-      // 徽章圆形背景
-      ctx.setFillStyle('#ffc107');
+      // 徽章圆形底
+      ctx.fillStyle = '#ffc107';
       ctx.beginPath();
       ctx.arc(x + badgeSpacing / 2, badgeY, 50, 0, 2 * Math.PI);
       ctx.fill();
 
       // 徽章图标
-      ctx.setFontSize(50);
-      ctx.setTextAlign('center');
+      ctx.fillStyle = '#333';
+      ctx.font = '50px sans-serif';
       ctx.fillText(badge.icon, x + badgeSpacing / 2, badgeY + 15);
 
       // 徽章名称
-      ctx.setFillStyle('#333');
-      ctx.setFontSize(20);
+      ctx.font = '20px sans-serif';
       ctx.fillText(badge.name, x + badgeSpacing / 2, badgeY + 90);
     });
 
-    // 绘制积分
-    ctx.setFillStyle('#2e8b57');
-    ctx.setFontSize(32);
-    ctx.setTextAlign('center');
-    ctx.fillText(`总积分: ${this.data.totalScore}`, width / 2, 520);
+    // 总获得积分
+    ctx.fillStyle = '#2e8b57';
+    ctx.font = 'bold 32px sans-serif';
+    ctx.fillText(`总获得积分: ${this.data.totalEarned}`, w / 2, 520);
 
-    // 绘制底部提示
-    ctx.setFillStyle('#888');
-    ctx.setFontSize(22);
-    ctx.fillText('深圳观鸟记', width / 2, 580);
+    // 底部落款
+    ctx.fillStyle = '#888';
+    ctx.font = '22px sans-serif';
+    ctx.fillText('深圳观鸟记', w / 2, 580);
+  },
 
-    // 绘制到 canvas
-    ctx.draw();
-
-    // 转换图片
-    setTimeout(() => {
-      wx.canvasToTempFilePath({
-        canvasId: 'poster-canvas',
-        success: (res) => {
-          wx.hideLoading();
-          // 保存到相册
-          wx.saveImageToPhotosAlbum({
-            filePath: res.tempFilePath,
-            success: () => {
-              wx.showToast({
-                title: '海报已保存到相册',
-                icon: 'success'
-              });
-            },
-            fail: () => {
-              wx.showToast({
-                title: '保存失败，请授权',
-                icon: 'none'
-              });
-            }
+  savePoster(filePath) {
+    wx.hideLoading();
+    wx.saveImageToPhotosAlbum({
+      filePath,
+      success: () => {
+        wx.showToast({
+          title: '海报已保存到相册',
+          icon: 'success'
+        });
+      },
+      fail: (e) => {
+        if (/auth deny|authorize/i.test(e.errMsg)) {
+          wx.showModal({
+            title: '需要相册权限',
+            content: '请在设置中开启相册权限后重试',
+            success: () => wx.openSetting()
           });
-        },
-        fail: () => {
-          wx.hideLoading();
+        } else {
           wx.showToast({
-            title: '生成失败',
+            title: '保存失败',
             icon: 'none'
           });
         }
-      });
-    }, 500);
+      }
+    });
   }
 });

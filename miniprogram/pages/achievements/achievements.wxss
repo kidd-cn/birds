@@ -113,6 +113,7 @@
   font-size: 22rpx;
   color: #888;
   display: block;
+  white-space: nowrap;
 }
 
 /* 通用卡片样式 */
