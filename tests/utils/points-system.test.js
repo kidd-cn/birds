@@ -86,4 +86,17 @@ describe('points-system', () => {
     expect(typeof nonFnUnsub).toBe('function');
     expect(() => nonFnUnsub()).not.toThrow();
   });
+
+  test('旧存储缺 totalEarned 时按 currentPoints 兜底', () => {
+    wx.__storage.set('points-system', { currentPoints: 120, earnedKeys: {} });
+    const fresh = loadModule('miniprogram/utils/points-system');
+    expect(fresh.getTotalEarned()).toBe(120);
+  });
+
+  test('正常存储的 totalEarned 不被兜底抬高', () => {
+    wx.__storage.set('points-system', { totalEarned: 200, currentPoints: 50, earnedKeys: {} });
+    const fresh = loadModule('miniprogram/utils/points-system');
+    expect(fresh.getTotalEarned()).toBe(200);
+    expect(fresh.getCurrentPoints()).toBe(50);
+  });
 });

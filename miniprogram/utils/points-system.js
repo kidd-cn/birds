@@ -23,9 +23,10 @@ function load() {
   try {
     const stored = wx.getStorageSync(STORAGE_KEY);
     if (stored) {
+      const currentPoints = Number(stored.currentPoints) || 0;
       _state = {
-        totalEarned: stored.totalEarned || 0,
-        currentPoints: stored.currentPoints || 0,
+        totalEarned: Math.max(Number(stored.totalEarned) || 0, currentPoints),
+        currentPoints,
         earnedKeys: stored.earnedKeys || {}
       };
     } else {
