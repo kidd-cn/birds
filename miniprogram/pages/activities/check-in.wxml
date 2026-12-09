@@ -36,8 +36,8 @@
   <view class="tips-section">
     <text class="tips-title">签到奖励</text>
     <view class="tips-list">
-      <text class="tip-item">• 连续签到可获得徽章奖励</text>
-      <text class="tip-item">• 达成里程碑解锁特殊称号</text>
+      <text class="tip-item">• 每日签到 +10 积分</text>
+      <text class="tip-item">• 积分可在头像商店兑换专属鸟类头像</text>
       <text class="tip-item">• 培养观鸟好习惯</text>
     </view>
   </view>

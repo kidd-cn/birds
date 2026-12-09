@@ -1,6 +1,6 @@
 // pages/activities/check-in.js
-const schoolData = require('../../utils/school-data');
 const pointsSystem = require('../../utils/points-system');
+const { formatLocalDate, getRelativeLocalDate, getEffectiveStreak } = require('../../utils/date-utils');
 
 Page({
   data: {
@@ -16,15 +16,37 @@ Page({
     this.loadCheckInData();
   },
 
-  loadCheckInData() {
-    const checkInData = wx.getStorageSync('checkInData') || {
+  onShow() {
+    this.loadCheckInData();
+  },
+
+  /**
+   * 读取并校验 checkInData 存储；形状不对时返回默认值，不信任损坏数据。
+   */
+  readCheckInData() {
+    const stored = wx.getStorageSync('checkInData');
+    const valid = stored
+      && typeof stored === 'object'
+      && Array.isArray(stored.checkInDates)
+      && Number.isFinite(stored.totalCheckIns)
+      && Number.isFinite(stored.consecutiveDays);
+
+    if (valid) {
+      return stored;
+    }
+
+    return {
       lastCheckInDate: '',
       consecutiveDays: 0,
       totalCheckIns: 0,
       checkInDates: []
     };
+  },
 
-    const today = new Date().toISOString().split('T')[0];
+  loadCheckInData() {
+    const checkInData = this.readCheckInData();
+
+    const today = formatLocalDate();
     const todayCheckedIn = checkInData.checkInDates.includes(today);
 
     // 计算签到积分（每天签到得10积分）
@@ -32,7 +54,7 @@ Page({
 
     this.setData({
       todayCheckedIn: todayCheckedIn,
-      consecutiveDays: checkInData.consecutiveDays,
+      consecutiveDays: getEffectiveStreak(checkInData.lastCheckInDate, checkInData.consecutiveDays),
       totalCheckIns: checkInData.totalCheckIns,
       checkInPoints: checkInPoints
     });
@@ -41,7 +63,11 @@ Page({
   },
 
   checkIn() {
-    if (this.data.todayCheckedIn) {
+    const today = formatLocalDate();
+    const checkInData = this.readCheckInData();
+
+    // 以存储为准判断当天是否已签到，不依赖 this.data.todayCheckedIn
+    if (checkInData.checkInDates.includes(today)) {
       wx.showToast({
         title: '今天已签到',
         icon: 'none'
@@ -49,21 +75,9 @@ Page({
       return;
     }
 
-    const today = new Date().toISOString().split('T')[0];
-    let checkInData = wx.getStorageSync('checkInData') || {
-      lastCheckInDate: '',
-      consecutiveDays: 0,
-      totalCheckIns: 0,
-      checkInDates: []
-    };
-
-    const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
-    const yesterdayStr = yesterday.toISOString().split('T')[0];
-
-    if (checkInData.lastCheckInDate === yesterdayStr) {
+    if (checkInData.lastCheckInDate === getRelativeLocalDate(-1)) {
       checkInData.consecutiveDays += 1;
-    } else if (checkInData.lastCheckInDate !== today) {
+    } else {
       checkInData.consecutiveDays = 1;
     }
 
