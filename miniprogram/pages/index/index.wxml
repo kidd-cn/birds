@@ -41,6 +41,7 @@
     <view class="bird-image-container" bindtap="previewBirdImage">
       <image class="bird-image" src="{{currentBird.imageUrl || '/images/default-bird.jpg'}}" mode="aspectFit" binderror="onImageError"></image>
     </view>
+    <text class="photo-placeholder-hint" wx:if="{{currentBird.hasDistinctPhoto === false}}">暂无该鸟种实拍图</text>
 
     <view class="bird-info">
       <view class="bird-name">{{currentBird.species}}</view>
@@ -79,6 +80,12 @@
         </view>
       </view>
     </view>
+  </view>
+
+  <!-- 本地图片全屏预览弹层 -->
+  <view class="image-preview-overlay" wx:if="{{showImagePreview}}" bindtap="closeImagePreview">
+    <image class="image-preview-full" src="{{currentBird.imageUrl || '/images/default-bird.jpg'}}" mode="aspectFit"></image>
+    <text class="image-preview-caption">{{currentBird.commonName || currentBird.species}} · 点击关闭</text>
   </view>
 
   </view>

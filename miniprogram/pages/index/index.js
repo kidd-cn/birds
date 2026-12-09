@@ -1,5 +1,8 @@
 // pages/index/index.js
+const { isCloudEnabled } = require('../../utils/config');
+const { matchesSpot, findSpotByName } = require('../../utils/birdingSpots');
 const { realBirdObservations } = require('../../utils/birdData');
+const { DEFAULT_BIRD_IMAGE, normalizeBirdImageUrl } = require('../../utils/image-utils');
 
 Page({
   /**
@@ -16,12 +19,8 @@ Page({
     birdData: [],
     featuredSpots: [],
     showActivityPanel: false,
-    activityType: null,
-    gameDifficulty: 'medium',
-    gameBirds: [],
-    currentGameQuestion: 0,
-    score: 0,
-    gameStarted: false
+    selectedSpot: null,
+    showImagePreview: false
   },
 
   /**
@@ -34,207 +33,133 @@ Page({
       this.applyMapCenterFromSpot(selectedSpot);
     }
 
-    // 首先尝试从云端加载数据，如果失败则使用本地数据
     this.loadBirdData()
       .catch(error => {
-        console.warn('云端数据加载失败，使用本地数据:', error);
+        console.warn('数据加载失败，使用本地数据:', error);
         this.loadLocalBirdData();
       });
   },
 
   /**
-   * 加载鸟类数据
+   * 加载鸟类数据：本地优先，仅在显式开启云开发时才调用云函数
    */
   loadBirdData() {
-    return new Promise((resolve, reject) => {
-      // 检查是否有选中的观鸟点
-      const selectedSpot = wx.getStorageSync('selectedSpot');
+    if (!isCloudEnabled()) {
+      this.loadLocalBirdData();
+      return Promise.resolve(false);
+    }
 
-      if (selectedSpot) {
-        // 如果有选中的观鸟点，则获取该地点的特定数据
-        this.loadBirdDataBySpot(selectedSpot.name)
-          .then(success => {
-            if (success) {
-              resolve(true);
-            } else {
-              // 如果云端获取失败，使用本地数据
-              console.log('云端数据加载失败，使用本地数据');
-              this.loadLocalBirdData();
-              resolve(false);
-            }
-          })
-          .catch(error => {
-            console.error('云端数据加载失败，使用本地数据:', error);
-            this.loadLocalBirdData();
-            resolve(false);
-          });
-      } else {
-        // 否则获取深圳代表性观鸟点的数据
-        this.loadBirdDataFromCloud()
-          .then(success => {
-            if (success) {
-              resolve(true);
-            } else {
-              // 如果云端获取失败，使用本地数据
-              console.log('云端数据加载失败，使用本地数据');
-              this.loadLocalBirdData();
-              resolve(false);
-            }
-          })
-          .catch(error => {
-            console.error('云端数据加载失败，使用本地数据:', error);
-            this.loadLocalBirdData();
-            resolve(false);
-          });
-      }
-    });
+    // 检查是否有选中的观鸟点，决定走哪个云函数
+    const selectedSpot = wx.getStorageSync('selectedSpot');
+    const fromCloud = selectedSpot
+      ? this.loadBirdDataBySpot(selectedSpot.name)
+      : this.loadBirdDataFromCloud();
+
+    return fromCloud
+      .then(success => {
+        if (success) {
+          this._loadedSpotName = (selectedSpot && selectedSpot.name) || '';
+          return true;
+        }
+        console.warn('云端数据加载失败，使用本地数据');
+        this.loadLocalBirdData();
+        return false;
+      })
+      .catch(error => {
+        console.warn('云端数据加载失败，使用本地数据:', error);
+        this.loadLocalBirdData();
+        return false;
+      });
   },
 
   /**
    * 从云端加载指定观鸟点的鸟类数据
    */
   async loadBirdDataBySpot(spotName) {
-    try {
-      // 调用云函数获取特定观鸟点的鸟类观察数据
-      const result = await wx.cloud.callFunction({
-        name: 'getBirdDataBySpot',
-        data: {
-          spotName: spotName,
-          limit: 100
-        }
-      });
-
-      if (result.result.success) {
-        const birdData = result.result.data;
-
-        this.updateMapMarkers(birdData, {
-          selectedSpot: result.result.selectedSpot,
-          extra: { selectedSpot: result.result.selectedSpot }
-        });
-
-        const storedSpot = wx.getStorageSync('selectedSpot');
-        this.applyMapCenterFromSpot(storedSpot || result.result.selectedSpot);
-
-        return true;
+    // 调用云函数获取特定观鸟点的鸟类观察数据
+    const result = await wx.cloud.callFunction({
+      name: 'getBirdDataBySpot',
+      data: {
+        spotName: spotName,
+        limit: 100
       }
-    } catch (error) {
-      console.error('从云端加载指定观鸟点鸟类数据失败:', error);
-      // 抛出错误以便调用者可以处理
-      throw error;
+    });
+
+    if (!result.result.success) {
+      return false;
     }
+
+    this.updateMapMarkers(result.result.data, {
+      selectedSpot: result.result.selectedSpot,
+      extra: { selectedSpot: result.result.selectedSpot }
+    });
+
+    const storedSpot = wx.getStorageSync('selectedSpot');
+    this.applyMapCenterFromSpot(storedSpot || result.result.selectedSpot);
+
+    return true;
   },
 
   /**
    * 从云端加载代表性观鸟点的鸟类数据
    */
   async loadBirdDataFromCloud() {
-    try {
-      // 调用云函数获取深圳代表性观鸟点的鸟类观察数据
-      const result = await wx.cloud.callFunction({
-        name: 'getFeaturedBirdingSpots',
-        data: {
-          includeNearby: false,
-          limit: 100
-        }
-      });
-
-      if (result.result.success) {
-        const birdData = result.result.data;
-
-        this.updateMapMarkers(birdData, {
-          extra: { featuredSpots: result.result.spotsList }
-        });
-
-        return true;
+    // 调用云函数获取深圳代表性观鸟点的鸟类观察数据
+    const result = await wx.cloud.callFunction({
+      name: 'getFeaturedBirdingSpots',
+      data: {
+        includeNearby: false,
+        limit: 100
       }
-    } catch (error) {
-      console.error('从云端加载鸟类数据失败:', error);
-      // 抛出错误以便调用者可以处理
-      throw error;
+    });
+
+    if (!result.result.success) {
+      return false;
     }
+
+    this.updateMapMarkers(result.result.data, {
+      extra: { featuredSpots: result.result.spotsList }
+    });
+
+    return true;
   },
 
   /**
-   * 加载本地鸟类数据（备用）
+   * 加载本地鸟类数据
    */
   loadLocalBirdData() {
-    let birdData = require('../../utils/birdData').realBirdObservations;
+    let birdData = realBirdObservations;
     const selectedSpot = wx.getStorageSync('selectedSpot');
 
     if (selectedSpot && selectedSpot.name) {
-      const filtered = birdData.filter(bird =>
-        bird.locationName === selectedSpot.name ||
-        bird.locationName.includes(selectedSpot.name) ||
-        selectedSpot.name.includes(bird.locationName)
-      );
+      // URL 参数构造的 selectedSpot 只有 name/coordinates，先经统一数据源
+      // 解析出带 aliases 的观鸟点，别名（如「福田红树林自然保护区」）才能命中
+      const spotForFilter = findSpotByName(selectedSpot.name) || selectedSpot;
+      const filtered = birdData.filter(bird => matchesSpot(bird.locationName, spotForFilter));
       if (filtered.length > 0) {
         birdData = filtered;
+      } else {
+        // 该观鸟点暂无详细记录：提示后兜底展示全量列表，地图仍保持该点为中心
+        wx.showToast({
+          title: '该观鸟点暂无详细记录，已展示周边/全部记录',
+          icon: 'none'
+        });
       }
-      this.applyMapCenterFromSpot(selectedSpot);
     }
 
-    // 处理图片路径，确保使用正确的本地图片资源
-    birdData = birdData.map(bird => {
-      // 定义一个默认图片
-      const defaultImageUrl = '/images/Black_faced_spoonbill.jpeg';
+    // 无坐标时 applyMapCenterFromSpot 安全返回 false，不影响默认中心
+    this.applyMapCenterFromSpot(selectedSpot);
 
-      // 检查图片路径并进行标准化处理
-      let correctedImageUrl = bird.imageUrl;
+    // 图片路径统一交由 normalizeBirdImageUrl 校验并回退默认图
+    birdData = birdData.map(bird => ({
+      ...bird,
+      imageUrl: normalizeBirdImageUrl(bird.imageUrl)
+    }));
 
-      // 确保图片路径正确
-      if (!correctedImageUrl || correctedImageUrl.trim() === '') {
-        correctedImageUrl = defaultImageUrl;
-      } else if (!correctedImageUrl.startsWith('/')) {
-        // 如果不是绝对路径，添加绝对路径前缀
-        correctedImageUrl = '/' + correctedImageUrl.replace('//', '/');
-      }
-
-      // 验证图片路径是否指向存在的文件
-      if (!this.isValidImagePath(correctedImageUrl)) {
-        correctedImageUrl = defaultImageUrl;
-      }
-
-      return {
-        ...bird,
-        imageUrl: correctedImageUrl
-      };
+    this.updateMapMarkers(birdData, {
+      extra: { selectedSpot: selectedSpot || null }
     });
-
-    this.updateMapMarkers(birdData);
-  },
-
-  /**
-   * 验证图片路径是否有效
-   */
-  isValidImagePath(imagePath) {
-    // 检查是否为网络图片
-    if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
-      return true;
-    }
-
-    // 检查是否为本地路径
-    if (imagePath && imagePath.startsWith('/')) {
-      // 对于应用内置的本地图片，直接假设它们存在
-      // 通常在微信小程序中，静态资源路径是可靠的
-      // 只有当路径以 /images/ 开头时才认为有效
-      if (imagePath.startsWith('/images/') || imagePath.startsWith('/assets/')) {
-        // 验证路径是否包含有效的图片扩展名
-        const validExtensions = ['', '', '.png', '.gif', '.bmp', '.webp'];
-        return validExtensions.some(ext => imagePath.toLowerCase().endsWith(ext));
-      }
-
-      // 对于其他路径仍进行文件系统检查
-      const relativePath = '.' + imagePath;
-      try {
-        const fs = wx.getFileSystemManager();
-        fs.accessSync(relativePath);
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    return false;
+    this._loadedSpotName = (selectedSpot && selectedSpot.name) || '';
   },
 
   /**
@@ -280,15 +205,30 @@ Page({
     }
   },
 
+  /**
+   * 从页面参数解析选中的观鸟点；参数无效时退回本地存储
+   */
   resolveSelectedSpot(options = {}) {
     if (options.latitude && options.longitude) {
-      return {
-        name: options.spotName ? decodeURIComponent(options.spotName) : '',
-        coordinates: {
-          latitude: Number(options.latitude),
-          longitude: Number(options.longitude)
+      const latitude = Number(options.latitude);
+      const longitude = Number(options.longitude);
+      if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
+        let name = options.spotName || '';
+        if (name) {
+          try {
+            name = decodeURIComponent(name);
+          } catch (error) {
+            // 畸形百分号编码（如 '%E0%A4%A'）解码失败时保留原串
+          }
         }
-      };
+        return {
+          name: name,
+          coordinates: {
+            latitude: latitude,
+            longitude: longitude
+          }
+        };
+      }
     }
 
     return wx.getStorageSync('selectedSpot') || null;
@@ -375,16 +315,17 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-    // 页面显示时检查是否有选中的观鸟点，如果有则重新加载数据
     const selectedSpot = wx.getStorageSync('selectedSpot');
-    if (selectedSpot &&
-        (!this.data.selectedSpot || this.data.selectedSpot.name !== selectedSpot.name)) {
+    const spotName = (selectedSpot && selectedSpot.name) || '';
+
+    // onLoad 已加载且观鸟点未变化时跳过，避免 onLoad+onShow 双份加载
+    if (this._loadedSpotName !== undefined && spotName !== this._loadedSpotName) {
       this.applyMapCenterFromSpot(selectedSpot);
 
       // 重新加载数据以反映所选观鸟点
       this.loadBirdData()
         .catch(error => {
-          console.warn('云端数据加载失败，使用本地数据:', error);
+          console.warn('数据加载失败，使用本地数据:', error);
           this.loadLocalBirdData();
         });
     }
@@ -482,172 +423,42 @@ Page({
   },
 
   /**
-   * 选择活动类型
-   */
-  selectActivity(e) {
-    const activityType = e.currentTarget.dataset.activity;
-    if (!activityType) {
-      console.error('No activity type provided');
-      return;
-    }
-
-    // Validate activity type
-    const validActivities = ['identification-game', 'knowledge-quiz', 'check-in'];
-    if (!validActivities.includes(activityType)) {
-      console.error(`Invalid activity type: ${activityType}`);
-      return;
-    }
-
-    this.setData({
-      activityType: activityType,
-      showActivityPanel: false // Close panel after selection
-    });
-  },
-
-  /**
-   * 设置游戏难度
-   */
-  setGameDifficulty(e) {
-    const difficulty = e.currentTarget.dataset.difficulty;
-    if (!difficulty) {
-      console.error('No difficulty level provided');
-      return;
-    }
-
-    // Validate difficulty level
-    const validDifficulties = ['easy', 'medium', 'hard'];
-    if (!validDifficulties.includes(difficulty)) {
-      console.error(`Invalid difficulty level: ${difficulty}`);
-      return;
-    }
-
-    this.setData({
-      gameDifficulty: difficulty
-    });
-  },
-
-  /**
-   * 开始识别游戏
-   */
-  startIdentificationGame() {
-    if (!this.data.birdData || this.data.birdData.length === 0) {
-      wx.showToast({
-        title: '暂无鸟类数据',
-        icon: 'none'
-      });
-      return;
-    }
-
-    // Prepare game data based on difficulty
-    let availableBirds = [...this.data.birdData];
-
-    // Apply difficulty filters
-    switch(this.data.gameDifficulty) {
-      case 'easy':
-        // Easy mode: use common birds with good images
-        availableBirds = availableBirds.filter(bird =>
-          bird.confidence && bird.confidence > 0.7
-        );
-        break;
-      case 'hard':
-        // Hard mode: use birds that are harder to identify
-        availableBirds = availableBirds.filter(bird =>
-          bird.similarSpecies && bird.similarSpecies.length > 0
-        );
-        break;
-      case 'medium':
-      default:
-        // Medium mode: use all available birds
-        break;
-    }
-
-    // Ensure we have at least 3 birds for the game
-    if (availableBirds.length < 3) {
-      availableBirds = [...this.data.birdData];
-    }
-
-    // Limit to 10 birds maximum for performance
-    if (availableBirds.length > 10) {
-      availableBirds = availableBirds.slice(0, 10);
-    }
-
-    this.setData({
-      activityType: 'identification-game',
-      gameBirds: availableBirds,
-      currentGameQuestion: 0,
-      score: 0,
-      gameStarted: true,
-      showActivityPanel: false
-    });
-
-    wx.navigateTo({
-      url: `/pages/activities/identification-game?difficulty=${this.data.gameDifficulty}`
-    });
-  },
-
-  /**
-   * 开始知识问答
-   */
-  startKnowledgeQuiz() {
-    if (!this.data.birdData || this.data.birdData.length === 0) {
-      wx.showToast({
-        title: '暂无鸟类数据',
-        icon: 'none'
-      });
-      return;
-    }
-
-    this.setData({
-      activityType: 'knowledge-quiz',
-      showActivityPanel: false
-    });
-
-    wx.navigateTo({
-      url: `/pages/activities/knowledge-quiz?difficulty=${this.data.gameDifficulty}`
-    });
-  },
-
-  /**
-   * 开始打卡活动
-   */
-  startCheckInActivity() {
-    this.setData({
-      activityType: 'check-in',
-      showActivityPanel: false
-    });
-
-    wx.navigateTo({
-      url: '/pages/activities/check-in'
-    });
-  },
-
-  /**
-   * 预览鸟类图片
+   * 预览鸟类图片：外链走 wx.previewImage，本地包内路径用内置全屏弹层
+   * （真机上 wx.previewImage 对包内路径不可靠）
    */
   previewBirdImage() {
-    if (this.data.currentBird && this.data.currentBird.imageUrl) {
+    const currentBird = this.data.currentBird;
+    if (!currentBird || !currentBird.imageUrl) return;
+
+    if (/^https?:\/\//i.test(currentBird.imageUrl)) {
       wx.previewImage({
-        urls: [this.data.currentBird.imageUrl],
-        current: this.data.currentBird.imageUrl
+        urls: [currentBird.imageUrl],
+        current: currentBird.imageUrl
+      });
+      return;
+    }
+
+    this.setData({ showImagePreview: true });
+  },
+
+  /**
+   * 关闭本地图片全屏预览弹层
+   */
+  closeImagePreview() {
+    this.setData({ showImagePreview: false });
+  },
+
+  /**
+   * 图片加载错误处理：回退默认图（仅回退一次，避免死循环）
+   */
+  onImageError() {
+    const currentBird = this.data.currentBird;
+    if (currentBird && currentBird.imageUrl
+        && currentBird.imageUrl !== DEFAULT_BIRD_IMAGE) {
+      this.setData({
+        'currentBird.imageUrl': DEFAULT_BIRD_IMAGE
       });
     }
-  },
-
-  /**
-   * 图片加载错误处理
-   */
-  onImageError(e) {
-    console.error('图片加载失败:', e);
-    // 这里可以设置一个默认图片，但因为我们已经在WXML中使用了默认图片，所以这里主要是记录错误
-  },
-
-  /**
-   * 跳转到观鸟学堂
-   */
-  goToSchool() {
-    wx.navigateTo({
-      url: '/pages/birding-school/school-home/school-home'
-    });
   },
 
   /**
