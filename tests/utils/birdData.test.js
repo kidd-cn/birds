@@ -1,0 +1,57 @@
+const fs = require('fs'), path = require('path');
+const { installWxMock, loadModule } = require('../helpers/wx-mock');
+const REPO_ROOT = path.resolve(__dirname, '../..');
+let imageUtils, birdData, spots;
+beforeEach(() => {
+  installWxMock();
+  imageUtils = loadModule('miniprogram/utils/image-utils');
+  birdData = loadModule('miniprogram/utils/birdData');
+  spots = loadModule('miniprogram/utils/birdingSpots');
+});
+
+it('normalizeBirdImageUrl：接受合法本地图与外链，拒绝 WebP 和非法路径', () => {
+  const fallback = '/images/default-bird.jpg';
+  expect(imageUtils.DEFAULT_BIRD_IMAGE).toBe(fallback);
+  expect(imageUtils.normalizeBirdImageUrl('/images/alba.jpg')).toBe('/images/alba.jpg');
+  expect(imageUtils.normalizeBirdImageUrl('/images/Black_faced_spoonbill.JPEG')).toBe('/images/Black_faced_spoonbill.JPEG');
+  expect(imageUtils.normalizeBirdImageUrl('images/alba.jpg')).toBe('/images/alba.jpg');    // 无前导斜杠时自动补齐
+  expect(imageUtils.normalizeBirdImageUrl('https://example.com/a.jpg')).toBe('https://example.com/a.jpg');
+  ['', null, '/images/a.' + 'webp', '/images/no-ext', '/images/../app.js', '/other/a.jpg'].forEach(bad => {
+    expect(imageUtils.normalizeBirdImageUrl(bad)).toBe(fallback);
+  });
+});
+
+it('所有观察记录的图片路径合法、无 WebP、磁盘文件存在', () => {
+  expect(birdData.realBirdObservations.length).toBe(10);
+  birdData.realBirdObservations.forEach(bird => {
+    expect(imageUtils.normalizeBirdImageUrl(bird.imageUrl)).toBe(bird.imageUrl);
+    expect(bird.imageUrl).not.toMatch(/webp/i);
+    expect(fs.existsSync(path.join(REPO_ROOT, 'miniprogram', bird.imageUrl))).toBe(true);
+  });
+  expect(fs.existsSync(path.join(REPO_ROOT, 'miniprogram/images/Hua_Mei.jpeg'))).toBe(false);
+});
+
+it('画眉简介已修正，并标记为无独立实拍图', () => {
+  const huamei = birdData.realBirdObservations.find(b => b.id === 9);
+  expect(huamei.species).toBe('画眉');
+  expect(huamei.description).not.toContain('凤凰山');
+  expect(huamei.description).not.toContain('宝安区');
+  expect(huamei.imageUrl).toBe('/images/default-bird.jpg');
+  expect(huamei.hasDistinctPhoto).toBe(false);
+});
+
+it('6 个推荐观鸟点各自至少匹配到一条观察记录', () => {
+  spots.SHENZHEN_BIRDING_SPOTS.forEach(spot => {
+    const matched = birdData.realBirdObservations.filter(b => spots.matchesSpot(b.locationName, spot));
+    expect({ spot: spot.name, count: matched.length }).toEqual({ spot: spot.name, count: expect.any(Number) });
+    expect(matched.length).toBeGreaterThan(0);
+  });
+});
+
+it('getIdentifiableBirds 返回 8 种各具独立实拍图的去重鸟类', () => {
+  const pool = birdData.getIdentifiableBirds();
+  expect(pool.length).toBe(8);
+  expect(new Set(pool.map(b => b.species)).size).toBe(8);
+  expect(new Set(pool.map(b => b.imageUrl)).size).toBe(8);
+  expect(pool.find(b => b.species === '画眉')).toBeUndefined();
+});

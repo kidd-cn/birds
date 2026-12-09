@@ -167,11 +167,47 @@ const realBirdObservations = [
     time: "07:00",
     habitat: "山林",
     season: "春季",
-    description: "深圳西部重要的山林鸟类栖息地，宝安区标志性自然景区，素有'凤山福水福盈地'美誉。以林鸟和猛禽为主，常见画眉、白头鹎、红耳鹎、珠颈斑鸠、八哥、乌鸫等留鸟；迁徙季可见凤头蜂鹰、赤腹鹰、松雀鹰等猛禽过境。海拔376米，植被覆盖率高，拥有凤凰古庙人文景观与自然生态结合，山涧溪流和荔枝林为鸟类提供多样生境。",
-    imageUrl: "/images/Hua_Mei.jpeg",
+    description: "中型林鸟，体羽棕褐色，最具辨识度的特征是白色眼圈并向后延伸成白色眉纹。善鸣，声音洪亮婉转，多栖息于山地灌丛与次生林中，在深圳山林公园常见。",
+    imageUrl: "/images/default-bird.jpg",
+    hasDistinctPhoto: false,
     observer: "凤凰山森林公园管理员",
     confidence: 0.93
+  },
+  {
+    id: 10,
+    species: "苍鹭",
+    scientificName: "Ardea cinerea",
+    commonName: "苍鹭",
+    location: {
+      latitude: 22.539000,
+      longitude: 114.103000
+    },
+    locationName: "东湖公园",
+    date: "2026-05-20",
+    time: "07:15",
+    habitat: "城市湖泊湿地",
+    season: "冬季及春秋",
+    description: "大型涉禽，常在东湖公园湖岸浅水区与芦苇湿地边静立守候，捕食鱼虾与水生小动物。",
+    imageUrl: "/images/Ardea_cinerea.jpg",
+    observer: "深圳观鸟爱好者",
+    confidence: 0.90
   }
 ];
 
-module.exports = { realBirdObservations };
+/**
+ * 返回「有独立实拍图且可辨识」的鸟类记录：
+ * 过滤 hasDistinctPhoto === false 的条目，并按 species 首次出现去重；
+ * 每个元素做浅拷贝，修改返回结果不影响源数据。
+ */
+function getIdentifiableBirds() {
+  const seenSpecies = new Set();
+  const identifiable = [];
+  realBirdObservations.forEach((bird) => {
+    if (bird.hasDistinctPhoto === false || seenSpecies.has(bird.species)) return;
+    seenSpecies.add(bird.species);
+    identifiable.push(Object.assign({}, bird));
+  });
+  return identifiable;
+}
+
+module.exports = { realBirdObservations, getIdentifiableBirds };
