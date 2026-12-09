@@ -1,4 +1,6 @@
 const { installWxMock, loadModule } = require('../helpers/wx-mock');
+const fs = require('fs'), path = require('path');
+const REPO_ROOT = path.resolve(__dirname, '../..');
 
 describe('avatar-system', () => {
   let wx;
@@ -107,5 +109,17 @@ describe('avatar-system', () => {
     const corruptAll = av.getAllAvatars();
     expect(corruptAll.find(a => a.id === 'sparrow').owned).toBe(true);
     expect(corruptAll.filter(a => a.owned).length).toBe(1);
+  });
+
+  it('13 个头像均指向 images/avatars/<id>.png 且文件存在', () => {
+    av.AVATARS.forEach(a => {
+      expect(a.image).toBe(`/images/avatars/${a.id}.png`);
+      expect(fs.existsSync(path.join(REPO_ROOT, 'miniprogram', a.image))).toBe(true);
+    });
+  });
+
+  it('getEquippedAvatar 返回 tierColor', () => {
+    av.reset(); av.init();
+    expect(av.getEquippedAvatar().tierColor).toBe('#4CAF50');   // sparrow 是 normal
   });
 });
