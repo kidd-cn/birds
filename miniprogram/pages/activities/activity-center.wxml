@@ -40,5 +40,14 @@
       </view>
       <view class="arrow">›</view>
     </view>
+
+    <view class="activity-item" bindtap="goToAchievements">
+      <view class="activity-icon">🏆</view>
+      <view class="activity-content">
+        <text class="activity-title">我的成就</text>
+        <text class="activity-desc">称号·徽章·成就海报</text>
+      </view>
+      <view class="arrow">›</view>
+    </view>
   </view>
 </view>

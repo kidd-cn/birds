@@ -48,5 +48,14 @@ Page({
     wx.navigateTo({
       url: '/pages/avatar-shop/avatar-shop'
     });
+  },
+
+  /**
+   * 跳转到我的成就页面
+   */
+  goToAchievements() {
+    wx.navigateTo({
+      url: '/pages/achievements/achievements'
+    });
   }
 });

@@ -1,4 +1,17 @@
 <view class="page-wrapper">
+  <!-- 用户状态条：头像 + 称号 + 积分（点击进头像商店，积分胶囊进成就） -->
+  <view class="user-status-bar" bindtap="goToAvatarShop">
+    <avatar-display size="small" show-border="{{true}}"></avatar-display>
+    <view class="status-text">
+      <text class="status-name">{{equippedAvatarName}}</text>
+      <text class="status-rank">{{rankIcon}} {{rankTitle}}</text>
+    </view>
+    <view class="status-points" catchtap="goToAchievements">
+      <text>🪙 {{currentPoints}}</text>
+      <text class="status-points-label">成就 ›</text>
+    </view>
+  </view>
+
   <!-- 顶部装饰 -->
   <view class="top-decoration">
     <view class="decoration-circle circle-1"></view>
@@ -39,7 +52,7 @@
         </view>
         <view class="feature-info">
           <text class="feature-title">推荐观鸟点</text>
-          <text class="feature-desc">5大代表性观鸟地点</text>
+          <text class="feature-desc">6大代表性观鸟地点</text>
         </view>
       </view>
       <view class="feature-arrow">›</view>
@@ -88,7 +101,7 @@
       </view>
       <view class="stat-divider"></view>
       <view class="stat-item">
-        <text class="stat-value">5</text>
+        <text class="stat-value">6</text>
         <text class="stat-label">重点区域</text>
       </view>
       <view class="stat-divider"></view>

@@ -50,6 +50,62 @@ page {
   right: 100rpx;
 }
 
+/* 用户状态条 */
+.user-status-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: #fff;
+  border-radius: 24rpx;
+  margin: 24rpx 24rpx 0;
+  padding: 20rpx 24rpx;
+  box-shadow: 0 4rpx 16px rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 1;
+}
+
+.status-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-left: 16rpx;
+}
+
+.status-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+
+.status-rank {
+  font-size: 22rpx;
+  color: #888;
+  margin-top: 4rpx;
+}
+
+/* 绿色积分胶囊（含成就入口） */
+.status-points {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: #2e8b57;
+  border-radius: 30rpx;
+  padding: 10rpx 22rpx;
+}
+
+.status-points text {
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.status-points .status-points-label {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 20rpx;
+  font-weight: normal;
+  margin-left: 10rpx;
+}
+
 /* 头部 */
 .header {
   padding: 60rpx 30rpx 40rpx;

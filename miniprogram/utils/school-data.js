@@ -773,6 +773,19 @@ function saveProgress(progress) {
   }
 }
 
+/**
+ * 按已完成关卡数计算观鸟称号（纯函数，不读存储，供多个页面共用）
+ * 阈值：>=12 大师 / >=8 专家 / >=4 学者 / 否则学徒
+ * @param {number} completedCount - 已完成关卡数
+ * @returns {{title: string, level: number, icon: string}} 称号信息
+ */
+function getRankTitle(completedCount) {
+  if (completedCount >= 12) return { title: '观鸟大师', level: 4, icon: '👑' };
+  if (completedCount >= 8) return { title: '观鸟专家', level: 3, icon: '🎖️' };
+  if (completedCount >= 4) return { title: '观鸟学者', level: 2, icon: '📚' };
+  return { title: '观鸟学徒', level: 1, icon: '🎓' };
+}
+
 // ============================================================================
 // EXPORTS
 // ============================================================================
@@ -789,5 +802,6 @@ module.exports = {
   calculateScore,
   completeLevel,
   getProgress,
-  saveProgress
+  saveProgress,
+  getRankTitle
 };

@@ -1,18 +1,59 @@
 // pages/navigation/navigation.js
+const pointsSystem = require('../../utils/points-system');
+const avatarSystem = require('../../utils/avatar-system');
+const schoolData = require('../../utils/school-data');
+
 Page({
 
   /**
    * 页面的初始数据
    */
   data: {
-
+    currentPoints: 0,
+    rankTitle: '',
+    rankIcon: '🎓',
+    equippedAvatarName: ''
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    // 订阅积分与头像变化，实时刷新首页状态条
+    this._unsub1 = pointsSystem.onChange(() => this.refreshStatusBar());
+    this._unsub2 = avatarSystem.onChange(() => this.refreshStatusBar());
+  },
 
+  /**
+   * 刷新顶部用户状态条（积分 / 称号 / 已装备头像昵称）
+   */
+  refreshStatusBar() {
+    const progress = schoolData.getProgress();
+    const rank = schoolData.getRankTitle(progress.completedLevels.length);
+    this.setData({
+      currentPoints: pointsSystem.getCurrentPoints(),
+      rankTitle: rank.title,
+      rankIcon: rank.icon,
+      equippedAvatarName: avatarSystem.getEquippedAvatar().name
+    });
+  },
+
+  /**
+   * 前往头像商店
+   */
+  goToAvatarShop() {
+    wx.navigateTo({
+      url: '/pages/avatar-shop/avatar-shop'
+    });
+  },
+
+  /**
+   * 前往我的成就页面
+   */
+  goToAchievements() {
+    wx.navigateTo({
+      url: '/pages/achievements/achievements'
+    });
   },
 
   /**
@@ -63,7 +104,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    this.refreshStatusBar();
   },
 
   /**
@@ -77,7 +118,8 @@ Page({
    * 生命周期函数--监听页面卸载
    */
   onUnload() {
-
+    if (this._unsub1) this._unsub1();
+    if (this._unsub2) this._unsub2();
   },
 
   /**
