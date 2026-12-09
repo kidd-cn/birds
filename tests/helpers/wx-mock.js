@@ -45,17 +45,24 @@ function applyPatch(target, patch) {
 
 /**
  * 全新的 wx 桩。Storage 三个方法带实现（数据存放在 wx.__storage 这个 Map 里，
- * 测试夹具可直接读写），其余均为 jest.fn()。
+ * 测试夹具可直接读写）；getWindowInfo 返回 375x667@2x，showModal 自动回调
+ * success({ confirm: true })，createSelectorQuery 返回链式桩并以 [null] 回调；
+ * 其余均为 jest.fn()。overrides 浅合并到默认桩之上，可覆盖同名 API。
  */
-function createWxMock() {
+function createWxMock(overrides = {}) {
   const storage = new Map();
-  return {
+  const query = {
+    select: () => query,
+    fields: () => query,
+    exec: (cb) => { if (cb) cb([null]); }
+  };
+  const mock = {
     __storage: storage,
     getStorageSync: jest.fn((key) => (storage.has(key) ? storage.get(key) : '')),
     setStorageSync: jest.fn((key, value) => { storage.set(key, deepClone(value)); }),
     removeStorageSync: jest.fn((key) => { storage.delete(key); }),
     showToast: jest.fn(),
-    showModal: jest.fn(),
+    showModal: jest.fn((options) => { if (options && options.success) options.success({ confirm: true }); }),
     showLoading: jest.fn(),
     hideLoading: jest.fn(),
     navigateTo: jest.fn(),
@@ -64,18 +71,19 @@ function createWxMock() {
     setNavigationBarTitle: jest.fn(),
     previewImage: jest.fn(),
     openSetting: jest.fn(),
-    getWindowInfo: jest.fn(),
-    createSelectorQuery: jest.fn(),
+    getWindowInfo: jest.fn(() => ({ windowWidth: 375, windowHeight: 667, pixelRatio: 2 })),
+    createSelectorQuery: jest.fn(() => query),
     canvasToTempFilePath: jest.fn(),
     saveImageToPhotosAlbum: jest.fn(),
     cloud: { init: jest.fn(), callFunction: jest.fn() }
   };
+  return Object.assign(mock, overrides);
 }
 
-/** jest.resetModules() + global.wx = createWxMock()，返回该 wx。 */
-function installWxMock() {
+/** jest.resetModules() + global.wx = createWxMock(overrides)，返回该 wx。 */
+function installWxMock(overrides = {}) {
   jest.resetModules();
-  const wx = createWxMock();
+  const wx = createWxMock(overrides);
   global.wx = wx;
   return wx;
 }

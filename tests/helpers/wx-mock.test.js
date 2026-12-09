@@ -38,3 +38,31 @@ it('createComponentInstance：属性默认值进 data，triggerEvent 可断言',
   component.tap();
   expect(component.data.list[0].id).toBe('x'); expect(component.triggerEvent).toHaveBeenCalledWith('close');
 });
+
+it('getWindowInfo 默认给 375x667@2x，showModal 自动成功', () => {
+  const wx = createWxMock();
+  expect(wx.getWindowInfo()).toEqual({ windowWidth: 375, windowHeight: 667, pixelRatio: 2 });
+  let confirmed = null;
+  wx.showModal({ success: (res) => { confirmed = res; } });
+  expect(confirmed).toEqual({ confirm: true });
+});
+
+it('createSelectorQuery 默认链式调用并以 [null] 回调', () => {
+  const wx = createWxMock();
+  let received;
+  wx.createSelectorQuery().select('#a').fields({ node: true }).exec((res) => { received = res; });
+  expect(received).toEqual([null]);
+});
+
+it('overrides 覆盖同名 API 且不影响其他默认', () => {
+  const fakeNode = { getContext: () => ({}) };
+  const wx = createWxMock({
+    createSelectorQuery: () => ({ select: () => ({ fields: () => ({ exec: (cb) => cb([{ node: fakeNode }]) }) }) }),
+    canvasToTempFilePath: (opts) => opts.success({ tempFilePath: 'tmp://poster.png' })
+  });
+  let node; let filePath;
+  wx.createSelectorQuery().select('#p').fields({ node: true, size: true }).exec((res) => { node = res[0].node; });
+  wx.canvasToTempFilePath({ canvas: node, success: (res) => { filePath = res.tempFilePath; } });
+  expect(node).toBe(fakeNode); expect(filePath).toBe('tmp://poster.png');
+  expect(wx.showToast).toBeDefined();
+});
