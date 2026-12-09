@@ -1189,7 +1189,9 @@ const fs = require('fs'), path = require('path');
 const { installWxMock, capturePage, createPageInstance, loadModule } = require('../../helpers/wx-mock');
 let wx, page, config;
 const buildPage = () => createPageInstance(capturePage('miniprogram/pages/index/index'));
-beforeEach(() => { wx = installWxMock(); config = loadModule('miniprogram/utils/config'); page = buildPage(); });
+// config 必须在 buildPage() 之后加载：capturePage 内部会 resetModules，
+// 先加载 config 会拿到与 index.js 所绑实例不同的另一份模块
+beforeEach(() => { wx = installWxMock(); page = buildPage(); config = loadModule('miniprogram/utils/config'); });
 
 it('本地模式下跳过云函数，不重复加载（onLoad 后紧跟 onShow）', () => {
   const spy = jest.spyOn(page, 'loadLocalBirdData');

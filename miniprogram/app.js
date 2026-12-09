@@ -1,4 +1,6 @@
 // app.js
+const { isCloudEnabled, getCloudEnvId } = require('./utils/config');
+
 App({
   onLaunch() {
     // 小程序启动时的初始化逻辑
@@ -10,14 +12,10 @@ App({
     avatarSystem.init();
 
     // 初始化云开发
-    if (!wx.cloud) {
-      console.error('小程序基础库版本过低，暂不支持云开发');
+    if (isCloudEnabled() && wx.cloud) {
+      wx.cloud.init({ env: getCloudEnvId(), traceUser: true });
     } else {
-      wx.cloud.init({
-        env: 'release-env', // 替换为你的云开发环境ID
-        traceUser: true,
-      });
-      console.log('Cloud init success');
+      console.log('云开发未启用，使用本地数据');
     }
   },
 
