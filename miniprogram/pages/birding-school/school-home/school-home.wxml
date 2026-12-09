@@ -13,6 +13,6 @@
   <progress-map topics="{{topics}}" bind:topicTap="onTopicTap" />
 
   <view class="tip-section">
-    <text class="tip-text">💡 完成所有主题可解锁"观鸟学者"称号</text>
+    <text class="tip-text">💡 完成全部 12 关可解锁「观鸟大师」称号</text>
   </view>
 </view>

@@ -10,7 +10,7 @@ Page({
   },
 
   onLoad() {
-    this.loadTopics();
+    // 主题列表统一由 onShow 加载，避免进入页面时 onLoad 与 onShow 重复加载
   },
 
   onShow() {

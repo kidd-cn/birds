@@ -19,7 +19,12 @@ Page({
 
   loadLevel(levelId) {
     const level = schoolData.getLevelById(levelId);
-    const topic = schoolData.getTopicById(level.topicId);
+    const topic = level ? schoolData.getTopicById(level.topicId) : null;
+    if (!level || !topic) {
+      wx.showToast({ title: '关卡不存在', icon: 'none' });
+      wx.navigateBack();
+      return;
+    }
     const questions = schoolData.getQuestionsByLevelId(levelId);
 
     wx.setNavigationBarTitle({
@@ -35,9 +40,16 @@ Page({
       answers: [],
       completed: false
     });
+
+    this.clearNextTimer();
+    this._answering = false;
   },
 
   onQuestionAnswer(e) {
+    // 防连点：一题已作答且尚未推进时，忽略后续点击，避免 800ms 内重复推进/结算
+    if (this._answering) return;
+    this._answering = true;
+
     const { answer } = e.detail;
     const { currentQuestionIndex, answers, questions } = this.data;
 
@@ -45,17 +57,38 @@ Page({
     answers[currentQuestionIndex] = answer;
     this.setData({ answers });
 
-    if (currentQuestionIndex < questions.length - 1) {
-      setTimeout(() => {
+    this._nextTimer = setTimeout(() => {
+      this._nextTimer = null;
+      this._answering = false;
+
+      if (currentQuestionIndex < questions.length - 1) {
         this.setData({
           currentQuestionIndex: currentQuestionIndex + 1
         });
-      }, 800);
-    } else {
-      setTimeout(() => {
+      } else {
         this.completeLevel();
-      }, 800);
+      }
+    }, 800);
+  },
+
+  // 清掉尚未触发的切题/结算定时器，避免重进/离开后残留回调改页面状态
+  clearNextTimer() {
+    if (this._nextTimer) {
+      clearTimeout(this._nextTimer);
+      this._nextTimer = null;
     }
+  },
+
+  onUnload() {
+    this.clearNextTimer();
+  },
+
+  onImageError() {
+    // 题图加载失败时直接隐藏该图（WXML 的 wx:if 判断 image），不换成兜底鸟图
+    const { currentQuestionIndex, questions } = this.data;
+    if (!questions || !questions[currentQuestionIndex]) return;
+    if (questions[currentQuestionIndex].image == null) return;
+    this.setData({ [`questions[${currentQuestionIndex}].image`]: null });
   },
 
   completeLevel() {
