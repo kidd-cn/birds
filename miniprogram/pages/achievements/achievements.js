@@ -82,8 +82,9 @@ Page({
 
     const query = wx.createSelectorQuery();
     query.select('#poster-canvas').fields({ node: true, size: true }).exec((res) => {
-      const { node } = res[0];
-      if (!node) { wx.showToast({ title: '生成失败', icon: 'none' }); return; }
+      const entry = res && res[0];
+      const node = entry && entry.node;
+      if (!node) { wx.hideLoading(); wx.showToast({ title: '生成失败', icon: 'none' }); return; }
       const info = wx.getWindowInfo();
       const dpr = (info && info.pixelRatio) || 2;
       node.width = info.windowWidth * dpr;
@@ -106,29 +107,29 @@ Page({
 
     // 标题栏
     ctx.fillStyle = '#2e8b57';
-    ctx.fillRect(0, 0, w, 200);
+    ctx.fillRect(0, 0, w, 170);
 
     // 标题
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 40px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('🏆 我的成就', w / 2, 80);
+    ctx.fillText('🏆 我的成就', w / 2, 70);
 
     // 称号图标与名称
     ctx.font = '60px sans-serif';
-    ctx.fillText(this.data.titleIcon, w / 2, 160);
+    ctx.fillText(this.data.titleIcon, w / 2, 138);
 
     ctx.font = 'bold 36px sans-serif';
-    ctx.fillText(this.data.titles[0], w / 2, 240);
+    ctx.fillText(this.data.titles[0], w / 2, 205);
 
     // 统计信息
     ctx.fillStyle = '#333';
     ctx.font = '28px sans-serif';
-    ctx.fillText(`已完成 ${this.data.completedLevels} 关 | 获得 ${this.data.badges.length} 枚徽章`, w / 2, 300);
+    ctx.fillText(`已完成 ${this.data.completedLevels} 关 | 获得 ${this.data.badges.length} 枚徽章`, w / 2, 252);
 
-    // 徽章区域
+    // 徽章区域（整体上收，为底部两行留出空间）
     const badgeStartX = 50;
-    const badgeY = 380;
+    const badgeY = 316;
     const badgeSpacing = (w - 100) / Math.max(this.data.badges.length, 1);
 
     this.data.badges.forEach((badge, index) => {
@@ -136,28 +137,28 @@ Page({
       // 徽章圆形底
       ctx.fillStyle = '#ffc107';
       ctx.beginPath();
-      ctx.arc(x + badgeSpacing / 2, badgeY, 50, 0, 2 * Math.PI);
+      ctx.arc(x + badgeSpacing / 2, badgeY, 44, 0, 2 * Math.PI);
       ctx.fill();
 
       // 徽章图标
       ctx.fillStyle = '#333';
-      ctx.font = '50px sans-serif';
-      ctx.fillText(badge.icon, x + badgeSpacing / 2, badgeY + 15);
+      ctx.font = '46px sans-serif';
+      ctx.fillText(badge.icon, x + badgeSpacing / 2, badgeY + 14);
 
       // 徽章名称
       ctx.font = '20px sans-serif';
-      ctx.fillText(badge.name, x + badgeSpacing / 2, badgeY + 90);
+      ctx.fillText(badge.name, x + badgeSpacing / 2, badgeY + 72);
     });
 
-    // 总获得积分
+    // 总获得积分（底部两行随画布高度 h 排布，小屏 h≥480 也不截断）
     ctx.fillStyle = '#2e8b57';
-    ctx.font = 'bold 32px sans-serif';
-    ctx.fillText(`总获得积分: ${this.data.totalEarned}`, w / 2, 520);
+    ctx.font = 'bold 30px sans-serif';
+    ctx.fillText(`总获得积分: ${this.data.totalEarned}`, w / 2, h - 56);
 
     // 底部落款
     ctx.fillStyle = '#888';
-    ctx.font = '22px sans-serif';
-    ctx.fillText('深圳观鸟记', w / 2, 580);
+    ctx.font = '20px sans-serif';
+    ctx.fillText('深圳观鸟记', w / 2, h - 16);
   },
 
   savePoster(filePath) {
@@ -175,7 +176,7 @@ Page({
           wx.showModal({
             title: '需要相册权限',
             content: '请在设置中开启相册权限后重试',
-            success: () => wx.openSetting()
+            success: (res) => { if (res.confirm) wx.openSetting(); }
           });
         } else {
           wx.showToast({
