@@ -1,5 +1,6 @@
 // pages/activities/knowledge-quiz.js
 const pointsSystem = require('../../utils/points-system');
+const { formatLocalDate } = require('../../utils/date-utils');
 
 Page({
   data: {
@@ -34,6 +35,9 @@ Page({
       questions: questions,
       quizStarted: true
     });
+
+    this._answering = false;
+    this._nextTimer = null;
 
     if (questions.length > 0) {
       this.loadQuestion();
@@ -91,8 +95,8 @@ Page({
       filteredQuestions = allQuestions;
     }
 
-    // Shuffle questions
-    return filteredQuestions.sort(() => Math.random() - 0.5);
+    // 洗牌：复制后打乱，不原地修改源数组
+    return [...filteredQuestions].sort(() => Math.random() - 0.5);
   },
 
   loadQuestion() {
@@ -113,6 +117,10 @@ Page({
   },
 
   selectAnswer(e) {
+    // 防连点：一题已作答且尚未推进时，忽略后续点击
+    if (this._answering || this.data.showResult) return;
+    this._answering = true;
+
     const selectedAnswer = e.currentTarget.dataset.answer;
     const currentQ = this.data.questions[this.data.currentQuestion];
     const isCorrect = selectedAnswer === currentQ.correctAnswer;
@@ -133,7 +141,9 @@ Page({
     });
 
     // Move to next question after delay
-    setTimeout(() => {
+    this._nextTimer = setTimeout(() => {
+      this._nextTimer = null;
+      this._answering = false;
       this.nextQuestion();
     }, 2000);
   },
@@ -153,14 +163,24 @@ Page({
   },
 
   endQuiz() {
-    const today = new Date().toISOString().split('T')[0];
+    const today = formatLocalDate();
     pointsSystem.addPoints(`game-finish:quiz:${today}`, 15);
     this.setData({
       quizCompleted: true
     });
   },
 
+  // 清掉尚未触发的推进定时器，避免重开/离开后残留回调改页面状态
+  clearNextTimer() {
+    if (this._nextTimer) {
+      clearTimeout(this._nextTimer);
+      this._nextTimer = null;
+    }
+  },
+
   restartQuiz() {
+    this.clearNextTimer();
+    this._answering = false;
     this.setData({
       currentQuestion: 0,
       score: 0,
@@ -173,5 +193,9 @@ Page({
 
   exitQuiz() {
     wx.navigateBack();
+  },
+
+  onUnload() {
+    this.clearNextTimer();
   }
 });

@@ -7,7 +7,7 @@
 
   <view class="progress-container">
     <progress percent="{{(currentQuestion / questions.length) * 100}}" stroke-width="6" activeColor="#2196F3"/>
-    <text class="progress-text">{{currentQuestion}} / {{questions.length}}</text>
+    <text class="progress-text">{{quizCompleted ? questions.length : currentQuestion + 1}} / {{questions.length}}</text>
   </view>
 
   <block wx:if="{{quizStarted && !quizCompleted}}">
