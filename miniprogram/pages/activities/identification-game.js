@@ -1,5 +1,8 @@
 // pages/activities/identification-game.js
 const pointsSystem = require('../../utils/points-system');
+const { getIdentifiableBirds } = require('../../utils/birdData');
+const { DEFAULT_BIRD_IMAGE } = require('../../utils/image-utils');
+const { formatLocalDate } = require('../../utils/date-utils');
 
 Page({
   data: {
@@ -33,37 +36,8 @@ Page({
   },
 
   initGame() {
-    // 获取完整的鸟类数据
-    const app = getApp();
-    let allBirds = [];
-
-    // 如果全局数据中有鸟类数据，使用它
-    if (app.globalData && app.globalData.currentBirdData) {
-      allBirds = app.globalData.currentBirdData;
-    } else {
-      // 否则尝试从完整的鸟类数据获取
-      try {
-        const completeBirdDataModule = require('../../utils/completeBirdData');
-        allBirds = completeBirdDataModule.completeBirdData;
-
-        // 如果completeBirdData没有成功创建，回退到原有数据
-        if (!allBirds || allBirds.length === 0) {
-          const birdDataModule = require('../../utils/birdData');
-          allBirds = birdDataModule.realBirdObservations;
-        }
-      } catch (e) {
-        console.error('加载完整鸟类数据失败，使用原始数据:', e);
-        try {
-          // 回退到原有数据
-          const birdDataModule = require('../../utils/birdData');
-          allBirds = birdDataModule.realBirdObservations;
-        } catch (e2) {
-          console.error('加载鸟类数据失败:', e2);
-          // 备用数据
-          allBirds = this.getSampleBirdData();
-        }
-      }
-    }
+    // 单一数据源：仅使用有独立实拍图且可辨识的去重鸟类记录
+    const allBirds = getIdentifiableBirds();
 
     // 确保至少有4个鸟类用于游戏
     if (allBirds.length < 4) {
@@ -78,13 +52,31 @@ Page({
       gameBirds: selectedBirds,      // 实际游戏题目（4个随机选择的鸟类）
       fullBirds: allBirds,           // 完整鸟类数据，用于生成选项
       gameStarted: true,
+      currentQuestion: 0,
+      score: 0,
+      gameCompleted: false,
+      showResult: false,
+      selectedAnswerId: '',
       questionResults: [],           // 初始化时重置结果数组
       completedProgress: 0           // 初始进度为0
     });
 
+    this._answering = false;
+    this._nextTimer = null;
+
     if (selectedBirds.length === 4) {
       this.nextQuestion();
     }
+  },
+
+  // Fisher-Yates 洗牌：均匀分布，替换原先有偏置的 sort 随机比较写法
+  shuffle(list) {
+    const shuffled = [...list];
+    for (let i = shuffled.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
   },
 
   // 从鸟类数组中随机选择指定数量的鸟类
@@ -93,65 +85,8 @@ Page({
       return birds; // 如果总数不够，返回全部
     }
 
-    // 创建副本并随机打乱
-    const shuffled = [...birds].sort(() => 0.5 - Math.random());
-    // 返回前count个元素
-    return shuffled.slice(0, count);
-  },
-
-  filterBirdsByDifficulty(birds, difficulty) {
-    switch(difficulty) {
-      case 'easy':
-        // Easy: return birds that are distinctive/common
-        return birds.filter(bird => bird.confidence > 0.7 || (bird.commonName && !bird.rare));
-      case 'hard':
-        // Hard: return birds that are similar looking or rare
-        return birds.filter(bird => bird.similarSpecies || bird.rare);
-      case 'medium':
-      default:
-        return birds;
-    }
-  },
-
-  getSampleBirdData() {
-    // Return sample bird data for the game
-    const existingImages = [
-      '/images/alba.jpg',           // 白鹭
-      '/images/Ardea_cinerea.jpg',  // 苍鹭
-      '/images/crowned_Night_Heron.jpg', // 夜鹭
-      '/images/Black_faced_spoonbill.jpeg' // 黑脸琵鹭
-    ];
-
-    return [
-      {
-        id: 1,
-        commonName: '白鹭',
-        species: 'Egretta garzetta',
-        imageUrl: '/images/alba.jpg',
-        confidence: 0.9
-      },
-      {
-        id: 2,
-        commonName: '苍鹭',
-        species: 'Ardea cinerea',
-        imageUrl: '/images/Ardea_cinerea.jpg',
-        confidence: 0.85
-      },
-      {
-        id: 3,
-        commonName: '夜鹭',
-        species: 'Nycticorax nycticorax',
-        imageUrl: '/images/crowned_Night_Heron.jpg',
-        confidence: 0.8
-      },
-      {
-        id: 4,
-        commonName: '黑脸琵鹭',
-        species: 'Platalea minor',
-        imageUrl: '/images/Black_faced_spoonbill.jpeg',
-        confidence: 0.75
-      }
-    ];
+    // Fisher-Yates 打乱后返回前count个元素
+    return this.shuffle(birds).slice(0, count);
   },
 
   nextQuestion() {
@@ -189,12 +124,11 @@ Page({
     // 从所有鸟类中排除当前鸟类，选出3个干扰选项
     const otherBirds = allBirds.filter(bird => bird.id !== currentBird.id);
 
-    // 随机选择3个其他鸟类作为错误选项
-    const shuffledOthers = [...otherBirds].sort(() => 0.5 - Math.random()).slice(0, 3);
+    // Fisher-Yates 打乱后选3个其他鸟类作为错误选项
+    const shuffledOthers = this.shuffle(otherBirds).slice(0, 3);
 
-    // 将正确答案插入到随机位置
-    const allOptions = [correctOption, ...shuffledOthers];
-    const shuffledOptions = allOptions.sort(() => Math.random() - 0.5);
+    // 将正确答案与干扰项合并后再次洗牌，打乱选项顺序
+    const shuffledOptions = this.shuffle([correctOption, ...shuffledOthers]);
 
     // 为选项分配唯一的optionId
     return shuffledOptions.map((bird, index) => ({
@@ -205,8 +139,16 @@ Page({
   },
 
   selectAnswer(e) {
+    // 防连点：一题已作答且尚未推进时，忽略后续点击
+    if (this._answering || this.data.showResult) return;
+    this._answering = true;
+
     const selectedId = e.currentTarget.dataset.id;
     const selectedBird = this.data.options.find(opt => opt.optionId === selectedId);
+    if (!selectedBird) {
+      this._answering = false;
+      return;
+    }
     const correctBird = this.data.gameBirds[this.data.currentQuestion];
 
     const isCorrect = selectedBird.originalId === correctBird.id;
@@ -243,7 +185,10 @@ Page({
     });
 
     // Move to next question after delay or end game if it's the last question
-    setTimeout(() => {
+    this._nextTimer = setTimeout(() => {
+      this._nextTimer = null;
+      this._answering = false;
+
       const nextQuestionIndex = this.data.currentQuestion + 1;
 
       if (nextQuestionIndex >= this.data.gameBirds.length) {
@@ -261,28 +206,32 @@ Page({
 
   endGame() {
     // 在游戏结束时不需要再递增currentQuestion，因为已经在selectAnswer中处理了
-    const today = new Date().toISOString().split('T')[0];
+    const today = formatLocalDate();
     pointsSystem.addPoints(`game-finish:identification:${today}`, 15);
     this.setData({
       gameCompleted: true
     });
   },
 
+  // 清掉尚未触发的推进定时器，避免重开/离开后残留回调改页面状态
+  clearNextTimer() {
+    if (this._nextTimer) {
+      clearTimeout(this._nextTimer);
+      this._nextTimer = null;
+    }
+  },
+
   restartGame() {
-    this.setData({
-      currentQuestion: 0,
-      score: 0,
-      gameCompleted: false,
-      showResult: false,
-      selectedAnswerId: '',
-      questionResults: [],  // 重置题目结果数组
-      completedProgress: 0  // 重置进度
-    });
-    this.nextQuestion();
+    this.clearNextTimer();
+    this.initGame();
   },
 
   exitGame() {
     wx.navigateBack();
+  },
+
+  onUnload() {
+    this.clearNextTimer();
   },
 
   onImageLoad(e) {
@@ -291,6 +240,9 @@ Page({
 
   onImageError(e) {
     console.error('Image failed to load:', e);
-    // 图片加载失败时，我们可以选择什么都不做，因为已经有默认图片回退
+    // 图片加载失败时回退默认图；已经是默认图则不再重复 setData
+    if (this.data.currentBird && this.data.currentBird.imageUrl !== DEFAULT_BIRD_IMAGE) {
+      this.setData({ 'currentBird.imageUrl': DEFAULT_BIRD_IMAGE });
+    }
   }
 });
