@@ -1,0 +1,56 @@
+const { installWxMock, loadModule } = require('../helpers/wx-mock');
+let spots;
+beforeEach(() => { installWxMock(); spots = loadModule('miniprogram/utils/birdingSpots'); });
+
+const SPOT_NAMES = ['深圳湾公园', '福田红树林生态公园', '华侨城国家湿地公园', '内伶仃福田国家级自然保护区', '仙湖植物园', '东湖公园'];
+const REQUIRED_KEYS = ['id', 'name', 'aliases', 'location', 'coordinates', 'radius', 'area', 'openingHours', 'transportation',
+  'habitat', 'description', 'features', 'bestBirdingTime', 'hotspots', 'observationTips', 'rating', 'special_species', 'ecology'];
+const STRING_KEYS = ['name', 'location', 'area', 'openingHours', 'transportation', 'habitat', 'description', 'features',
+  'bestBirdingTime', 'hotspots', 'observationTips'];
+
+it('统一维护 6 个观鸟点，顺序固定', () => {
+  expect(spots.SHENZHEN_BIRDING_SPOTS.map(s => s.name)).toEqual(SPOT_NAMES);
+  expect(spots.SHENZHEN_BIRDING_SPOTS.map(s => s.id)).toEqual([1, 2, 3, 4, 5, 6]);
+});
+
+it('每个观鸟点字段完整、类型正确', () => {
+  spots.SHENZHEN_BIRDING_SPOTS.forEach(s => {
+    expect(Object.keys(s).sort()).toEqual([...REQUIRED_KEYS].sort());
+    STRING_KEYS.forEach(k => expect(typeof s[k]).toBe('string'));
+    expect(Array.isArray(s.aliases)).toBe(true);
+    expect(Number.isFinite(s.coordinates.latitude) && Number.isFinite(s.coordinates.longitude)).toBe(true);
+    expect(typeof s.rating).toBe('number');
+    expect(s.special_species.length).toBeGreaterThan(0);
+    expect(Object.keys(s.ecology).sort()).toEqual(['conservationStatus', 'habitat', 'seasonalFeatures', 'vegetation']);
+  });
+});
+
+it('公园详情挂在正确的观鸟点上', () => {
+  expect(spots.SHENZHEN_BIRDING_SPOTS[3].location).toBe('深圳市福田区红树林路1号');   // id 4 取自页面里「福田红树林自然保护区」那一项
+  expect(spots.SHENZHEN_BIRDING_SPOTS[1].rating).toBe(5);                             // id 2 由页面默认列表整理而来
+  expect(spots.SHENZHEN_BIRDING_SPOTS[1].transportation).toBe('地铁3号线益田站D出口 / 7号线沙尾站B出口');
+});
+
+it('findSpotByName：规范名、别名、子串、未知', () => {
+  expect(spots.findSpotByName('深圳湾公园').id).toBe(1);
+  expect(spots.findSpotByName('福田红树林生态公园').id).toBe(2);
+  expect(spots.findSpotByName('福田红树林自然保护区').id).toBe(4);   // 国家级保护区的通俗简称
+  expect(spots.findSpotByName('华侨城湿地').id).toBe(3);               // 子串兜底
+  expect(spots.findSpotByName('不存在公园')).toBeNull();
+  expect(spots.findSpotByName('')).toBeNull();
+});
+
+it('matchesSpot：生态公园与国家级保护区是两个地点，互不匹配', () => {
+  expect(spots.matchesSpot('福田红树林生态公园', '福田红树林生态公园')).toBe(true);
+  expect(spots.matchesSpot('福田红树林生态公园', '福田红树林自然保护区')).toBe(false);
+  expect(spots.matchesSpot('内伶仃福田国家级自然保护区', '福田红树林自然保护区')).toBe(true);
+  expect(spots.matchesSpot('深圳湾公园地铁站南侧滩涂', '深圳湾公园')).toBe(true);    // 记录地点名包含观鸟点名
+  expect(spots.matchesSpot('深圳湾公园', spots.SHENZHEN_BIRDING_SPOTS[0])).toBe(true); // 支持传对象
+  expect(spots.matchesSpot('莲花山公园', '深圳湾公园')).toBe(false);
+  expect(spots.matchesSpot('深圳湾公园', '不存在公园')).toBe(false);
+});
+
+it('getAllSpots 返回副本，修改不影响源数据', () => {
+  spots.getAllSpots()[0].name = '被改掉的名称';
+  expect(spots.SHENZHEN_BIRDING_SPOTS[0].name).toBe('深圳湾公园');
+});
