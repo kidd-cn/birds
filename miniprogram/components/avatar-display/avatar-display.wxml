@@ -1,4 +1,6 @@
-<view class="avatar-display {{showBorder ? 'with-border' : ''}}" style="width: {{sizePx}}px; height: {{sizePx}}px;" bindtap="onTap">
-  <image class="avatar-img" src="{{avatarImage}}" mode="aspectFit" binderror="onError"></image>
+<view class="avatar-display {{showName ? 'with-name' : ''}}">
+  <view class="avatar-frame" style="width: {{sizePx}}px; height: {{sizePx}}px; border-color: {{showBorder ? tierColor : 'transparent'}};">
+    <image class="avatar-img" src="{{avatarImage}}" mode="aspectFit" binderror="onError"></image>
+  </view>
   <text wx:if="{{showName}}" class="avatar-name">{{avatarName}}</text>
 </view>

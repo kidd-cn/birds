@@ -1,5 +1,7 @@
 const avatarSystem = require('../../utils/avatar-system');
 
+const FALLBACK_IMAGE = '/images/default-bird.jpg';
+
 Component({
   properties: {
     size: {
@@ -20,7 +22,8 @@ Component({
     avatarImage: '',
     avatarName: '',
     avatarId: '',
-    sizePx: 64
+    sizePx: 64,
+    tierColor: '#4CAF50'
   },
 
   lifetimes: {
@@ -41,20 +44,15 @@ Component({
         avatarImage: equipped.image,
         avatarName: equipped.name,
         avatarId: equipped.id,
-        sizePx: sizeMap[this.data.size] || 64
+        sizePx: sizeMap[this.data.size] || 64,
+        tierColor: equipped.tierColor || '#4CAF50'
       });
     },
 
-    onTap() {
-      this.triggerEvent('tap', { avatarId: this.data.avatarId });
-    },
-
-    onError(e) {
-      // 图片加载失败时回退到默认鸟图
-      console.warn('avatar image load failed:', e);
-      this.setData({
-        avatarImage: '/images/default-bird.jpg'
-      });
+    onError() {
+      // 图片加载失败时回退到默认鸟图；已处于回退图则不再重复 setData
+      if (this.data.avatarImage === FALLBACK_IMAGE) return;
+      this.setData({ avatarImage: FALLBACK_IMAGE });
     }
   }
 });

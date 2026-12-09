@@ -51,8 +51,9 @@ Page({
   },
 
   onCardImgError(e) {
-    // 头像图片加载失败时回退到默认图
-    const index = e.currentTarget.dataset.index;
+    // 头像图片加载失败时按 data-id 定位后回退到默认图
+    const index = this.data.avatars.findIndex(a => a.id === e.currentTarget.dataset.id);
+    if (index < 0) return;
     const key = `avatars[${index}].image`;
     this.setData({ [key]: '/images/default-bird.jpg' });
   },
@@ -94,9 +95,11 @@ Page({
           this.refresh();
         }
       });
+    } else if (r.reason === 'insufficient_points') {
+      const need = avatar.price - this.data.currentPoints;
+      wx.showToast({ title: `积分不足，还差 ${need} 积分`, icon: 'none' });
     } else {
       const messages = {
-        insufficient_points: '积分不足',
         tier_locked: '档位未解锁',
         already_owned: '已拥有'
       };
