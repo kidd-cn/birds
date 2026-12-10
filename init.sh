@@ -34,6 +34,9 @@ else
 fi
 
 echo ""
+echo "project.config.json 已在仓库根目录配置 miniprogramRoot，请在微信开发者工具中从仓库根目录导入项目"
+
+echo ""
 echo "检查页面文件..."
 
 if [ -d "miniprogram/pages/index" ]; then
@@ -54,7 +57,7 @@ fi
 echo ""
 echo "检查云函数..."
 
-cloud_functions=("getBirdData" "addBirdData")
+cloud_functions=("getBirdData" "addBirdData" "getRealBirdData" "addRealBirdData" "getBirdDataByLocation" "getBirdDataBySpot" "getFeaturedBirdingSpots" "initBirdDatabase")
 for func in "${cloud_functions[@]}"; do
     if [ -d "cloudfunctions/$func" ]; then
         echo "✓ $func 云函数目录存在"
@@ -78,12 +81,13 @@ echo ""
 echo "要运行此微信小程序，请："
 echo "1. 打开微信开发者工具"
 echo "2. 点击 '添加项目'"
-echo "3. 选择此目录作为项目路径"
-echo "4. 输入 AppID (已在 project.config.json 中配置)"
-echo "5. 确保已开通云开发环境"
+echo "3. 从仓库根目录导入项目（project.config.json 已配置 miniprogramRoot）"
+echo "4. AppID 已在 project.config.json 中配置"
+echo "5. 默认本地模式无需云环境；如需云端数据，请开通云开发并部署 cloudfunctions/ 下的云函数（见 CLOUD_DEPLOY_GUIDE.md）"
 echo ""
 echo "项目功能:"
 echo "- 交互式地图展示深圳市鸟类分布"
-echo "- 点击地图标记查看鸟类详细信息"
-echo "- 支持鸟类图片和音频播放"
-echo "- 云端数据存储和管理"
+echo "- 覆盖深圳 6 个真实观鸟点"
+echo "- 点击地图标记查看鸟类详细信息与大图预览"
+echo "- 积分、头像、观鸟学堂等游戏化能力"
+echo "- 云端数据存储和管理（云开关默认关闭，本地模式可用）"

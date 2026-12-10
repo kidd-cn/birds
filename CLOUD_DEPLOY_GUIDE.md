@@ -12,7 +12,7 @@
 
 ### 2. getFeaturedBirdingSpots
 - **功能**: 获取深圳代表性观鸟点的鸟类数据
-- **用途**: 获取深圳5大代表性观鸟点的综合鸟类观察记录
+- **用途**: 获取深圳6个代表性观鸟点的综合鸟类观察记录
 - **调用方法**: `wx.cloud.callFunction({ name: 'getFeaturedBirdingSpots' })`
 
 ### 3. getBirdDataByLocation
@@ -63,15 +63,16 @@
 
 ### 1. 开通云开发
 - 在微信公众平台确认已开通云开发功能
-- 在项目配置中填写正确的环境ID
+- 仅在启用云开发时才需要云环境：小程序默认本地模式（`miniprogram/utils/config.js` 中 `cloudEnabled: false`），不开通云环境也可完整体验
 
 ### 2. 检查依赖
 - 确认每个云函数目录下的 `package.json` 文件正确配置了依赖
 - 主要依赖为 `wx-server-sdk`
 
 ### 3. 环境配置
-- 在项目根目录的 `project.config.json` 中配置正确的云开发环境ID
-- 确保 `appid` 配置正确
+- 云开发环境 ID 配置在 `miniprogram/utils/config.js`：将 `cloudEnabled` 设为 `true` 并填入真实的 `cloudEnvId`（不再写入 `project.config.json`）
+- 默认 `cloudEnabled: false` 为本地模式，无需云环境即可完整体验
+- 确保根目录 `project.config.json` 中 `appid` 配置正确
 
 ## 数据库权限配置
 
