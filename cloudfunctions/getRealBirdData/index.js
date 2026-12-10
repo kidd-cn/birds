@@ -33,7 +33,7 @@ exports.main = async (event, context) => {
         habitat: "湿地",
         season: "全年",
         description: "在深圳湾湿地常见，主要在浅水区觅食",
-        imageUrl: "https://img.xiangha.com/caipu/2/181/181899423.jpg@s_2,w_400,h_400,q_80,c_crop,x_0,y_0,w_400,h_400.jpg",
+        imageUrl: "/images/alba.jpg",
         observer: "观鸟爱好者协会",
         confidence: 0.95
       },
@@ -52,7 +52,7 @@ exports.main = async (event, context) => {
         habitat: "城市公园",
         season: "全年",
         description: "在深圳各大公园常见，活跃于灌木丛中",
-        imageUrl: "https://ss0.bdstatic.com/70cFvHSh_Q1YnxGkpoWK1HF6hhy/it/u=1,179723598&fm=26&gp=0.jpg",
+        imageUrl: "/images/Chinese_Bubul.jpeg",
         observer: "本地观鸟小组",
         confidence: 0.90
       },
@@ -71,7 +71,7 @@ exports.main = async (event, context) => {
         habitat: "红树林湿地",
         season: "冬季",
         description: "国家一级保护动物，深圳冬季常见珍稀鸟类",
-        imageUrl: "https://tse1.mm.bing.net/th?id=OIP.ZXh4V4X6y7G8H9J0K1L2MAHaE8&w=280&h=190&c=7&o=5&dpr=1.1&pid=1.7",
+        imageUrl: "/images/Black_faced_spoonbill.jpeg",
         observer: "红树林自然保护区",
         confidence: 0.98
       }

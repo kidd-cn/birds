@@ -8,10 +8,11 @@ cloud.init({
 const db = cloud.database();
 const _ = db.command;
 
-// 深圳代表性观鸟地点列表
+// 深圳代表性观鸟地点列表（与 miniprogram/utils/birdingSpots.js 事实源保持一致）
 const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "深圳湾公园",
+    aliases: [],
     coordinates: { latitude: 22.490000, longitude: 113.940000 },
     radius: 1.5, // 1.5km范围
     habitat: "滨海湿地",
@@ -19,6 +20,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   },
   {
     name: "福田红树林生态公园",
+    aliases: [],
     coordinates: { latitude: 22.483333, longitude: 113.950000 },
     radius: 1.2, // 1.2km范围
     habitat: "红树林湿地",
@@ -26,6 +28,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   },
   {
     name: "华侨城国家湿地公园",
+    aliases: ["华侨城湿地公园"],
     coordinates: { latitude: 22.478000, longitude: 113.935000 },
     radius: 1.0, // 1km范围
     habitat: "淡水湿地",
@@ -33,6 +36,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   },
   {
     name: "内伶仃福田国家级自然保护区",
+    aliases: ["福田红树林自然保护区", "内伶仃福田自然保护区"],
     coordinates: { latitude: 22.483000, longitude: 113.945000 },
     radius: 2.0, // 2km范围
     habitat: "红树林生态系统",
@@ -40,10 +44,19 @@ const SHENZHEN_BIRDING_SPOTS = [
   },
   {
     name: "仙湖植物园",
+    aliases: [],
     coordinates: { latitude: 22.546000, longitude: 114.135000 },
     radius: 1.8, // 1.8km范围
     habitat: "山林湿地",
     special_species: ["夜鹭", "赤红山椒鸟", "朱背啄花鸟", "叉尾太阳鸟"]
+  },
+  {
+    name: "东湖公园",
+    aliases: ["深圳东湖公园"],
+    coordinates: { latitude: 22.539000, longitude: 114.103000 },
+    radius: 1.5, // 1.5km范围
+    habitat: "城市湖泊湿地",
+    special_species: ["鹭类", "黑水鸡"]
   }
 ];
 
@@ -63,16 +76,18 @@ exports.main = async (event, context) => {
     let selectedSpot = null;
 
     if (spotName) {
-      // 如果指定了特定观鸟点
-      selectedSpot = SHENZHEN_BIRDING_SPOTS.find(s =>
-        s.name === spotName || s.name.includes(spotName) || spotName.includes(s.name)
-      );
+      // 如果指定了特定观鸟点：与本地事实源相同的三层匹配顺序
+      // （name 精确 → aliases 精确 → 双向子串），每层按数组顺序取第一个
+      selectedSpot = SHENZHEN_BIRDING_SPOTS.find(s => s.name === spotName);
 
       if (!selectedSpot) {
-        // 尝试模糊匹配
+        selectedSpot = SHENZHEN_BIRDING_SPOTS.find(s => s.aliases.includes(spotName));
+      }
+
+      if (!selectedSpot) {
         selectedSpot = SHENZHEN_BIRDING_SPOTS.find(s =>
-          spotName.toLowerCase().includes(s.name.substring(0, 2).toLowerCase()) ||
-          s.name.toLowerCase().includes(spotName.substring(0, 2).toLowerCase())
+          s.name.includes(spotName) || spotName.includes(s.name) ||
+          s.aliases.some(alias => alias.includes(spotName) || spotName.includes(alias))
         );
       }
 

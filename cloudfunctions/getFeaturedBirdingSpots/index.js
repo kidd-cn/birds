@@ -8,42 +8,55 @@ cloud.init({
 const db = cloud.database();
 const _ = db.command;
 
-// 深圳代表性观鸟地点列表
+// 深圳代表性观鸟地点列表（与 miniprogram/utils/birdingSpots.js 事实源保持一致）
 const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "深圳湾公园",
+    aliases: [],
     coordinates: { latitude: 22.490000, longitude: 113.940000 },
     radius: 1.5, // 1.5km范围
     habitat: "滨海湿地",
-    special_species: ["黑脸琵鹭", "大白鹭", "反嘴鹬"]
+    special_species: ["黑脸琵鹭", "大白鹭", "反嘴鹬", "红嘴鸥"]
   },
   {
     name: "福田红树林生态公园",
+    aliases: [],
     coordinates: { latitude: 22.483333, longitude: 113.950000 },
     radius: 1.2, // 1.2km范围
     habitat: "红树林湿地",
-    special_species: ["黑脸琵鹭", "黄胸鹀", "白肩雕"]
+    special_species: ["黑脸琵鹭", "白肩雕", "黄胸鹀", "苍鹭"]
   },
   {
     name: "华侨城国家湿地公园",
+    aliases: ["华侨城湿地公园"],
     coordinates: { latitude: 22.478000, longitude: 113.935000 },
     radius: 1.0, // 1km范围
     habitat: "淡水湿地",
-    special_species: ["黑脸琵鹭", "苍鹭", "各种鸻鹬类"]
+    special_species: ["黑脸琵鹭", "苍鹭", "各种鸻鹬类", "鸬鹚"]
   },
   {
     name: "内伶仃福田国家级自然保护区",
+    aliases: ["福田红树林自然保护区", "内伶仃福田自然保护区"],
     coordinates: { latitude: 22.483000, longitude: 113.945000 },
     radius: 2.0, // 2km范围
-    habitat: "红树林",
-    special_species: ["赤腹鹰", "各种猛禽", "迁徙鸟类"]
+    habitat: "红树林生态系统",
+    special_species: ["赤腹鹰", "各种猛禽", "迁徙鸟类", "蛇雕"]
   },
   {
     name: "仙湖植物园",
+    aliases: [],
     coordinates: { latitude: 22.546000, longitude: 114.135000 },
     radius: 1.8, // 1.8km范围
     habitat: "山林湿地",
-    special_species: ["夜鹭", "赤红山椒鸟", "朱背啄花鸟"]
+    special_species: ["夜鹭", "赤红山椒鸟", "朱背啄花鸟", "叉尾太阳鸟"]
+  },
+  {
+    name: "东湖公园",
+    aliases: ["深圳东湖公园"],
+    coordinates: { latitude: 22.539000, longitude: 114.103000 },
+    radius: 1.5, // 1.5km范围
+    habitat: "城市湖泊湿地",
+    special_species: ["鹭类", "黑水鸡"]
   }
 ];
 
@@ -62,8 +75,21 @@ exports.main = async (event, context) => {
     let queryConditions = {};
 
     if (spotName) {
-      // 如果指定了特定观鸟点
-      const spot = SHENZHEN_BIRDING_SPOTS.find(s => s.name.includes(spotName));
+      // 如果指定了特定观鸟点：与本地事实源相同的三层匹配顺序
+      // （name 精确 → aliases 精确 → 双向子串），每层按数组顺序取第一个
+      let spot = SHENZHEN_BIRDING_SPOTS.find(s => s.name === spotName);
+
+      if (!spot) {
+        spot = SHENZHEN_BIRDING_SPOTS.find(s => s.aliases.includes(spotName));
+      }
+
+      if (!spot) {
+        spot = SHENZHEN_BIRDING_SPOTS.find(s =>
+          s.name.includes(spotName) || spotName.includes(s.name) ||
+          s.aliases.some(alias => alias.includes(spotName) || spotName.includes(alias))
+        );
+      }
+
       if (!spot) {
         throw new Error(`未找到名为 ${spotName} 的观鸟点`);
       }
