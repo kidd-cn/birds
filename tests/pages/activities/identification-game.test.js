@@ -72,3 +72,5 @@ it('completeBirdData.js 已删除且源码无残留引用', () => {
   expect(fs.existsSync(path.join(root, 'miniprogram/utils/completeBirdData.js'))).toBe(false);
   expect(fs.readFileSync(path.join(root, 'miniprogram/pages/activities/identification-game.js'), 'utf8')).not.toContain('completeBirdData');
 });
+
+afterAll(() => { if (ORIGINAL_TZ === undefined) delete process.env.TZ; else process.env.TZ = ORIGINAL_TZ; });

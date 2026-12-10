@@ -32,3 +32,12 @@ it('json 注册 avatar-display，文案为 6 大观鸟点且积分入口指向�
   expect(wxml).toContain('goToAvatarShop');
   expect(wxml).toContain('user-status-bar');
 });
+
+it('onLoad 订阅 onChange 实时刷新积分，onUnload 退订后不再刷新', () => {
+  page.onLoad();
+  ps.addPoints('live', 5);
+  expect(page.data.currentPoints).toBe(5);      // onChange → refreshStatusBar，无需 onShow
+  page.onUnload();
+  ps.addPoints('live2', 5);
+  expect(page.data.currentPoints).toBe(5);      // 退订后不再刷新
+});

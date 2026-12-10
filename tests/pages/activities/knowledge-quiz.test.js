@@ -39,3 +39,5 @@ it('进度文案在第 1 题显示 1/N，完成态显示 N/N', () => {
   expect(wxml).toContain('percent="{{quizCompleted ? 100 : (currentQuestion / questions.length) * 100}}"');
   expect(wxml).not.toContain('>{{currentQuestion}} / {{questions.length}}<');
 });
+
+afterAll(() => { if (ORIGINAL_TZ === undefined) delete process.env.TZ; else process.env.TZ = ORIGINAL_TZ; });

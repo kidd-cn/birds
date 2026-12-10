@@ -67,3 +67,5 @@ it('不再依赖 school-data，提示文案与实际激励一致', () => {
   expect(wxml).toContain('头像商店兑换专属鸟类头像');
   expect(wxml).not.toContain('连续签到可获得徽章奖励');
 });
+
+afterAll(() => { if (ORIGINAL_TZ === undefined) delete process.env.TZ; else process.env.TZ = ORIGINAL_TZ; });
