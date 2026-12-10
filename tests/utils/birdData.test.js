@@ -15,6 +15,8 @@ it('normalizeBirdImageUrl：接受合法本地图与外链，拒绝 WebP 和非�
   expect(imageUtils.normalizeBirdImageUrl('/images/alba.jpg')).toBe('/images/alba.jpg');
   expect(imageUtils.normalizeBirdImageUrl('/images/Black_faced_spoonbill.JPEG')).toBe('/images/Black_faced_spoonbill.JPEG');
   expect(imageUtils.normalizeBirdImageUrl('images/alba.jpg')).toBe('/images/alba.jpg');    // 无前导斜杠时自动补齐
+  expect(imageUtils.normalizeBirdImageUrl('HTTPS://EXAMPLE.COM/A.JPG')).toBe('HTTPS://EXAMPLE.COM/A.JPG');
+  expect(imageUtils.normalizeBirdImageUrl('/images/\n../evil.jpg')).toBe(fallback);
   expect(imageUtils.normalizeBirdImageUrl('https://example.com/a.jpg')).toBe('https://example.com/a.jpg');
   ['', null, '/images/a.' + 'webp', '/images/no-ext', '/images/../app.js', '/other/a.jpg'].forEach(bad => {
     expect(imageUtils.normalizeBirdImageUrl(bad)).toBe(fallback);

@@ -11,7 +11,6 @@ Page({
     score: 0,
     gameStarted: false,
     gameCompleted: false,
-    difficulty: 'medium',
     selectedAnswerId: '',
     options: [],
     showResult: false,
@@ -24,13 +23,7 @@ Page({
     completedProgress: 0
   },
 
-  onLoad(options) {
-    // Get difficulty from options
-    const difficulty = options.difficulty || 'medium';
-    this.setData({
-      difficulty: difficulty
-    });
-
+  onLoad() {
     // Initialize the game
     this.initGame();
   },

@@ -10,7 +10,7 @@
 const DEFAULT_BIRD_IMAGE = '/images/default-bird.jpg';
 
 const WEBP_PATTERN = /webp/i;
-const LOCAL_IMAGE_PATTERN = /^\/images\/(?!.*\.\.)[^?#]+\.(jpg|jpeg|png|gif)$/i;
+const LOCAL_IMAGE_PATTERN = /^\/images\/(?![\s\S]*\.\.)[^?#]+\.(jpg|jpeg|png|gif)$/i;
 
 /**
  * 校验并规范一张鸟图的地址；不合法时返回 DEFAULT_BIRD_IMAGE。
@@ -22,7 +22,7 @@ function normalizeBirdImageUrl(imageUrl) {
     return DEFAULT_BIRD_IMAGE;
   }
 
-  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) {
+  if (/^https?:\/\//i.test(imageUrl)) {
     return WEBP_PATTERN.test(imageUrl) ? DEFAULT_BIRD_IMAGE : imageUrl;
   }
 
