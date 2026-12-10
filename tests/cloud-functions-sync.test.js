@@ -20,8 +20,7 @@ describe('云函数与本地观鸟点事实源同步', () => {
     const local = loadModule('miniprogram/utils/birdingSpots').SHENZHEN_BIRDING_SPOTS;
     ['getBirdDataBySpot', 'getFeaturedBirdingSpots'].forEach(name => {
       const spots = extractSpots(name);
-      expect(spots.map(s => s.name)).toEqual(local.map(s => s.name));
-      expect(spots.map(s => s.aliases || [])).toEqual(local.map(s => s.aliases));
+      expect(spots).toEqual(local.map(({ name, aliases, coordinates, radius, habitat, special_species }) => ({ name, aliases, coordinates, radius, habitat, special_species })));
     });
   });
 
