@@ -47,12 +47,6 @@
   margin-bottom: 24rpx;
 }
 
-.equipped-name {
-  font-size: 28rpx;
-  color: #333;
-  margin-top: 16rpx;
-}
-
 .tier-tabs {
   display: flex;
   background: #fff;

@@ -12,10 +12,6 @@
   box-sizing: border-box;
 }
 
-.with-border .avatar-frame {
-  border-width: 4rpx;
-}
-
 .avatar-img {
   width: 100%;
   height: 100%;

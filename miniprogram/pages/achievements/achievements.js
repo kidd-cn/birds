@@ -6,7 +6,6 @@ Page({
     badges: [],
     titles: [],
     titleIcon: '🎓',
-    totalScore: 0,
     schoolCorrectTotal: 0,
     level: 1,
     completedLevels: 0,
@@ -49,7 +48,6 @@ Page({
       badges,
       titles: [rank.title],
       titleIcon: rank.icon,
-      totalScore: progress.totalScore,
       schoolCorrectTotal: progress.totalScore,
       level: rank.level,
       completedLevels: progress.completedLevels.length,
@@ -60,16 +58,6 @@ Page({
     });
   },
 
-  getTitleIcon() {
-    const iconMap = {
-      '观鸟学徒': '🎓',
-      '观鸟学者': '📚',
-      '观鸟专家': '🎖️',
-      '观鸟大师': '👑'
-    };
-    return iconMap[this.data.titles[0]] || '🎓';
-  },
-
   goToAvatarShop() {
     wx.navigateTo({
       url: '/pages/avatar-shop/avatar-shop'
@@ -77,6 +65,10 @@ Page({
   },
 
   generatePoster() {
+    // 防抖：生成中忽略重复触发，避免快速双击引发两次生成与两次保存授权弹窗
+    if (this._generating) return;
+    this._generating = true;
+
     // 显示加载中
     wx.showLoading({ title: '生成海报中...' });
 
@@ -84,7 +76,7 @@ Page({
     query.select('#poster-canvas').fields({ node: true, size: true }).exec((res) => {
       const entry = res && res[0];
       const node = entry && entry.node;
-      if (!node) { wx.hideLoading(); wx.showToast({ title: '生成失败', icon: 'none' }); return; }
+      if (!node) { this._generating = false; wx.hideLoading(); wx.showToast({ title: '生成失败', icon: 'none' }); return; }
       const info = wx.getWindowInfo();
       const dpr = (info && info.pixelRatio) || 2;
       node.width = info.windowWidth * dpr;
@@ -95,7 +87,7 @@ Page({
       wx.canvasToTempFilePath({
         canvas: node,
         success: (r) => this.savePoster(r.tempFilePath),
-        fail: () => { wx.hideLoading(); wx.showToast({ title: '生成失败', icon: 'none' }); }
+        fail: () => { this._generating = false; wx.hideLoading(); wx.showToast({ title: '生成失败', icon: 'none' }); }
       });
     });
   },
@@ -166,12 +158,14 @@ Page({
     wx.saveImageToPhotosAlbum({
       filePath,
       success: () => {
+        this._generating = false;
         wx.showToast({
           title: '海报已保存到相册',
           icon: 'success'
         });
       },
       fail: (e) => {
+        this._generating = false;
         if (/auth deny|authorize/i.test(e.errMsg)) {
           wx.showModal({
             title: '需要相册权限',

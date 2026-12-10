@@ -9,27 +9,20 @@ Page({
     score: 0,
     quizStarted: false,
     quizCompleted: false,
-    difficulty: 'medium',
     userAnswer: '',
     showResult: false,
     correctAnswer: '',
     feedback: ''
   },
 
-  onLoad(options) {
-    // Get difficulty from options
-    const difficulty = options.difficulty || 'medium';
-    this.setData({
-      difficulty: difficulty
-    });
-
+  onLoad() {
     // Initialize the quiz
     this.initQuiz();
   },
 
   initQuiz() {
-    // Generate quiz questions based on difficulty
-    const questions = this.generateQuestions(this.data.difficulty);
+    // Generate quiz questions
+    const questions = this.generateQuestions();
 
     this.setData({
       questions: questions,
@@ -44,7 +37,7 @@ Page({
     }
   },
 
-  generateQuestions(difficulty) {
+  generateQuestions() {
     // Sample questions - in a real app, these would come from a data source
     const allQuestions = [
       {
@@ -84,19 +77,8 @@ Page({
       }
     ];
 
-    // Filter questions based on difficulty
-    let filteredQuestions = allQuestions;
-
-    if (difficulty === 'hard') {
-      // For hard difficulty, use more challenging questions if available
-      filteredQuestions = allQuestions.slice(0, 3); // Less questions but harder
-    } else if (difficulty === 'easy') {
-      // For easy difficulty, use simpler questions
-      filteredQuestions = allQuestions;
-    }
-
     // 洗牌：复制后打乱，不原地修改源数组
-    return [...filteredQuestions].sort(() => Math.random() - 0.5);
+    return [...allQuestions].sort(() => Math.random() - 0.5);
   },
 
   loadQuestion() {

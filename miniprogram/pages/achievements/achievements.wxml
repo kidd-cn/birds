@@ -116,20 +116,20 @@
         <text class="rank-name">观鸟学徒</text>
         <text class="rank-status">✓</text>
       </view>
-      <view class="rank-item {{completedLevels >= 4 ? 'active' : ''}}">
+      <view class="rank-item {{level >= 2 ? 'active' : ''}}">
         <text class="rank-icon">📚</text>
         <text class="rank-name">观鸟学者</text>
-        <text class="rank-status">{{completedLevels >= 4 ? '✓' : ''}}</text>
+        <text class="rank-status">{{level >= 2 ? '✓' : ''}}</text>
       </view>
-      <view class="rank-item {{completedLevels >= 8 ? 'active' : ''}}">
+      <view class="rank-item {{level >= 3 ? 'active' : ''}}">
         <text class="rank-icon">🎖️</text>
         <text class="rank-name">观鸟专家</text>
-        <text class="rank-status">{{completedLevels >= 8 ? '✓' : ''}}</text>
+        <text class="rank-status">{{level >= 3 ? '✓' : ''}}</text>
       </view>
-      <view class="rank-item {{completedLevels >= 12 ? 'active' : ''}}">
+      <view class="rank-item {{level >= 4 ? 'active' : ''}}">
         <text class="rank-icon">👑</text>
         <text class="rank-name">观鸟大师</text>
-        <text class="rank-status">{{completedLevels >= 12 ? '✓' : ''}}</text>
+        <text class="rank-status">{{level >= 4 ? '✓' : ''}}</text>
       </view>
     </view>
   </view>
