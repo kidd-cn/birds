@@ -4,7 +4,8 @@ const { installWxMock, capturePage, createPageInstance, loadModule } = require('
 const REPO = path.resolve(__dirname, '../../..');
 let wx, page, ps;
 const canvasNode = () => {
-  const ctx = { fillStyle: '#000', font: '', textAlign: '', scale: jest.fn(), fillRect: jest.fn(), fillText: jest.fn(),
+  const ctx = { fillStyle: '#000', font: '', textAlign: '', _texts: [], scale: jest.fn(), fillRect: jest.fn(),
+    fillText: jest.fn(function (text) { this._texts.push({ style: this.fillStyle, text: String(text) }); }),
     beginPath: jest.fn(), arc: jest.fn(), fill: jest.fn(), stroke: jest.fn() };
   return { width: 375, height: 667, getContext: () => ctx };
 };
@@ -58,6 +59,14 @@ it('海报编排：canvasToTempFilePath 收到 canvas，保存成功 toast', () 
   expect(wx.canvasToTempFilePath).toHaveBeenCalledWith(expect.objectContaining({ canvas: expect.any(Object) }));
   expect(wx.saveImageToPhotosAlbum).toHaveBeenCalled();
   expect(wx.showToast).toHaveBeenCalledWith(expect.objectContaining({ title: '海报已保存到相册' }));
+});
+
+it('海报称号名使用深色文字（不再白字画在浅色区）', () => {
+  page.onShow(); page.generatePoster();
+  const texts = page.__lastPosterCtx._texts;
+  const titleCall = texts.find(t => t.text === page.data.titles[0]);
+  expect(titleCall).toBeDefined();
+  expect(String(titleCall.style).toLowerCase()).toBe('#2c3e50');
 });
 
 it('保存被拒授权时弹窗并引导 openSetting', () => {

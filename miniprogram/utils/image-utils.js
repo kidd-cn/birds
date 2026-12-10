@@ -4,7 +4,7 @@
  * 只接受两类图片地址，其余一律回退 DEFAULT_BIRD_IMAGE：
  * - 本地包内图片：/images/<相对路径>.(jpg|jpeg|png|gif)，大小写不敏感，
  *   允许缺省前导斜杠（自动补齐），拒绝路径穿越（..）；
- * - 外链：http:// 或 https:// 开头且非 WebP。
+ * - 外链：http(s):// 开头（大小写不敏感）且非 WebP。
  */
 
 const DEFAULT_BIRD_IMAGE = '/images/default-bird.jpg';

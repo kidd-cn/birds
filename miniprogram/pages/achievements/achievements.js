@@ -82,6 +82,7 @@ Page({
       node.width = info.windowWidth * dpr;
       node.height = info.windowHeight * 0.8 * dpr;
       const ctx = node.getContext('2d');
+      this.__lastPosterCtx = ctx;
       ctx.scale(dpr, dpr);
       this.drawPoster(ctx, info.windowWidth, info.windowHeight * 0.8);
       wx.canvasToTempFilePath({
@@ -112,6 +113,7 @@ Page({
     ctx.fillText(this.data.titleIcon, w / 2, 138);
 
     ctx.font = 'bold 36px sans-serif';
+    ctx.fillStyle = '#2c3e50';
     ctx.fillText(this.data.titles[0], w / 2, 205);
 
     // 统计信息
