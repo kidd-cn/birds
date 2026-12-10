@@ -78,7 +78,7 @@ birds/
 
 ## 使用方法
 
-1. 在微信开发者工具中**从仓库根目录导入**此项目(根目录 `project.config.json` 已配置 `miniprogramRoot`,旧 `miniprogram/` 入口已删除)
+1. 在微信开发者工具中**从仓库根目录导入**此项目(根目录 `project.config.json` 已配置 `miniprogramRoot`,旧「直接打开 `miniprogram/` 目录」入口已不可用,其独立配置已并入仓库根目录)
 2. 首次使用前请 `npm install` 安装 devDependencies(jest / sharp)
 3. 云开关默认本地模式:`miniprogram/utils/config.js` 中 `cloudEnabled: false`,无需开通云环境即可完整体验;如需云端数据,将其改为 `true` 并填入真实 `cloudEnvId`,再部署 `cloudfunctions/` 下的云函数(详见 `CLOUD_DEPLOY_GUIDE.md`)
 4. 编译并预览小程序
