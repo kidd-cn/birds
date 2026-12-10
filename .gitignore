@@ -20,6 +20,8 @@ Thumbs.db
 .env
 .env.local
 .env.*.local
+project.private.config.json
+.code-review-graph/
 
 # WeChat DevTools cache
 miniprogram_npm/
