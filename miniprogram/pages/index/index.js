@@ -728,10 +728,12 @@ Page({
         success: (res) => {
           const result = res && res.result;
           if (result && result.found) {
+            // 百科鸟按本地鸟同款元信息版式呈现：从来源观鸟点补上下文字段
+            // （地点标「特色鸟种」出处、栖息环境取该点；时间/观察者无数据，留空不造假）
+            const storedSpot = wx.getStorageSync('selectedSpot');
+            const contextSpot = storedSpot && storedSpot.name ? findSpotByName(storedSpot.name) : null;
             this.setData({
               showDetail: true,
-              // 合成鸟对象：无观鸟记录字段（弹层对这些字段本就无条件绑定、缺省渲染为空，
-              // 这里补空串占位）；fromBaike 标记来源，imageUrl 已由云函数并入 w_480 缩放
               currentBird: {
                 species: pendingSpecies,
                 commonName: result.title || pendingSpecies,
@@ -740,7 +742,8 @@ Page({
                 imageUrl: result.imageUrl || '',
                 fromBaike: true,
                 sourceUrl: result.sourceUrl,
-                locationName: '',
+                locationName: storedSpot && storedSpot.name ? `${storedSpot.name}（特色鸟种）` : '',
+                habitat: contextSpot ? contextSpot.habitat : '',
                 season: '',
                 date: '',
                 time: '',

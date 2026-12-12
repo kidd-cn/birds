@@ -140,9 +140,10 @@
       <view class="bird-scientific-name">{{currentBird.scientificName}}</view>
       <view class="bird-description">{{currentBird.description}}</view>
 
-      <!-- 附加信息（观察记录元数据；百科词条无这些字段，弹层时整块隐藏避免空标签行） -->
-      <view class="bird-additional-info" wx:if="{{!currentBird.fromBaike}}">
-        <view class="info-item">
+      <!-- 附加信息（元数据同款版式）。百科词条按本地格式呈现可用字段：
+           地点标「特色鸟种」出处、栖息环境取所选点；时间/观察者无数据行隐藏 -->
+      <view class="bird-additional-info" wx:if="{{!currentBird.fromBaike || currentBird.locationName}}">
+        <view class="info-item" wx:if="{{currentBird.locationName}}">
           <text class="info-label">观察地点：</text>
           <text class="info-value">{{currentBird.locationName}}</text>
         </view>
@@ -150,19 +151,19 @@
           <text class="info-label">栖息环境：</text>
           <text class="info-value">{{currentBird.spotInfo.habitat}}</text>
         </view>
-        <view class="info-item" wx:else>
+        <view class="info-item" wx:elif="{{currentBird.habitat}}">
           <text class="info-label">栖息环境：</text>
           <text class="info-value">{{currentBird.habitat}}</text>
         </view>
-        <view class="info-item">
+        <view class="info-item" wx:if="{{currentBird.season}}">
           <text class="info-label">最佳观赏季节：</text>
           <text class="info-value">{{currentBird.season}}</text>
         </view>
-        <view class="info-item">
+        <view class="info-item" wx:if="{{currentBird.date}}">
           <text class="info-label">观察时间：</text>
           <text class="info-value">{{currentBird.date}} {{currentBird.time}}</text>
         </view>
-        <view class="info-item">
+        <view class="info-item" wx:if="{{currentBird.observer}}">
           <text class="info-label">观察者：</text>
           <text class="info-value">{{currentBird.observer}}</text>
         </view>

@@ -163,6 +163,26 @@ it('未命中 + 云开 + 云函数返回 found：合成百度百科鸟进弹层�
   expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);
 });
 
+it('百科鸟按本地格式呈现：地点标特色鸟种出处、栖息环境取所选点', () => {
+  config.CONFIG.cloudEnabled = true; config.CONFIG.cloudEnvId = 'env-1';
+  wx.cloud.callFunction.mockImplementation((opts) => {
+    if (opts && opts.success) {
+      opts.success({ result: { found: true, title: '白鹭', abstract: '摘要文本。',
+        imageUrl: 'https://example.com/e.jpg', scientificName: 'Egretta garzetta',
+        sourceUrl: `https://baike.baidu.com/item/${encodeURIComponent('白鹭')}` } });
+    }
+  });
+  wx.__storage.set('pendingBirdSpecies', '白鹭');
+  wx.__storage.set('selectedSpot', { name: '深圳湾公园', coordinates: { latitude: 22.52, longitude: 113.993 } });
+  page.loadLocalBirdData();
+
+  expect(page.data.currentBird.fromBaike).toBe(true);
+  // 与本地鸟同款元信息块：地点标特色鸟种出处、栖息环境取所选点
+  expect(page.data.currentBird.locationName).toBe('深圳湾公园（特色鸟种）');
+  expect(page.data.currentBird.habitat).toBe('滨海湿地');
+  expect(page.data.currentBird.time).toBe('');   // 无数据不造假：时间/观察者仍为空
+});
+
 it('未命中 + 云开 + found:false：复制百科链接并提示，不弹层', () => {
   config.CONFIG.cloudEnabled = true; config.CONFIG.cloudEnvId = 'env-1';
   wx.cloud.callFunction.mockImplementation((opts) => {
@@ -242,8 +262,10 @@ it('百科来源标注行：文案、复制处理函数与 fromBaike 条件渲�
   expect(wxml).toContain('内容来自百度百科 · 点按复制原文链接');
   expect(wxml).toContain('bindtap="copyBaikeSource"');
   expect(wxml).toContain('wx:if="{{currentBird.fromBaike}}"');
-  // 记录元信息块对百科弹层整体隐藏（词条无观察地点/季节/时间/观察者等字段，避免空标签行）
-  expect(wxml).toContain('wx:if="{{!currentBird.fromBaike}}"');
+  // 记录元信息块对百科弹层按同款版式呈现可用字段（地点/栖息环境有值，时间/观察者行隐藏）
+  expect(wxml).toContain('wx:if="{{!currentBird.fromBaike || currentBird.locationName}}"');
+  expect(wxml).toContain('wx:if="{{currentBird.date}}"');
+  expect(wxml).toContain('wx:if="{{currentBird.observer}}"');
 });
 
 it('地图标记 label 使用主题绿字面量', () => {
