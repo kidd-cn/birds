@@ -56,3 +56,10 @@ it('山体分组含深圳前十座山与大小南山（按海拔序）', () => {
     '大南山', '小南山'
   ]);
 });
+
+it('大型公园分组含桂湾公园与前海石公园', () => {
+  const { PLACE_GROUPS } = require('../../miniprogram/utils/birdEncyclopedia');
+  const parks = PLACE_GROUPS.find(g => g.label === '大型公园').places;
+  expect(parks).toContain('桂湾公园');
+  expect(parks).toContain('前海石公园');
+});
