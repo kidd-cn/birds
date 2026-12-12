@@ -157,3 +157,38 @@
   font-size: 26rpx;
   padding: 80rpx 0;
 }
+
+/* ===== 详情弹层页面级样式（app.wxss 有骨架，以下为 index 同款详情块） ===== */
+.bird-additional-info {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.info-item {
+  display: flex;
+  margin: 10rpx 0;
+  font-size: 24rpx;
+}
+
+.info-label {
+  color: var(--text-secondary);
+  min-width: 160rpx;
+}
+
+.info-value {
+  color: var(--text-primary);
+  flex: 1;
+  word-wrap: break-word;
+}
+
+.baike-source-row {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--border-light);
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  text-align: center;
+  flex-shrink: 0;
+}

@@ -1,8 +1,12 @@
 // 鸟类大全页：双维筛选与列表。
-const { installWxMock, capturePage, createPageInstance } = require('../../helpers/wx-mock');
-let wx, page;
+const { installWxMock, capturePage, createPageInstance, loadModule } = require('../../helpers/wx-mock');
+let wx, page, config;
 const buildPage = () => createPageInstance(capturePage('miniprogram/pages/bird-encyclopedia/bird-encyclopedia'));
-beforeEach(() => { wx = installWxMock(); page = buildPage(); });
+// config 必须在 buildPage() 之后加载（capturePage 内部 resetModules）
+beforeEach(() => {
+  wx = installWxMock(); page = buildPage(); config = loadModule('miniprogram/utils/config');
+  config.CONFIG.cloudEnabled = false; config.CONFIG.cloudEnvId = '';
+});
 
 it('onLoad 装载全量并按区域文本展开', () => {
   page.onLoad({});
@@ -33,4 +37,31 @@ it('筛选空态与复位', () => {
   page.onResidencyTab({ currentTarget: { dataset: { index: 0 } } });
   page.applyFilter();
   expect(page.data.count).toBe(page.data.birds.length);
+});
+
+it('本地命中：点鸟种直接出现记录详情', () => {
+  page.onLoad({});
+  page.onBirdTap({ currentTarget: { dataset: { name: '大白鹭' } } });
+  expect(page.data.showDetail).toBe(true);
+  expect(page.data.currentBird.species).toBe('大白鹭');
+  expect(page.data.currentBird.locationName).toBeTruthy();
+});
+
+it('未命中 + 云开：百科合成，元信息留空不造假', () => {
+  config.CONFIG.cloudEnabled = true; config.CONFIG.cloudEnvId = 'env-1';
+  wx.cloud.callFunction.mockImplementation((o) => o.success({ result: {
+    found: true, title: '珠颈斑鸠', abstract: '摘要。', imageUrl: '',
+    scientificName: 'Spilopelia chinensis', sourceUrl: 'https://baike.baidu.com/item/x' } }));
+  page.onLoad({});
+  page.onBirdTap({ currentTarget: { dataset: { name: '珠颈斑鸠' } } });
+  expect(page.data.currentBird.fromBaike).toBe(true);
+  expect(page.data.currentBird.locationName).toBe('');
+  expect(page.data.currentBird.habitat).toBe('');
+});
+
+it('未命中 + 云关：复制百科链接降级不崩溃', () => {
+  page.onLoad({});
+  expect(() => page.onBirdTap({ currentTarget: { dataset: { name: '珠颈斑鸠' } } })).not.toThrow();
+  expect(wx.setClipboardData).toHaveBeenCalledWith(expect.objectContaining({
+    data: expect.stringContaining('baike.baidu.com') }));
 });

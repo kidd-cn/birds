@@ -7,6 +7,48 @@
             wx:for="{{residencyTabs}}" wx:key="*this"
             bindtap="onResidencyTab" data-index="{{index}}">{{item}}</text>
     </view>
+  <!-- 鸟种详情弹层（版式与地图页弹层一致） -->
+  <view class="bird-detail-modal" wx:if="{{showDetail}}">
+    <view class="bird-detail-header">
+      <text class="bird-detail-close" bindtap="closeDetail">✕</text>
+      <text class="bird-detail-title">{{currentBird.commonName || currentBird.species}}</text>
+      <text></text>
+    </view>
+
+    <image class="bird-image" src="{{currentBird.imageUrl || '/images/default-bird.jpg'}}" mode="aspectFit"></image>
+
+    <view class="bird-info">
+      <view class="bird-name">{{currentBird.species}}</view>
+      <view class="bird-scientific-name">{{currentBird.scientificName}}</view>
+      <view class="bird-description">{{currentBird.description}}</view>
+
+      <!-- 元信息行按字段门控：百科卡无上下文字段则整行隐藏 -->
+      <view class="bird-additional-info" wx:if="{{!currentBird.fromBaike || currentBird.locationName}}">
+        <view class="info-item" wx:if="{{currentBird.locationName}}">
+          <text class="info-label">观察地点：</text>
+          <text class="info-value">{{currentBird.locationName}}</text>
+        </view>
+        <view class="info-item" wx:if="{{currentBird.habitat}}">
+          <text class="info-label">栖息环境：</text>
+          <text class="info-value">{{currentBird.habitat}}</text>
+        </view>
+        <view class="info-item" wx:if="{{currentBird.season}}">
+          <text class="info-label">最佳观赏季节：</text>
+          <text class="info-value">{{currentBird.season}}</text>
+        </view>
+        <view class="info-item" wx:if="{{currentBird.date}}">
+          <text class="info-label">观察时间：</text>
+          <text class="info-value">{{currentBird.date}} {{currentBird.time}}</text>
+        </view>
+        <view class="info-item" wx:if="{{currentBird.observer}}">
+          <text class="info-label">观察者：</text>
+          <text class="info-value">{{currentBird.observer}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="baike-source-row" wx:if="{{currentBird.fromBaike}}" bindtap="copyBaikeSource">内容来自百度百科 · 点按复制原文链接</view>
+  </view>
     <scroll-view class="region-scroll" scroll-x="{{true}}">
       <view class="region-row">
         <text class="region-chip {{regionFilter === item ? 'active' : ''}}"
