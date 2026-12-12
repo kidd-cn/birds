@@ -19,7 +19,13 @@
     </view>
     <view class="map-menu-item" bindtap="onMenuSeason">
       <text>🌦 季节筛选</text>
-      <text class="map-menu-state">{{seasonFilter}}</text>
+      <text class="map-menu-state">{{seasonFilter}}{{seasonPickerOpen ? ' ▾' : ' ▸'}}</text>
+    </view>
+    <view class="season-picker" wx:if="{{seasonPickerOpen}}">
+      <view class="season-option {{seasonFilter === item ? 'active' : ''}}" wx:for="{{['全部','春季','夏季','秋季','冬季']}}" wx:key="*this" bindtap="onPickSeason" data-filter="{{item}}">
+        <text>{{item}}</text>
+        <text class="season-check" wx:if="{{seasonFilter === item}}">✓</text>
+      </view>
     </view>
     <view class="map-menu-item" bindtap="onMenuEcoLayer">
       <text>🌿 生态敏感区</text>

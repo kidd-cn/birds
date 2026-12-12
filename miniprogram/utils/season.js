@@ -8,6 +8,8 @@ function matchSeason(season, filter) {
   if (!season) return false;
   if (season.includes('全年')) return true;
   if (filter === '夏季') return season.includes('夏');
+  if (filter === '春季') return season.includes('春');
+  if (filter === '秋季') return season.includes('秋');
   if (filter === '冬季') return season.includes('冬');
   return true;
 }

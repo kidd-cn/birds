@@ -593,3 +593,28 @@ page {
   color: var(--text-muted);
   font-size: 30rpx;
 }
+
+/* ===== 季节下拉选项卡（2026-12-12 扩展三轮）===== */
+.season-picker {
+  background: var(--bg-card-alt);
+  padding: 6rpx 0;
+}
+
+.season-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 40rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.season-option.active {
+  color: #175635;
+  font-weight: bold;
+}
+
+.season-check {
+  color: #175635;
+  font-weight: bold;
+}

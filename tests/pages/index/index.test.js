@@ -394,8 +394,11 @@ it('地图菜单：生态/季节/上传三项收口', () => {
 
   page.onToggleMapMenu();
   page.onMenuSeason();
+  expect(page.data.seasonPickerOpen).toBe(true);   // 打开下拉选项卡而非循环
+  expect(page.data.mapMenuOpen).toBe(true);        // 菜单保持展开，选项卡嵌在其中
+  page.onPickSeason({ currentTarget: { dataset: { filter: '夏季' } } });
   expect(page.data.seasonFilter).toBe('夏季');
-  expect(page.data.mapMenuOpen).toBe(false);
+  expect(page.data.seasonPickerOpen).toBe(false);
 
   page.onToggleMapMenu();
   page.onMenuObsForm();

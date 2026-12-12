@@ -32,6 +32,7 @@ Page({
     spotMarkers: [],
     spotCard: null,
     seasonFilter: '全部',
+    seasonPickerOpen: false,
     showObsForm: false,
     obsForm: { species: '', spotIndex: 0, date: '', remark: '' },
     obsSpotNames: [],
@@ -404,7 +405,8 @@ Page({
    * 地图下拉菜单：找附近 / 观鸟点图层 / 活动中心三项收口，动作执行即收菜单。
    */
   onToggleMapMenu() {
-    this.setData({ mapMenuOpen: !this.data.mapMenuOpen });
+    const opening = !this.data.mapMenuOpen;
+    this.setData({ mapMenuOpen: opening, seasonPickerOpen: opening ? this.data.seasonPickerOpen : false });
   },
 
   onMenuFindNearby() {
@@ -428,14 +430,20 @@ Page({
   },
 
   /**
-   * 季节档循环切换：全部 → 夏季 → 冬季 → 全部（空档时 onSeasonFilter
-   * 会 toast 并保持当前档，下一次点击继续循环）
+   * 季节下拉选项卡：展开/收起嵌套选项（春夏秋冬+全部），菜单保持展开。
+   * 空档时 onSeasonFilter 会 toast 并保持当前档。
    */
   onMenuSeason() {
-    this.setData({ mapMenuOpen: false });
-    const order = ['全部', '夏季', '冬季'];
-    const next = order[(order.indexOf(this.data.seasonFilter) + 1) % order.length];
-    this.onSeasonFilter({ currentTarget: { dataset: { filter: next } } });
+    this.setData({ seasonPickerOpen: !this.data.seasonPickerOpen });
+  },
+
+  /**
+   * 选项卡点选：应用季节档并收起选项卡
+   */
+  onPickSeason(e) {
+    const filter = e.currentTarget.dataset.filter;
+    this.setData({ seasonPickerOpen: false });
+    this.onSeasonFilter({ currentTarget: { dataset: { filter } } });
   },
 
   onMenuObsForm() {
