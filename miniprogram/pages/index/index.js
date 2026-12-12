@@ -422,6 +422,27 @@ Page({
     this.showActivityPanel();
   },
 
+  onMenuEcoLayer() {
+    this.setData({ mapMenuOpen: false });
+    this.onToggleEcoLayer();
+  },
+
+  /**
+   * 季节档循环切换：全部 → 夏季 → 冬季 → 全部（空档时 onSeasonFilter
+   * 会 toast 并保持当前档，下一次点击继续循环）
+   */
+  onMenuSeason() {
+    this.setData({ mapMenuOpen: false });
+    const order = ['全部', '夏季', '冬季'];
+    const next = order[(order.indexOf(this.data.seasonFilter) + 1) % order.length];
+    this.onSeasonFilter({ currentTarget: { dataset: { filter: next } } });
+  },
+
+  onMenuObsForm() {
+    this.setData({ mapMenuOpen: false });
+    this.onOpenObsForm();
+  },
+
   /**
    * 提交观察记录：payload 的 locationName/coordinates 必须精确等于所选点
    * （核实后被 featured 查询命中上图，闭环关键）；云不可用不写本地。

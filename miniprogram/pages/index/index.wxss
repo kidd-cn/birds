@@ -373,57 +373,14 @@ page {
 }
 
 /* ===== 季节筛选 chips（2026-12-12 扩展）===== */
-.season-filter {
-  position: fixed;
-  bottom: 50rpx;
-  left: 24rpx;
-  z-index: 998;
-  display: flex;
-  gap: 14rpx;
-}
 
-.season-chip {
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  font-size: 24rpx;
-  padding: 10rpx 28rpx;
-  border-radius: 30rpx;
-  box-shadow: var(--shadow-button-neutral);
-}
 
-.season-chip.active {
-  background: var(--icon-bg);
-  color: #175635;
-  font-weight: bold;
-  box-shadow: var(--shadow-button);
-}
+
+
+
 
 /* ===== 公民科学：记录我的观察（2026-12-12 扩展）===== */
-.obs-entry-btn {
-  position: fixed;
-  bottom: 110rpx;
-  right: 24rpx;
-  z-index: 998;
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  border-radius: 50rpx;
-  padding: 12rpx 26rpx;
-  font-size: 24rpx;
-  font-weight: bold;
-  border: none;
-  box-shadow: var(--shadow-button-neutral);
-  display: flex;
-  align-items: center;
-}
 
-.obs-entry-btn::after {
-  border: none;
-}
-
-.obs-entry-btn:active {
-  opacity: 0.85;
-  transform: translateY(3rpx);
-}
 
 .obs-form-mask {
   position: fixed;
@@ -553,37 +510,7 @@ page {
 }
 
 /* ===== 生态敏感区叠加（2026-12-12 扩展）===== */
-.eco-toggle {
-  position: fixed;
-  bottom: 50rpx;
-  right: 24rpx;
-  z-index: 998;
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  border-radius: 50rpx;
-  padding: 10rpx 26rpx;
-  font-size: 24rpx;
-  font-weight: bold;
-  border: none;
-  box-shadow: var(--shadow-button-neutral);
-  display: flex;
-  align-items: center;
-}
 
-.eco-toggle::after {
-  border: none;
-}
-
-.eco-toggle.on {
-  background: var(--icon-bg);
-  color: #175635;
-  box-shadow: var(--shadow-button);
-}
-
-.eco-toggle:active {
-  opacity: 0.85;
-  transform: translateY(3rpx);
-}
 
 .eco-disclaimer {
   position: fixed;

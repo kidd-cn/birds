@@ -384,3 +384,21 @@ it('地图菜单：开合与三项动作分发', async () => {
   expect(page.data.mapMenuOpen).toBe(false);
   expect(page.data.nearbySpot).toBeTruthy();
 });
+
+it('地图菜单：生态/季节/上传三项收口', () => {
+  page.onLoad({});
+  page.onToggleMapMenu();
+  page.onMenuEcoLayer();
+  expect(page.data.ecoLayerOn).toBe(true);
+  expect(page.data.mapMenuOpen).toBe(false);
+
+  page.onToggleMapMenu();
+  page.onMenuSeason();
+  expect(page.data.seasonFilter).toBe('夏季');
+  expect(page.data.mapMenuOpen).toBe(false);
+
+  page.onToggleMapMenu();
+  page.onMenuObsForm();
+  expect(page.data.showObsForm).toBe(true);
+  expect(page.data.mapMenuOpen).toBe(false);
+});
