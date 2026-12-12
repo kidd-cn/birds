@@ -13,7 +13,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "深圳湾公园",
     aliases: [],
-    coordinates: { latitude: 22.496000, longitude: 113.953000 },
+    coordinates: { latitude: 22.520000, longitude: 113.993000 },
     radius: 1.5, // 1.5km范围
     habitat: "滨海湿地",
     special_species: ["黑脸琵鹭", "大白鹭", "反嘴鹬", "红嘴鸥"]

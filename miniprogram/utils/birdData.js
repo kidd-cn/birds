@@ -26,8 +26,8 @@ const realBirdObservations = [
     scientificName: "Ardea alba",
     commonName: "大白鹭",
     location: {
-      latitude: 22.496000,
-      longitude: 113.953000
+      latitude: 22.520000,
+      longitude: 113.993000
     },
     locationName: "深圳湾公园",
     date: "2026-05-20",
@@ -64,8 +64,8 @@ const realBirdObservations = [
     scientificName: "Recurvirostra avosetta",
     commonName: "反嘴鹬",
     location: {
-      latitude: 22.495400,
-      longitude: 113.953500
+      latitude: 22.520600,
+      longitude: 113.993500
     },
     locationName: "深圳湾公园",
     date: "2026-05-20",
