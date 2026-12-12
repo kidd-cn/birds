@@ -388,14 +388,14 @@ page {
 
 .bird-name {
   font-weight: bold;
-  color: var(--primary-green);
+  color: #175635;
   font-size: 24rpx;
 }
 
 .bird-scientific {
   font-size: 20rpx;
-  color: var(--primary-green);
-  opacity: 0.7;
+  color: #175635;
+  opacity: 0.75;
   margin-left: 6rpx;
   font-style: italic;
 }

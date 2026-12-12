@@ -100,13 +100,13 @@ page {
 }
 
 .status-points text {
-  color: var(--text-accent);
+  color: #175635;
   font-size: 24rpx;
   font-weight: bold;
 }
 
 .status-points .status-points-label {
-  color: rgba(46, 139, 87, 0.85);
+  color: rgba(23, 86, 53, 0.8);
   font-size: 20rpx;
   font-weight: normal;
   margin-left: 10rpx;
