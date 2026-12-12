@@ -309,6 +309,30 @@ Page({
       mapIncludePoints,
       ...(options.extra || {})
     });
+
+    // 唯一消费挂点：本地/云上所有 birdData 装载路径都经过这里，
+    // 保证弹出详情时数据已就绪（云端异步路径 onLoad 末尾尚未加载完）
+    this.consumePendingBirdDetail();
+  },
+
+  /**
+   * 一次性消费 birding-spots 页特色鸟种 chip 写入的 pendingBirdId：
+   * 按 id 在 birdData 中匹配，命中即按 onMarkerTap 同路径弹出详情；
+   * 无论命中与否都清除 key，陈旧/非法 id 仅清除不报错，后续
+   * onShow 重新加载也不会再次弹出。
+   */
+  consumePendingBirdDetail() {
+    const pendingId = wx.getStorageSync('pendingBirdId');
+    if (pendingId === '' || pendingId === null || pendingId === undefined) return;
+
+    wx.removeStorageSync('pendingBirdId');
+    const selectedBird = this.data.birdData.find(bird => bird.id === pendingId);
+    if (selectedBird) {
+      this.setData({
+        showDetail: true,
+        currentBird: selectedBird
+      });
+    }
   },
 
   /**
