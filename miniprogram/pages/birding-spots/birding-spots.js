@@ -258,6 +258,20 @@ Page({
   },
 
   /**
+   * 一键导航：拉起微信内置地图导航到当前观鸟点
+   */
+  onNavigateToSpot() {
+    const spot = this.data.selectedSpot;
+    if (!spot || !spot.coordinates) return;
+    wx.openLocation({
+      latitude: Number(spot.coordinates.latitude),
+      longitude: Number(spot.coordinates.longitude),
+      name: spot.name,
+      address: spot.location || ''
+    });
+  },
+
+  /**
    * 用户点击右上角分享
    */
   onShareAppMessage() {

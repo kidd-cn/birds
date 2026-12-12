@@ -151,6 +151,7 @@
             <text class="info-label">保护状况：</text>
             <text class="info-value">{{selectedSpot.ecology.conservationStatus || '未提供'}}</text>
           </view>
+          <button class="spot-nav-btn" bindtap="onNavigateToSpot">🧭 导航到这里</button>
         </view>
       </view>
     </view>

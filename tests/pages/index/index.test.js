@@ -1,5 +1,6 @@
 const fs = require('fs'), path = require('path');
 const { installWxMock, capturePage, createPageInstance, loadModule } = require('../../helpers/wx-mock');
+const { SHENZHEN_BIRDING_SPOTS } = require('../../../miniprogram/utils/birdingSpots');
 let wx, page, config;
 const buildPage = () => createPageInstance(capturePage('miniprogram/pages/index/index'));
 // config 必须在 buildPage() 之后加载：capturePage 内部会 resetModules，
@@ -250,4 +251,23 @@ it('地图标记 label 使用主题绿字面量', () => {
   const m = page.data.markers[0];
   expect(m.callout.bgColor).toBe('#ffffff');
   expect(m.label.bgColor).toBe('#2e8b57');
+});
+
+it('找附近：定位成功显示最近点卡片', async () => {
+  await page.onFindNearby();
+  expect(page.data.nearbySpot.spot.name).toBeTruthy();
+  expect(page.data.nearbySpot.distanceM).toBeGreaterThan(0);
+});
+
+it('找附近：拒绝授权 toast 降级不崩溃', async () => {
+  wx.__locationDenied = true;
+  await expect(page.onFindNearby()).resolves.not.toThrow();
+  expect(wx.showToast).toHaveBeenCalled();
+  wx.__locationDenied = false;
+});
+
+it('导航：openLocation 收到所选点坐标与名称', () => {
+  page.onNavigateToSpot(SHENZHEN_BIRDING_SPOTS[0]);
+  expect(wx.openLocation).toHaveBeenCalledWith(expect.objectContaining({
+    latitude: 22.52, longitude: 113.993, name: '深圳湾公园' }));
 });

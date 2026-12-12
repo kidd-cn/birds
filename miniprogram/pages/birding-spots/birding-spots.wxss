@@ -390,3 +390,25 @@ page {
   margin-left: 6rpx;
   font-style: italic;
 }
+/* ===== 导航按钮（2026-12-12 扩展）===== */
+.spot-nav-btn {
+  margin: 30rpx 24rpx 0;
+  background: var(--gradient-primary);
+  color: #fff;
+  border-radius: 50rpx;
+  padding: 14rpx 0;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: var(--shadow-button);
+}
+
+.spot-nav-btn::after {
+  border: none;
+}
+
+.spot-nav-btn:active {
+  opacity: 0.85;
+  transform: translateY(4rpx);
+  box-shadow: var(--shadow-button-press);
+}

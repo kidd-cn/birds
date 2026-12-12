@@ -30,6 +30,16 @@
     show-location="{{true}}"
   ></map>
 
+  <!-- 找附近观鸟点：定位 → 最近点卡片 → 导航 -->
+  <button class="find-nearby-btn" bindtap="onFindNearby">📍 找附近</button>
+  <view class="nearby-card" wx:if="{{nearbySpot}}">
+    <view class="nearby-info">
+      <text class="nearby-name">{{nearbySpot.spot.name}}</text>
+      <text class="nearby-distance">{{nearbySpot.distanceM >= 1000 ? (nearbySpot.distanceM / 1000).toFixed(1) + ' km' : nearbySpot.distanceM + ' m'}}</text>
+    </view>
+    <button class="nearby-nav-btn" bindtap="onNavNearby">🧭 导航</button>
+  </view>
+
   <!-- 鸟类详情弹窗 -->
   <view class="bird-detail-modal" wx:if="{{showDetail}}">
     <view class="bird-detail-header">

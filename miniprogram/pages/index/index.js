@@ -1,5 +1,7 @@
 // pages/index/index.js
 const { isCloudEnabled } = require('../../utils/config');
+const { findNearestSpot } = require('../../utils/geo');
+const { SHENZHEN_BIRDING_SPOTS } = require('../../utils/birdingSpots');
 const { matchesSpot, findSpotByName } = require('../../utils/birdingSpots');
 const { realBirdObservations } = require('../../utils/birdData');
 const { DEFAULT_BIRD_IMAGE, normalizeBirdImageUrl } = require('../../utils/image-utils');
@@ -13,6 +15,7 @@ Page({
     latitude: 22.547000,   // 深圳中心纬度
     scale: 12,
     markers: [],
+    nearbySpot: null,
     mapIncludePoints: [],
     showDetail: false,
     currentBird: {},
@@ -187,6 +190,50 @@ Page({
         showDetail: true,
         currentBird: selectedBird
       });
+    }
+  },
+
+  /**
+   * 找附近观鸟点：定位 → 本地对 6 大观鸟点算距离 → 最近点卡片。
+   * 拒绝授权为一等路径：toast 降级并引导手动选点，不阻塞使用。
+   */
+  onFindNearby() {
+    return new Promise((resolve) => {
+      wx.getLocation({
+        success: (res) => {
+          const nearest = findNearestSpot(res.latitude, res.longitude, SHENZHEN_BIRDING_SPOTS);
+          if (nearest) {
+            this.setData({ nearbySpot: nearest });
+          }
+          resolve();
+        },
+        fail: () => {
+          wx.showToast({ title: '未获得定位权限，请手动选择观鸟点', icon: 'none' });
+          resolve();
+        }
+      });
+    });
+  },
+
+  /**
+   * 一键导航：拉起微信内置地图导航到指定观鸟点。
+   * @param {object} spot birdingSpots 条目（coordinates/location/name）
+   */
+  onNavigateToSpot(spot) {
+    wx.openLocation({
+      latitude: spot.coordinates.latitude,
+      longitude: spot.coordinates.longitude,
+      name: spot.name,
+      address: spot.location || ''
+    });
+  },
+
+  /**
+   * 最近点卡片的导航入口（WXML 不能直接传对象参数，经 data 中转）
+   */
+  onNavNearby() {
+    if (this.data.nearbySpot) {
+      this.onNavigateToSpot(this.data.nearbySpot.spot);
     }
   },
 
