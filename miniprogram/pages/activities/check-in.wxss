@@ -17,10 +17,10 @@
 }
 
 .checkin-card {
-  background: white;
-  border-radius: 15px;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
   padding: 25px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  box-shadow: var(--shadow-card);
   color: var(--text-primary);
   margin-bottom: 20px;
 }
@@ -91,8 +91,8 @@
 }
 
 .tips-section {
-  background: rgba(255,255,255,0.1);
-  border-radius: 10px;
+  background: var(--bg-card-alt);
+  border-radius: var(--radius-small);
   padding: 20px;
   margin-bottom: 20px;
 }
@@ -121,7 +121,7 @@
 .action-button {
   flex: 1;
   padding: 12px;
-  border-radius: 5px;
+  border-radius: var(--radius-small);
   font-size: 16px;
   border: none;
   color: white;

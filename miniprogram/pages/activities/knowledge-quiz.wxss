@@ -38,8 +38,8 @@
 }
 
 .question-container {
-  background: var(--gradient-primary);
-  border-radius: 10px;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
   padding: 20px;
   box-shadow: var(--shadow-card);
 }
@@ -60,7 +60,7 @@
 .option-button {
   background-color: var(--bg-card);
   border: 1px solid var(--border-light);
-  border-radius: 5px;
+  border-radius: var(--radius-small);
   padding: 12px;
   margin: 5px 0;
   color: var(--text-primary);
@@ -84,7 +84,7 @@
   margin-top: 15px;
   padding: 10px;
   background-color: var(--bg-card-alt);
-  border-radius: 5px;
+  border-radius: var(--radius-small);
 }
 
 .completion-screen {
@@ -94,7 +94,7 @@
 
 .completion-message {
   background: var(--gradient-primary);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   padding: 30px;
   box-shadow: var(--shadow-card);
   margin-bottom: 30px;
@@ -133,7 +133,7 @@
   flex: 1;
   max-width: 150px;
   padding: 12px;
-  border-radius: 5px;
+  border-radius: var(--radius-small);
   font-size: 16px;
   border: none;
 }

@@ -38,10 +38,10 @@
 }
 
 .question-container {
-  background: white;
-  border-radius: 10px;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
   padding: 20px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: var(--shadow-card);
 }
 
 .bird-image-container {
@@ -52,7 +52,7 @@
 .bird-image {
   width: 200px;
   height: 200px;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
 }
 
 .options-container {
@@ -64,7 +64,7 @@
 .option-button {
   background-color: #e3f2fd;
   border: 1px solid #bbdefb;
-  border-radius: 5px;
+  border-radius: var(--radius-small);
   padding: 12px;
   margin: 5px 0;
   color: var(--info);
@@ -88,7 +88,7 @@
   margin-top: 15px;
   padding: 10px;
   background-color: var(--bg-card-alt);
-  border-radius: 5px;
+  border-radius: var(--radius-small);
 }
 
 .correct-answer-text {
@@ -104,10 +104,10 @@
 }
 
 .completion-message {
-  background: white;
-  border-radius: 10px;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
   padding: 30px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: var(--shadow-card);
   margin-bottom: 30px;
 }
 
@@ -137,8 +137,8 @@
   margin: 20px 0;
   padding: 15px;
   background-color: white;
-  border-radius: 10px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .results-subtitle {
@@ -215,7 +215,7 @@
   flex: 1;
   max-width: 150px;
   padding: 12px;
-  border-radius: 5px;
+  border-radius: var(--radius-small);
   font-size: 16px;
   border: none;
 }
