@@ -41,11 +41,11 @@ page {
   /* 渐变与图标底色（2026-12-12 精修新增） */
   --gradient-primary: linear-gradient(135deg, #2e8b57, #3cb371);
   --icon-bg: #e8f5e9;
-  /* 键帽式立体 v3：静态即立体——顶缘内高光(受光面)+加厚底侧棱+深环境影 */
-  --shadow-button: inset 0 3rpx 0 rgba(255, 255, 255, 0.35), 0 8rpx 0 #1f6b41, 0 14rpx 24rpx rgba(46, 139, 87, 0.3);
-  --shadow-button-press: inset 0 2rpx 0 rgba(255, 255, 255, 0.3), 0 2rpx 0 #1f6b41, 0 4rpx 8rpx rgba(46, 139, 87, 0.25);
-  --shadow-button-neutral: inset 0 2rpx 0 rgba(255, 255, 255, 0.25), 0 5rpx 0 #616f70, 0 10rpx 16rpx rgba(0, 0, 0, 0.18);
-  --shadow-button-neutral-press: 0 1rpx 0 #616f70, 0 2rpx 5rpx rgba(0, 0, 0, 0.18);
+  /* 键帽式立体 v4：深色侧棱强化明暗对比——立体的本质是棱与面的色差 */
+  --shadow-button: inset 0 3rpx 0 rgba(255, 255, 255, 0.5), inset 0 -4rpx 6rpx rgba(0, 0, 0, 0.15), 0 10rpx 0 #175635, 0 18rpx 30rpx rgba(23, 86, 53, 0.35);
+  --shadow-button-press: inset 0 2rpx 0 rgba(255, 255, 255, 0.4), 0 3rpx 0 #175635, 0 5rpx 10rpx rgba(23, 86, 53, 0.3);
+  --shadow-button-neutral: inset 0 2rpx 0 rgba(255, 255, 255, 0.3), 0 6rpx 0 #4d585a, 0 12rpx 18rpx rgba(0, 0, 0, 0.25);
+  --shadow-button-neutral-press: 0 2rpx 0 #4d585a, 0 3rpx 6rpx rgba(0, 0, 0, 0.22);
 
   background-color: var(--bg-page);
   color: var(--text-primary);

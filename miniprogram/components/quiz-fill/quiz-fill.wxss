@@ -119,7 +119,7 @@
   width: 100%;
   padding: 24rpx;
   background: var(--info);
-  box-shadow: inset 0 3rpx 0 rgba(255, 255, 255, 0.3), 0 8rpx 0 #2471a3, 0 14rpx 24rpx rgba(52, 152, 219, 0.28);
+  box-shadow: inset 0 3rpx 0 rgba(255, 255, 255, 0.4), inset 0 -4rpx 6rpx rgba(0, 0, 0, 0.12), 0 10rpx 0 #1a5c8a, 0 18rpx 30rpx rgba(26, 92, 138, 0.35);
   color: #fff;
   border-radius: 16rpx;
   font-size: 28rpx;
@@ -130,5 +130,5 @@
 .next-button:active {
   opacity: 0.85;
   transform: translateY(4rpx);
-  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.25), 0 2rpx 0 #2471a3, 0 4rpx 8rpx rgba(52, 152, 219, 0.22);
+  box-shadow: 0 3rpx 0 #1a5c8a, 0 5rpx 10rpx rgba(26, 92, 138, 0.3);
 }
