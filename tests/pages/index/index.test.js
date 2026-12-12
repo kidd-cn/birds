@@ -283,13 +283,17 @@ it('找附近：跳转最近点（居中+缩放+自动开观鸟点图层），�
   expect(page.data.mapIncludePoints).toHaveLength(2);
 });
 
-it('离开页面自动还原默认设置（居中/缩放/图层）', () => {
+it('离开页面自动还原默认设置（居中/缩放/图层）', async () => {
+  await page.onFindNearby();   // 进入跳转态：中心=最近点、scale14、图层开（prime，保证还原断言非空转）
+  expect(page.data.spotLayerOn).toBe(true);
   page.onHide();
   expect(page.data.spotLayerOn).toBe(false);
   expect(page.data.markers.some(m => m.id >= 2001)).toBe(false);
   expect(page.data.latitude).toBeCloseTo(22.547);
   expect(page.data.longitude).toBeCloseTo(114.085947);
   expect(page.data.scale).toBe(12);
+  expect(page.data.mapIncludePoints).toHaveLength(0);
+  expect(page.data.spotCard).toBeNull();
   expect(page.data.nearbySpot).toBeNull();
 });
 
