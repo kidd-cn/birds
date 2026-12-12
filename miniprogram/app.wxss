@@ -41,6 +41,8 @@ page {
   /* 渐变与图标底色（2026-12-12 精修新增） */
   --gradient-primary: linear-gradient(135deg, #2e8b57, #3cb371);
   --icon-bg: #e8f5e9;
+  --shadow-button: 0 4rpx 16rpx rgba(46, 139, 87, 0.3);   /* 主按钮高程阴影 */
+  --shadow-button-neutral: 0 4rpx 12rpx rgba(0, 0, 0, 0.15); /* 次级按钮 */
 
   background-color: var(--bg-page);
   color: var(--text-primary);
@@ -124,12 +126,19 @@ page {
   line-height: 1.6;
 }
 
-/* 按钮样式 */
+/* 按钮样式：渐变底 + 高程阴影 + 按下反馈（立体按钮体系） */
 .button {
   margin: 20rpx 0;
   padding: 20rpx;
-  background-color: var(--primary-green);
+  background: var(--gradient-primary);
   color: white;
   border-radius: 10rpx;
   text-align: center;
+  box-shadow: var(--shadow-button);
+}
+
+.button:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+  box-shadow: var(--shadow-button-neutral);
 }

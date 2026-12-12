@@ -133,6 +133,11 @@ page {
   font-size: 32rpx;
   font-weight: bold;
   box-shadow: 0 8rpx 20rpx rgba(46, 139, 87, 0.3);
+}
+
+.primary-btn:active {
+  opacity: 0.85;
+  transform: scale(0.98);
   width: auto;
   max-width: 85%;
   text-align: center;

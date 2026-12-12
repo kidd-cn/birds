@@ -349,6 +349,12 @@
   font-weight: bold;
   border: none;
   margin: 30rpx 20rpx 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(255, 152, 0, 0.3);
+}
+
+.poster-btn:active {
+  opacity: 0.85;
+  transform: scale(0.98);
 }
 
 .poster-btn::after {
@@ -416,4 +422,10 @@
   margin: 24rpx 0;
   font-size: 30rpx;
   border: none;
+  box-shadow: var(--shadow-button);
+}
+
+.shop-btn:active {
+  opacity: 0.85;
+  transform: scale(0.98);
 }

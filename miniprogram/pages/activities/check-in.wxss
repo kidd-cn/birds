@@ -68,6 +68,12 @@
   font-weight: bold;
   color: white;
   margin: 20px 0;
+  box-shadow: var(--shadow-button);
+}
+
+.checkin-button:active {
+  opacity: 0.85;
+  transform: scale(0.98);
 }
 
 .not-checked-in {
@@ -77,6 +83,7 @@
 .checked-in {
   background: var(--border-light);
   color: var(--text-secondary);
+  box-shadow: none;
 }
 
 .success-animation {
@@ -127,10 +134,17 @@
   color: white;
 }
 
+.action-button:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
 .achievements {
   background: var(--warning);
+  box-shadow: 0 4rpx 16rpx rgba(255, 152, 0, 0.3);
 }
 
 .exit {
   background: var(--text-muted);
+  box-shadow: var(--shadow-button-neutral);
 }

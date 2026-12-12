@@ -220,12 +220,20 @@
   border: none;
 }
 
+.action-button:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
 .restart {
-  background-color: var(--success);
+  background: var(--gradient-primary);
   color: white;
+  box-shadow: var(--shadow-button);
 }
 
 .exit {
   background-color: var(--text-muted);
   color: white;
+  box-shadow: var(--shadow-button-neutral);
+}
 }

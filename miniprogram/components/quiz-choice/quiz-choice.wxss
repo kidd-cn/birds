@@ -169,10 +169,16 @@
 .next-button {
   margin-top: 32rpx;
   padding: 24rpx 48rpx;
-  background: var(--primary-green);
+  background: var(--gradient-primary);
   color: #fff;
   border-radius: 40rpx;
   font-size: 28rpx;
   font-weight: bold;
   border: none;
+  box-shadow: var(--shadow-button);
+}
+
+.next-button:active {
+  opacity: 0.85;
+  transform: scale(0.98);
 }
