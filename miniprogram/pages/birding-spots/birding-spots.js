@@ -162,30 +162,20 @@ Page({
   },
 
   /**
-   * 点击特色鸟种标签：有观鸟记录则记下鸟种名前往地图，无记录给出提示
+   * 点击特色鸟种标签：无论该点有无观鸟记录，一律记下鸟种名前往地图。
+   * 无记录的鸟种由首页经云函数动态拉取百度百科词条展示（见 index 页
+   * consumePendingBirdDetail），不再复制外链。
    */
   tapSpeciesChip(e) {
     const index = e.currentTarget.dataset.index;
     const chips = (this.data.selectedSpot && this.data.selectedSpot.specialSpeciesChips) || [];
     const chip = chips[index];
 
-    if (!chip || !chip.hasRecord) {
-      // 无观鸟记录：复制百度百科链接（微信 web-view 无法配置第三方业务域名，剪贴板是标准做法）
-      if (chip && chip.name) {
-        const baikeUrl = `https://baike.baidu.com/item/${encodeURIComponent(chip.name)}`;
-        wx.setClipboardData({
-          data: baikeUrl,
-          success: () => wx.showToast({
-            title: '已复制百科链接，请在浏览器打开',
-            icon: 'none'
-          })
-        });
-      } else {
-        wx.showToast({
-          title: '暂无观鸟记录，去现场遇见它',
-          icon: 'none'
-        });
-      }
+    if (!chip) {
+      wx.showToast({
+        title: '暂无观鸟记录，去现场遇见它',
+        icon: 'none'
+      });
       return;
     }
 

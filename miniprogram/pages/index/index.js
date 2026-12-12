@@ -319,9 +319,11 @@ Page({
    * 一次性消费 birding-spots 页特色鸟种 chip 写入的 pendingBirdSpecies：
    * 按鸟种名在 birdData 中严格相等匹配（云端记录只有 _id 无数字 id，
    * id 契约在 cloudEnabled 下永不命中；同一观鸟点的 birdData 内鸟种名
-   * 唯一，按名匹配无歧义），命中即按 onMarkerTap 同路径弹出详情；
-   * 无论命中与否都清除 key，陈旧/非法名称仅清除不报错，后续
-   * onShow 重新加载也不会再次弹出。
+   * 唯一，按名匹配无歧义），命中即按 onMarkerTap 同路径弹出详情。
+   * 无论命中与否都先清除 key（一次性消费，后续 onShow 重新加载也不会
+   * 再次弹出）；未命中时云开启则调 getBirdEncyclopedia 动态生成弹层
+   * （success/fail 回调只使用闭包里的 pendingSpecies，绝不重读 storage），
+   * 云关闭或云函数失败/无词条则降级为复制百科链接。
    */
   consumePendingBirdDetail() {
     const pendingSpecies = wx.getStorageSync('pendingBirdSpecies');
@@ -334,7 +336,59 @@ Page({
         showDetail: true,
         currentBird: selectedBird
       });
+      return;
     }
+
+    if (isCloudEnabled() && wx.cloud && wx.cloud.callFunction) {
+      wx.cloud.callFunction({
+        name: 'getBirdEncyclopedia',
+        data: { name: pendingSpecies },
+        success: (res) => {
+          const result = res && res.result;
+          if (result && result.found) {
+            this.setData({
+              showDetail: true,
+              // 合成鸟对象：无观鸟记录字段（弹层对这些字段本就无条件绑定、缺省渲染为空，
+              // 这里补空串占位）；fromBaike 标记来源，imageUrl 已由云函数并入 w_480 缩放
+              currentBird: {
+                species: pendingSpecies,
+                commonName: result.title || pendingSpecies,
+                scientificName: result.scientificName || '',
+                description: result.abstract || '',
+                imageUrl: result.imageUrl || '',
+                fromBaike: true,
+                sourceUrl: result.sourceUrl,
+                locationName: '',
+                season: '',
+                date: '',
+                time: '',
+                observer: ''
+              }
+            });
+          } else {
+            this.fallbackClipboard(pendingSpecies);
+          }
+        },
+        fail: () => this.fallbackClipboard(pendingSpecies)
+      });
+      return;
+    }
+
+    this.fallbackClipboard(pendingSpecies);
+  },
+
+  /**
+   * 百科降级兜底：复制词条链接到剪贴板（微信 web-view 无法配置第三方
+   * 业务域名，剪贴板是标准做法）
+   */
+  fallbackClipboard(name) {
+    wx.setClipboardData({
+      data: `https://baike.baidu.com/item/${encodeURIComponent(name)}`,
+      success: () => wx.showToast({
+        title: '已复制百科链接，请在浏览器打开',
+        icon: 'none'
+      })
+    });
   },
 
   /**

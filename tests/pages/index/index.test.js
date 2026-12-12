@@ -100,6 +100,98 @@ it('pendingBirdSpecies 为不存在的鸟种：不弹层、仍清除 key、不�
   expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);
 });
 
+// —— pendingBirdSpecies 未命中本地记录时的云拉取弹层 + 降级链 ——
+// birdData（本地 10 条记录）中没有「白鹭」，保证严格相等匹配未命中。
+// 用 loadLocalBirdData 直接触发 consume（同步路径），避免云开时 onLoad
+// 先去调 getFeaturedBirdingSpots 混入 callFunction 调用计数。
+
+it('未命中 + 云开 + 云函数返回 found：合成百度百科鸟进弹层，不复制链接', () => {
+  config.CONFIG.cloudEnabled = true; config.CONFIG.cloudEnvId = 'env-1';
+  wx.cloud.callFunction.mockImplementation((opts) => {
+    if (opts && opts.success) {
+      opts.success({
+        result: {
+          found: true,
+          title: '白鹭',
+          abstract: '白鹭是鹭科白鹭属鸟类的统称，在深圳为常见留鸟。',
+          imageUrl: 'https://example.com/egret.jpg?x-bos-process=image/resize,w_480',
+          scientificName: 'Egretta garzetta',
+          sourceUrl: `https://baike.baidu.com/item/${encodeURIComponent('白鹭')}`
+        }
+      });
+    }
+  });
+  wx.__storage.set('pendingBirdSpecies', '白鹭');
+  page.loadLocalBirdData();
+
+  expect(wx.cloud.callFunction).toHaveBeenCalledWith(expect.objectContaining({
+    name: 'getBirdEncyclopedia',
+    data: { name: '白鹭' }
+  }));
+  expect(page.data.showDetail).toBe(true);
+  expect(page.data.currentBird.fromBaike).toBe(true);
+  expect(page.data.currentBird.species).toBe('白鹭');
+  expect(page.data.currentBird.commonName).toBe('白鹭');
+  expect(page.data.currentBird.description).toBe('白鹭是鹭科白鹭属鸟类的统称，在深圳为常见留鸟。');
+  expect(page.data.currentBird.scientificName).toBe('Egretta garzetta');
+  expect(page.data.currentBird.imageUrl).toBe('https://example.com/egret.jpg?x-bos-process=image/resize,w_480');
+  expect(page.data.currentBird.sourceUrl).toBe(`https://baike.baidu.com/item/${encodeURIComponent('白鹭')}`);
+  expect(wx.setClipboardData).not.toHaveBeenCalled();
+  expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);
+});
+
+it('未命中 + 云开 + found:false：复制百科链接并提示，不弹层', () => {
+  config.CONFIG.cloudEnabled = true; config.CONFIG.cloudEnvId = 'env-1';
+  wx.cloud.callFunction.mockImplementation((opts) => {
+    if (opts && opts.success) opts.success({ result: { found: false } });
+  });
+  wx.__storage.set('pendingBirdSpecies', '白鹭');
+  page.loadLocalBirdData();
+
+  expect(wx.cloud.callFunction).toHaveBeenCalledWith(expect.objectContaining({ name: 'getBirdEncyclopedia' }));
+  expect(wx.setClipboardData).toHaveBeenCalledWith(
+    expect.objectContaining({ data: `https://baike.baidu.com/item/${encodeURIComponent('白鹭')}` })
+  );
+  expect(wx.showToast).toHaveBeenCalledWith({ title: '已复制百科链接，请在浏览器打开', icon: 'none' });
+  expect(page.data.showDetail).toBe(false);
+  expect(page.data.currentBird).toEqual({});
+  expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);
+});
+
+it('未命中 + 云关：直接复制链接降级，不调云函数', () => {
+  // CONFIG 默认 cloudEnabled:false / cloudEnvId:''，isCloudEnabled() 为 false
+  wx.__storage.set('pendingBirdSpecies', '白鹭');
+  page.loadLocalBirdData();
+
+  expect(wx.cloud.callFunction).not.toHaveBeenCalled();
+  expect(wx.setClipboardData).toHaveBeenCalledWith(
+    expect.objectContaining({ data: `https://baike.baidu.com/item/${encodeURIComponent('白鹭')}` })
+  );
+  expect(wx.showToast).toHaveBeenCalledWith({ title: '已复制百科链接，请在浏览器打开', icon: 'none' });
+  expect(page.data.showDetail).toBe(false);
+  expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);
+});
+
+it('未命中 + 云开 + 云函数走 fail 回调：降级复制链接，不弹层不报错', () => {
+  config.CONFIG.cloudEnabled = true; config.CONFIG.cloudEnvId = 'env-1';
+  wx.cloud.callFunction.mockImplementation((opts) => {
+    if (opts && opts.fail) opts.fail(new Error('云函数未部署'));
+  });
+  wx.__storage.set('pendingBirdSpecies', '白鹭');
+  expect(() => page.loadLocalBirdData()).not.toThrow();
+
+  expect(wx.cloud.callFunction).toHaveBeenCalledWith(expect.objectContaining({
+    name: 'getBirdEncyclopedia',
+    data: { name: '白鹭' }
+  }));
+  expect(wx.setClipboardData).toHaveBeenCalledWith(
+    expect.objectContaining({ data: `https://baike.baidu.com/item/${encodeURIComponent('白鹭')}` })
+  );
+  expect(page.data.showDetail).toBe(false);
+  expect(page.data.currentBird).toEqual({});
+  expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);
+});
+
 it('onImageError 回退默认图，已是默认图时不再 setData', () => {
   page.setData({ currentBird: { imageUrl: '/images/broken.jpg' } });
   page.setData.mockClear();

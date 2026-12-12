@@ -62,15 +62,21 @@ it('点击有记录的特色鸟种 chip：写入 pendingBirdSpecies=夜鹭 并�
   expect(wx.redirectTo).toHaveBeenCalled();
 });
 
-it('点击无记录的特色鸟种 chip：复制百科链接并提示，不写 pendingBirdSpecies，不跳转', () => {
+it('点击无记录的特色鸟种 chip：与有记录同款写入 pendingBirdSpecies=白鹭 并前往地图，不复制链接', () => {
   const xianhuIndex = page.data.birdingSpots.findIndex(spot => spot.name === '仙湖植物园');
   page.viewSpotDetail({ currentTarget: { dataset: { index: xianhuIndex } } });
   const chipIndex = page.data.selectedSpot.specialSpeciesChips.findIndex(chip => chip.name === '白鹭');
   page.tapSpeciesChip({ currentTarget: { dataset: { index: chipIndex } } });
-  expect(wx.setClipboardData).toHaveBeenCalledWith(
-    expect.objectContaining({ data: `https://baike.baidu.com/item/${encodeURIComponent('白鹭')}` })
-  );
-  expect(wx.showToast).toHaveBeenCalledWith({ title: '已复制百科链接，请在浏览器打开', icon: 'none' });
+  expect(wx.__storage.get('pendingBirdSpecies')).toBe('白鹭');
+  expect(wx.redirectTo).toHaveBeenCalled();
+  expect(wx.setClipboardData).not.toHaveBeenCalled();
+});
+
+it('chip 越界（!chip）：仅提示不写 key 不跳转', () => {
+  const xianhuIndex = page.data.birdingSpots.findIndex(spot => spot.name === '仙湖植物园');
+  page.viewSpotDetail({ currentTarget: { dataset: { index: xianhuIndex } } });
+  expect(() => page.tapSpeciesChip({ currentTarget: { dataset: { index: 99 } } })).not.toThrow();
+  expect(wx.showToast).toHaveBeenCalledWith({ title: '暂无观鸟记录，去现场遇见它', icon: 'none' });
   expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);
   expect(wx.redirectTo).not.toHaveBeenCalled();
 });
