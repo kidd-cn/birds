@@ -334,6 +334,17 @@ Page({
   },
 
   /**
+   * 小卡鸟名点击：复用特色鸟种消费链（本地命中→本地详情；未命中→百科合成），
+   * 鸟详情弹层压在小卡之上，关闭后回到小卡（spotCard 全程不清除）
+   */
+  onSpotSpeciesTap(e) {
+    const name = e.currentTarget.dataset.name;
+    if (!name) return;
+    wx.setStorageSync('pendingBirdSpecies', name);
+    this.consumePendingBirdDetail(this.data.spotCard && this.data.spotCard.name);
+  },
+
+  /**
    * 公民科学：打开观察上传表单。观鸟点默认当前选中点（无则深圳湾），
    * 日期默认今天；快捷鸟种随所选点联动。
    */
@@ -707,7 +718,7 @@ Page({
    * （success/fail 回调只使用闭包里的 pendingSpecies，绝不重读 storage），
    * 云关闭或云函数失败/无词条则降级为复制百科链接。
    */
-  consumePendingBirdDetail() {
+  consumePendingBirdDetail(contextSpotName) {
     const pendingSpecies = wx.getStorageSync('pendingBirdSpecies');
     if (pendingSpecies === '' || pendingSpecies === null || pendingSpecies === undefined) return;
 
@@ -728,10 +739,11 @@ Page({
         success: (res) => {
           const result = res && res.result;
           if (result && result.found) {
-            // 百科鸟按本地鸟同款元信息版式呈现：从来源观鸟点补上下文字段
-            // （地点标「特色鸟种」出处、栖息环境取该点；时间/观察者无数据，留空不造假）
+            // 百科鸟按本地鸟同款元信息版式呈现：上下文观鸟点优先取显式参数
+            // （小卡来源），否则回退 storage selectedSpot；时间/观察者无数据，留空不造假
             const storedSpot = wx.getStorageSync('selectedSpot');
-            const contextSpot = storedSpot && storedSpot.name ? findSpotByName(storedSpot.name) : null;
+            const contextName = contextSpotName || (storedSpot && storedSpot.name);
+            const contextSpot = contextName ? findSpotByName(contextName) : null;
             this.setData({
               showDetail: true,
               currentBird: {
@@ -742,7 +754,7 @@ Page({
                 imageUrl: result.imageUrl || '',
                 fromBaike: true,
                 sourceUrl: result.sourceUrl,
-                locationName: storedSpot && storedSpot.name ? `${storedSpot.name}（特色鸟种）` : '',
+                locationName: contextName ? `${contextName}（特色鸟种）` : '',
                 habitat: contextSpot ? contextSpot.habitat : '',
                 season: '',
                 date: '',

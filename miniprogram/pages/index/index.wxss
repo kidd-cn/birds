@@ -577,3 +577,7 @@ page {
   color: #175635;
   font-weight: bold;
 }
+
+.spot-species-chip:active {
+  opacity: 0.7;
+}

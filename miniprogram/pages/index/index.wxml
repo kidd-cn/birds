@@ -117,7 +117,7 @@
     </view>
     <text class="spot-card-meta">{{spotCard.habitat}} · 特色鸟种 {{spotCard.specialSpecies.length}} 种</text>
     <view class="spot-card-species">
-      <text class="spot-species-chip" wx:for="{{spotCard.specialSpecies}}" wx:key="*this">{{item}}</text>
+      <text class="spot-species-chip" wx:for="{{spotCard.specialSpecies}}" wx:key="*this" bindtap="onSpotSpeciesTap" data-name="{{item}}">{{item}}</text>
     </view>
     <button class="spot-card-nav-btn" bindtap="onSpotCardNav">🧭 导航到这里</button>
   </view>

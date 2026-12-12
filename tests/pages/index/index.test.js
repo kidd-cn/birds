@@ -423,6 +423,37 @@ it('地图菜单：开合与三项动作分发', async () => {
   page.onHide();   // 还原，避免影响后续用例
 });
 
+it('观鸟点小卡点鸟名：有本地记录直接弹详情，小卡保持开启', () => {
+  page.onLoad({});
+  page.onToggleSpotLayer();
+  page.openSpotCard(1);   // 深圳湾公园
+  page.onSpotSpeciesTap({ currentTarget: { dataset: { name: '大白鹭' } } });   // 有本地记录
+  expect(page.data.showDetail).toBe(true);
+  expect(page.data.currentBird.species).toBe('大白鹭');
+  expect(page.data.spotCard).toBeTruthy();   // 关详情后回到小卡
+  page.closeDetail();
+  expect(page.data.spotCard).toBeTruthy();
+  expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);   // 一次性消费
+});
+
+it('观鸟点小卡点无记录鸟名：走百科合成且地点归属小卡的观鸟点', () => {
+  config.CONFIG.cloudEnabled = true; config.CONFIG.cloudEnvId = 'env-1';
+  wx.cloud.callFunction.mockImplementation((opts) => {
+    if (opts && opts.success) {
+      opts.success({ result: { found: true, title: '红嘴鸥', abstract: '红嘴鸥摘要。',
+        imageUrl: 'https://example.com/g.jpg', scientificName: 'Chroicocephalus ridibundus',
+        sourceUrl: `https://baike.baidu.com/item/${encodeURIComponent('红嘴鸥')}` } });
+    }
+  });
+  page.onLoad({});
+  page.onToggleSpotLayer();
+  page.openSpotCard(1);
+  page.onSpotSpeciesTap({ currentTarget: { dataset: { name: '红嘴鸥' } } });   // 深圳湾特色鸟种，无本地记录
+  expect(page.data.currentBird.fromBaike).toBe(true);
+  expect(page.data.currentBird.locationName).toBe('深圳湾公园（特色鸟种）');
+  expect(page.data.spotCard).toBeTruthy();
+});
+
 it('地图菜单：生态/季节/上传三项收口', () => {
   page.onLoad({});
   page.onToggleMapMenu();
