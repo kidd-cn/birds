@@ -104,7 +104,7 @@
         <view class="birds-section">
           <text class="section-title">特色鸟种（{{selectedSpot.specialSpeciesCount}}）</text>
           <view class="species-list">
-            <view class="species-item special-species-chip {{item.hasRecord ? 'has-record' : ''}}" wx:for="{{selectedSpot.specialSpeciesChips}}" wx:key="name" bindtap="tapSpeciesChip" data-index="{{index}}">
+            <view class="species-item special-species-chip" wx:for="{{selectedSpot.specialSpeciesChips}}" wx:key="name" bindtap="tapSpeciesChip" data-index="{{index}}">
               <text>{{item.name}}</text>
               <text class="chip-record-badge" wx:if="{{item.hasRecord}}">📷</text>
             </view>
