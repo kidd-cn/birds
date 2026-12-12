@@ -22,6 +22,9 @@ it('带观鸟点参数进入时用别名匹配，onShow 不重复加载', () => 
   expect(page.data.birdData.length).toBe(1);
   expect(page.data.birdData.every(b => b.locationName === '内伶仃福田国家级自然保护区')).toBe(true);
   expect(page.data.latitude).toBeCloseTo(22.483);
+  // 单记录点的 include-points 必须带安全边距（退化单点矩形在真机上会导致标记不可见）
+  expect(page.data.mapIncludePoints.length).toBe(2);
+  expect(page.data.mapIncludePoints[0]).not.toEqual(page.data.mapIncludePoints[1]);
 });
 
 it('清除 selectedSpot 后回到页面，onShow 重新加载全深圳数据', () => {

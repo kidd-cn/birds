@@ -283,25 +283,25 @@ Page({
   updateMapMarkers(birdData, options = {}) {
     const markers = this.buildBirdMarkers(birdData);
     const selectedSpot = wx.getStorageSync('selectedSpot');
-    let mapIncludePoints;
-
+    // 包围盒 + 安全边距：单条记录时矩形会退化为一个点，真机上 include-points
+    // 对退化矩形表现不稳定（异常缩放/忽略标记），加 ±0.008°（约 1km）边距保证标记居中可见
+    const PAD = 0.008;
+    const points = markers.map(marker => ({
+      latitude: marker.latitude,
+      longitude: marker.longitude
+    }));
     if (selectedSpot && selectedSpot.coordinates) {
-      mapIncludePoints = [
-        {
-          latitude: Number(selectedSpot.coordinates.latitude),
-          longitude: Number(selectedSpot.coordinates.longitude)
-        },
-        ...markers.map(marker => ({
-          latitude: marker.latitude,
-          longitude: marker.longitude
-        }))
-      ];
-    } else {
-      mapIncludePoints = markers.map(marker => ({
-        latitude: marker.latitude,
-        longitude: marker.longitude
-      }));
+      points.push({
+        latitude: Number(selectedSpot.coordinates.latitude),
+        longitude: Number(selectedSpot.coordinates.longitude)
+      });
     }
+    const lats = points.map(p => p.latitude);
+    const lngs = points.map(p => p.longitude);
+    const mapIncludePoints = [
+      { latitude: Math.min(...lats) - PAD, longitude: Math.min(...lngs) - PAD },
+      { latitude: Math.max(...lats) + PAD, longitude: Math.max(...lngs) + PAD }
+    ];
 
     this.setData({
       markers,
