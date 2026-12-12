@@ -170,10 +170,22 @@ Page({
     const chip = chips[index];
 
     if (!chip || !chip.hasRecord) {
-      wx.showToast({
-        title: '暂无观鸟记录，去现场遇见它',
-        icon: 'none'
-      });
+      // 无观鸟记录：复制百度百科链接（微信 web-view 无法配置第三方业务域名，剪贴板是标准做法）
+      if (chip && chip.name) {
+        const baikeUrl = `https://baike.baidu.com/item/${encodeURIComponent(chip.name)}`;
+        wx.setClipboardData({
+          data: baikeUrl,
+          success: () => wx.showToast({
+            title: '已复制百科链接，请在浏览器打开',
+            icon: 'none'
+          })
+        });
+      } else {
+        wx.showToast({
+          title: '暂无观鸟记录，去现场遇见它',
+          icon: 'none'
+        });
+      }
       return;
     }
 

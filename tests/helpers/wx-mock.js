@@ -62,6 +62,7 @@ function createWxMock(overrides = {}) {
     setStorageSync: jest.fn((key, value) => { storage.set(key, deepClone(value)); }),
     removeStorageSync: jest.fn((key) => { storage.delete(key); }),
     showToast: jest.fn(),
+    setClipboardData: jest.fn((options) => { if (options && options.success) options.success(); }),
     showModal: jest.fn((options) => { if (options && options.success) options.success({ confirm: true }); }),
     showLoading: jest.fn(),
     hideLoading: jest.fn(),
