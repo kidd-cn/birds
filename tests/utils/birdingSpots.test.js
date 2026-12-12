@@ -50,6 +50,14 @@ it('matchesSpot：生态公园与国家级保护区是两个地点，互不匹�
   expect(spots.matchesSpot('深圳湾公园', '不存在公园')).toBe(false);
 });
 
+it('深圳湾公园 special_species 为扩充后的精选名录（≥10 种且含明星鸟种）', () => {
+  const szw = spots.SHENZHEN_BIRDING_SPOTS.find(s => s.name === '深圳湾公园');
+  expect(szw.special_species.length).toBeGreaterThanOrEqual(10);
+  for (const name of ['黑脸琵鹭', '大白鹭', '反嘴鹬', '红嘴鸥', '普通鸬鹚']) {
+    expect(szw.special_species).toContain(name);
+  }
+});
+
 it('getAllSpots 返回副本，修改不影响源数据', () => {
   spots.getAllSpots()[0].name = '被改掉的名称';
   expect(spots.SHENZHEN_BIRDING_SPOTS[0].name).toBe('深圳湾公园');

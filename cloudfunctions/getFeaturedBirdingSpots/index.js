@@ -16,7 +16,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     coordinates: { latitude: 22.520000, longitude: 113.993000 },
     radius: 1.5, // 1.5km范围
     habitat: "滨海湿地",
-    special_species: ["黑脸琵鹭", "大白鹭", "反嘴鹬", "红嘴鸥"]
+    special_species: ["黑脸琵鹭", "大白鹭", "苍鹭", "普通鸬鹚", "反嘴鹬", "红嘴鸥", "琵嘴鸭", "赤颈鸭", "针尾鸭", "绿翅鸭", "黑翅长脚鹬", "凤头䴙䴘"]
   },
   {
     name: "福田红树林生态公园",
