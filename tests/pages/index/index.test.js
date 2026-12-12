@@ -300,9 +300,9 @@ it('再关图层恢复纯鸟标记', () => {
 });
 
 it('点位视图筛至空档：toast 并自动回退全部', () => {
-  page.onLoad({ latitude: '22.52', longitude: '113.993', spotName: encodeURIComponent('深圳湾公园') });
-  expect(page.data.birdData.length).toBe(2);   // 深圳湾 2 条均夏季
-  page.onSeasonFilter({ currentTarget: { dataset: { filter: '冬季' } } });
+  page.onLoad({ latitude: '22.5185', longitude: '114.003', spotName: encodeURIComponent('福田红树林生态公园') });
+  expect(page.data.birdData.length).toBe(2);   // 福田 2 条：冬季黑脸琵鹭 + 春秋黄胸鹀
+  page.onSeasonFilter({ currentTarget: { dataset: { filter: '夏季' } } });
   expect(page.data.seasonFilter).toBe('全部');
   expect(page.data.birdData.length).toBe(2);
   expect(wx.showToast).toHaveBeenCalledWith(expect.objectContaining({
