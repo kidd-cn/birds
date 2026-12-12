@@ -70,7 +70,7 @@
         <view class="overview-section">
           <text class="section-title">{{selectedSpot.name}}</text>
           <view class="rating-display-large">
-            <star-rating rating="{{selectedSpot.rating}}" size="36" interactive="{{false}}" text-size="{{28}}" text-color="{{'#666'}}" display-text-suffix="星好评"></star-rating>
+            <star-rating rating="{{selectedSpot.rating}}" size="36" interactive="{{false}}" text-size="{{28}}" text-color="{{'#7f8c8d'}}" display-text-suffix="星好评"></star-rating>
           </view>
           <view class="info-item">
             <text class="info-label">位置：</text>
@@ -104,7 +104,7 @@
         <view class="birds-section">
           <text class="section-title">特色鸟种（{{selectedSpot.specialSpeciesCount}}）</text>
           <view class="species-list">
-            <view class="species-item special-species-chip" wx:for="{{selectedSpot.specialSpeciesChips}}" wx:key="name" bindtap="tapSpeciesChip" data-index="{{index}}">
+            <view class="species-item special-species-chip {{item.hasRecord ? 'has-record' : ''}}" wx:for="{{selectedSpot.specialSpeciesChips}}" wx:key="name" bindtap="tapSpeciesChip" data-index="{{index}}">
               <text>{{item.name}}</text>
               <text class="chip-record-badge" wx:if="{{item.hasRecord}}">📷</text>
             </view>
