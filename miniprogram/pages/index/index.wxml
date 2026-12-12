@@ -30,6 +30,49 @@
     show-location="{{true}}"
   ></map>
 
+  <!-- 公民科学：记录我的观察 -->
+  <button class="obs-entry-btn" bindtap="onOpenObsForm">📝 记录我的观察</button>
+
+  <view class="obs-form-mask" wx:if="{{showObsForm}}" bindtap="onCloseObsForm"></view>
+  <view class="obs-form" wx:if="{{showObsForm}}">
+    <view class="bird-detail-header">
+      <text class="bird-detail-close" bindtap="onCloseObsForm">✕</text>
+      <text class="bird-detail-title">记录我的观察</text>
+      <text></text>
+    </view>
+
+    <text class="obs-label">鸟种名</text>
+    <input class="obs-input" value="{{obsForm.species}}" bindinput="onObsSpeciesInput" placeholder="输入鸟种名，或从下方快捷选入" />
+
+    <text class="obs-label" wx:if="{{obsQuickSpecies.length > 0}}">快捷选入（所选观鸟点特色鸟种）</text>
+    <view class="obs-quick" wx:if="{{obsQuickSpecies.length > 0}}">
+      <text class="obs-quick-chip" wx:for="{{obsQuickSpecies}}" wx:key="*this" bindtap="onQuickPickSpecies" data-name="{{item}}">{{item}}</text>
+    </view>
+
+    <text class="obs-label">观鸟点</text>
+    <view class="obs-spots">
+      <text class="obs-spot-chip {{obsForm.spotIndex === index ? 'active' : ''}}" wx:for="{{obsSpotNames}}" wx:key="*this" bindtap="onPickObsSpot" data-index="{{index}}">{{item}}</text>
+    </view>
+
+    <text class="obs-label">日期：{{obsForm.date}}</text>
+    <text class="obs-label">备注（选填）</text>
+    <input class="obs-input" value="{{obsForm.remark}}" bindinput="onObsRemarkInput" placeholder="数量、行为、环境等补充" />
+
+    <button class="obs-submit-btn" bindtap="onSubmitObservation">提交观察（待核实后上图）</button>
+
+    <view class="my-obs-section">
+      <text class="my-obs-header" bindtap="onToggleMyObs">我的观察（{{myObservations.length}}）{{myObsListOpen ? '▾' : '▸'}}</text>
+      <view class="my-obs-list" wx:if="{{myObsListOpen}}">
+        <view class="my-obs-item" wx:for="{{myObservations}}" wx:key="index">
+          <text class="my-obs-species">{{item.species}}</text>
+          <text class="my-obs-meta">{{item.spotName}} · {{item.date}}</text>
+          <text class="my-obs-status">{{item.status}}</text>
+        </view>
+        <text class="my-obs-empty" wx:if="{{myObservations.length === 0}}">还没有提交过观察记录</text>
+      </view>
+    </view>
+  </view>
+
   <!-- 季节筛选 -->
   <view class="season-filter">
     <text class="season-chip {{seasonFilter === '全部' ? 'active' : ''}}" bindtap="onSeasonFilter" data-filter="全部">全部</text>

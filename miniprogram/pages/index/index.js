@@ -21,6 +21,12 @@ Page({
     spotMarkers: [],
     spotCard: null,
     seasonFilter: '全部',
+    showObsForm: false,
+    obsForm: { species: '', spotIndex: 0, date: '', remark: '' },
+    obsSpotNames: [],
+    obsQuickSpecies: [],
+    myObsListOpen: false,
+    myObservations: [],
     mapIncludePoints: [],
     showDetail: false,
     currentBird: {},
@@ -307,6 +313,113 @@ Page({
     if (card) {
       this.onNavigateToSpot(card);
     }
+  },
+
+  /**
+   * 公民科学：打开观察上传表单。观鸟点默认当前选中点（无则深圳湾），
+   * 日期默认今天；快捷鸟种随所选点联动。
+   */
+  onOpenObsForm() {
+    const stored = wx.getStorageSync('selectedSpot');
+    let idx = SHENZHEN_BIRDING_SPOTS.findIndex(s => s.name === (stored && stored.name));
+    if (idx < 0) idx = 0;
+    const d = new Date();
+    const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    this.setData({
+      showObsForm: true,
+      obsForm: { species: '', spotIndex: idx, date, remark: '' },
+      obsSpotNames: SHENZHEN_BIRDING_SPOTS.map(s => s.name),
+      obsQuickSpecies: SHENZHEN_BIRDING_SPOTS[idx].special_species,
+      myObservations: wx.getStorageSync('myObservations') || []
+    });
+  },
+
+  onCloseObsForm() {
+    this.setData({ showObsForm: false });
+  },
+
+  onObsSpeciesInput(e) {
+    this.setData({ 'obsForm.species': e.detail.value });
+  },
+
+  onObsRemarkInput(e) {
+    this.setData({ 'obsForm.remark': e.detail.value });
+  },
+
+  /**
+   * 选定观鸟点（六选一），快捷鸟种联动该点特色鸟种清单
+   */
+  onPickObsSpot(e) {
+    const index = e.currentTarget.dataset.index;
+    this.setData({
+      'obsForm.spotIndex': index,
+      obsQuickSpecies: SHENZHEN_BIRDING_SPOTS[index].special_species
+    });
+  },
+
+  onQuickPickSpecies(e) {
+    this.setData({ 'obsForm.species': e.currentTarget.dataset.name });
+  },
+
+  onToggleMyObs() {
+    this.setData({
+      myObsListOpen: !this.data.myObsListOpen,
+      myObservations: wx.getStorageSync('myObservations') || []
+    });
+  },
+
+  /**
+   * 提交观察记录：payload 的 locationName/coordinates 必须精确等于所选点
+   * （核实后被 featured 查询命中上图，闭环关键）；云不可用不写本地。
+   */
+  onSubmitObservation() {
+    const form = this.data.obsForm;
+    const species = (form.species || '').trim();
+    if (!species) {
+      wx.showToast({ title: '请填写鸟种名', icon: 'none' });
+      return Promise.resolve();
+    }
+    const spot = SHENZHEN_BIRDING_SPOTS[form.spotIndex];
+    const now = new Date();
+    const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    return new Promise((resolve) => {
+      wx.cloud.callFunction({
+        name: 'addRealBirdData',
+        data: {
+          observation: {
+            species,
+            commonName: species,
+            location: { latitude: spot.coordinates.latitude, longitude: spot.coordinates.longitude },
+            locationName: spot.name,
+            date: form.date,
+            time,
+            description: form.remark || '用户观察记录',
+            observer: '观鸟用户'
+          }
+        },
+        success: (res) => {
+          const result = res && res.result;
+          if (result && result.success) {
+            const list = wx.getStorageSync('myObservations') || [];
+            list.push({ species, spotName: spot.name, date: form.date, status: '已提交 · 待核实' });
+            wx.setStorageSync('myObservations', list);
+            wx.showToast({ title: '已提交，待核实后上图', icon: 'none' });
+            this.setData({
+              showObsForm: false,
+              obsForm: { ...this.data.obsForm, species: '', remark: '' },
+              myObservations: list
+            });
+          } else {
+            wx.showToast({ title: '需要网络才能提交，请稍后再试', icon: 'none' });
+          }
+          resolve();
+        },
+        fail: () => {
+          wx.showToast({ title: '需要网络才能提交，请稍后再试', icon: 'none' });
+          resolve();
+        }
+      });
+    });
   },
 
   /**

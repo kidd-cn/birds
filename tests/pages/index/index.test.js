@@ -318,3 +318,35 @@ it('季节筛选：夏季档只留含夏的记录，回全部恢复底表', () =
   page.onSeasonFilter({ currentTarget: { dataset: { filter: '全部' } } });
   expect(page.data.birdData.length).toBe(total);
 });
+
+it('上传成功：payload 精确携带所选点名称与坐标，本地留痕', async () => {
+  wx.cloud.callFunction.mockImplementationOnce(({ success }) => success({ result: { success: true } }));
+  page.onOpenObsForm();
+  page.onPickObsSpot({ currentTarget: { dataset: { index: 0 } } });   // 深圳湾公园
+  page.setData({ 'obsForm.species': '黑脸琵鹭' });
+  await page.onSubmitObservation();
+  expect(wx.cloud.callFunction).toHaveBeenCalledWith(expect.objectContaining({
+    name: 'addRealBirdData',
+    data: { observation: expect.objectContaining({
+      locationName: '深圳湾公园',
+      location: { latitude: 22.52, longitude: 113.993 } }) }
+  }));
+  expect(wx.getStorageSync('myObservations')).toHaveLength(1);
+});
+
+it('鸟种名为空：不调云函数', async () => {
+  page.onOpenObsForm();
+  page.setData({ 'obsForm.species': ' ' });
+  await page.onSubmitObservation();
+  expect(wx.cloud.callFunction).not.toHaveBeenCalledWith(expect.objectContaining({ name: 'addRealBirdData' }));
+});
+
+it('云不可用：toast 需要网络且本地不写入', async () => {
+  page.onOpenObsForm();
+  page.setData({ 'obsForm.species': '白鹭' });
+  wx.cloud.callFunction.mockImplementationOnce(({ fail }) => fail({ errMsg: 'callFunction:fail' }));
+  await page.onSubmitObservation();
+  expect(wx.showToast).toHaveBeenCalledWith(expect.objectContaining({
+    title: expect.stringContaining('需要网络') }));
+  expect(wx.getStorageSync('myObservations') || []).toHaveLength(0);
+});

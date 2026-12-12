@@ -510,3 +510,157 @@ page {
   font-weight: bold;
   box-shadow: var(--shadow-button);
 }
+
+/* ===== 公民科学：记录我的观察（2026-12-12 扩展）===== */
+.obs-entry-btn {
+  position: fixed;
+  bottom: 110rpx;
+  right: 24rpx;
+  z-index: 998;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-radius: 50rpx;
+  padding: 12rpx 26rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: var(--shadow-button-neutral);
+  display: flex;
+  align-items: center;
+}
+
+.obs-entry-btn::after {
+  border: none;
+}
+
+.obs-entry-btn:active {
+  opacity: 0.85;
+  transform: translateY(3rpx);
+}
+
+.obs-form-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 999;
+}
+
+.obs-form {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-height: 80%;
+  background-color: var(--bg-card);
+  border-top-left-radius: var(--radius-card);
+  border-top-right-radius: var(--radius-card);
+  padding: 30rpx;
+  box-shadow: var(--shadow-modal);
+  z-index: 1000;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.obs-label {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin: 20rpx 0 10rpx;
+}
+
+.obs-input {
+  background: var(--bg-card-alt);
+  border-radius: var(--radius-small);
+  padding: 16rpx 20rpx;
+  font-size: 26rpx;
+  color: var(--text-primary);
+}
+
+.obs-quick,
+.obs-spots {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.obs-quick-chip,
+.obs-spot-chip {
+  font-size: 24rpx;
+  color: #175635;
+  background-color: var(--icon-bg);
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  margin: 5rpx;
+}
+
+.obs-spot-chip.active {
+  font-weight: bold;
+  box-shadow: var(--shadow-button);
+}
+
+.obs-submit-btn {
+  margin-top: 30rpx;
+  background: var(--gradient-primary);
+  color: #fff;
+  border-radius: 50rpx;
+  padding: 14rpx 0;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: var(--shadow-button);
+}
+
+.obs-submit-btn::after {
+  border: none;
+}
+
+.obs-submit-btn:active {
+  opacity: 0.85;
+  transform: translateY(4rpx);
+  box-shadow: var(--shadow-button-press);
+}
+
+.my-obs-section {
+  margin-top: 26rpx;
+  border-top: 1rpx solid var(--border-light);
+  padding-top: 20rpx;
+}
+
+.my-obs-header {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.my-obs-item {
+  display: flex;
+  flex-direction: column;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid var(--border-light);
+}
+
+.my-obs-species {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.my-obs-meta {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  margin-top: 4rpx;
+}
+
+.my-obs-status {
+  font-size: 22rpx;
+  color: var(--warning);
+  margin-top: 4rpx;
+}
+
+.my-obs-empty {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  padding: 12rpx 0;
+}
