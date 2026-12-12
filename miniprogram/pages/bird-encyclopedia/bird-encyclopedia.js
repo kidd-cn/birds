@@ -4,7 +4,6 @@ const { SHENZHEN_BIRDING_SPOTS } = require('../../utils/birdingSpots');
 const { buildSpeciesRegions, regionsOf, filterBirds, HABITATS, PLACE_GROUPS } = require('../../utils/birdEncyclopedia');
 const { isCloudEnabled } = require('../../utils/config');
 const { realBirdObservations } = require('../../utils/birdData');
-const { DEFAULT_BIRD_IMAGE } = require('../../utils/image-utils');
 
 const RESIDENCY_TABS = ['全部', '留鸟', '冬候鸟', '夏候鸟', '旅鸟'];
 
@@ -169,11 +168,11 @@ Page({
     this.setData({ showImagePreview: false });
   },
 
-  /** 图片加载失败回退默认图（仅回退一次，防死循环） */
+  /** 图片加载失败：清空图片走占位块（不拿鸟种照片冒充，防张冠李戴） */
   onImageError() {
     const bird = this.data.currentBird;
-    if (bird && bird.imageUrl && bird.imageUrl !== DEFAULT_BIRD_IMAGE) {
-      this.setData({ 'currentBird.imageUrl': DEFAULT_BIRD_IMAGE });
+    if (bird && bird.imageUrl) {
+      this.setData({ 'currentBird.imageUrl': '', 'currentBird.hasDistinctPhoto': false });
     }
   },
 

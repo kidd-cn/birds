@@ -26,6 +26,11 @@ it('normalizeBirdImageUrl：接受合法本地图与外链，拒绝 WebP 和非�
 it('所有观察记录的图片路径合法、无 WebP、磁盘文件存在', () => {
   expect(birdData.realBirdObservations.length).toBe(10);
   birdData.realBirdObservations.forEach(bird => {
+    if (bird.hasDistinctPhoto === false) {
+      // 无实拍图：imageUrl 必须为空（渲染层走占位块，不得指向任何鸟种照片）
+      expect(bird.imageUrl).toBe('');
+      return;
+    }
     expect(imageUtils.normalizeBirdImageUrl(bird.imageUrl)).toBe(bird.imageUrl);
     expect(bird.imageUrl).not.toMatch(/webp/i);
     expect(fs.existsSync(path.join(REPO_ROOT, 'miniprogram', bird.imageUrl))).toBe(true);
@@ -38,7 +43,7 @@ it('画眉简介已修正，并标记为无独立实拍图', () => {
   expect(huamei.species).toBe('画眉');
   expect(huamei.description).not.toContain('凤凰山');
   expect(huamei.description).not.toContain('宝安区');
-  expect(huamei.imageUrl).toBe('/images/default-bird.jpg');
+  expect(huamei.imageUrl).toBe('');
   expect(huamei.hasDistinctPhoto).toBe(false);
 });
 

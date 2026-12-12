@@ -53,8 +53,12 @@
       <text></text>
     </view>
 
-    <view class="bird-image-container" bindtap="previewBirdImage">
-      <image class="bird-image" src="{{currentBird.imageUrl || '/images/default-bird.jpg'}}" mode="aspectFit" binderror="onImageError"></image>
+    <view class="bird-image-placeholder" wx:if="{{currentBird.hasDistinctPhoto === false || !currentBird.imageUrl}}">
+      <text class="bird-placeholder-icon">🐦</text>
+      <text class="bird-placeholder-text">暂无实拍图</text>
+    </view>
+    <view class="bird-image-container" wx:else bindtap="previewBirdImage">
+      <image class="bird-image" src="{{currentBird.imageUrl}}" mode="aspectFit" binderror="onImageError"></image>
     </view>
 
     <view class="bird-info">

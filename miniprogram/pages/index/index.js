@@ -943,11 +943,12 @@ Page({
    * 图片加载错误处理：回退默认图（仅回退一次，避免死循环）
    */
   onImageError() {
+    // 图片加载失败：清空图片走占位块（不拿任何鸟种照片冒充，避免张冠李戴）
     const currentBird = this.data.currentBird;
-    if (currentBird && currentBird.imageUrl
-        && currentBird.imageUrl !== DEFAULT_BIRD_IMAGE) {
+    if (currentBird && currentBird.imageUrl) {
       this.setData({
-        'currentBird.imageUrl': DEFAULT_BIRD_IMAGE
+        'currentBird.imageUrl': '',
+        'currentBird.hasDistinctPhoto': false
       });
     }
   },

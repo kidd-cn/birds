@@ -235,14 +235,20 @@ it('未命中 + 云开 + 云函数走 fail 回调：降级复制链接，不弹�
   expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);
 });
 
-it('onImageError 回退默认图，已是默认图时不再 setData', () => {
-  page.setData({ currentBird: { imageUrl: '/images/broken.jpg' } });
-  page.setData.mockClear();
+it('onImageError 清空图片改走占位块（不再用鸟种照片冒充）', () => {
+  page.setData({ currentBird: { imageUrl: '/images/broken.jpg', hasDistinctPhoto: true } });
   page.onImageError();
-  expect(page.data.currentBird.imageUrl).toBe('/images/default-bird.jpg');
+  expect(page.data.currentBird.imageUrl).toBe('');
+  expect(page.data.currentBird.hasDistinctPhoto).toBe(false);
   page.setData.mockClear();
   page.onImageError();
   expect(page.setData).not.toHaveBeenCalled();
+});
+
+it('详情无实拍图渲染占位块', () => {
+  const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/index/index.wxml'), 'utf8');
+  expect(wxml).toContain('bird-image-placeholder');
+  expect(wxml).toContain('暂无实拍图');
 });
 
 it('index.json 仅注册两个在用组件，index.js 无遗留死方法且无 WebP 字面量', () => {

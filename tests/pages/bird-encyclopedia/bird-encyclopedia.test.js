@@ -119,3 +119,12 @@ it('弹层与地图页同款：限高可滚动 + 图片预览与错误回退', (
   const desc = wxss.match(/\.bird-description\s*\{([^}]*)\}/)[1];
   expect(desc).toContain('overflow-y: auto');
 });
+
+it('画眉详情不再显示白鹭图：无实拍图走占位块', () => {
+  page.onLoad({});
+  page.onBirdTap({ currentTarget: { dataset: { name: '画眉' } } });
+  expect(page.data.currentBird.imageUrl).toBe('');
+  const fs = require('fs'), path = require('path');
+  const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/bird-encyclopedia/bird-encyclopedia.wxml'), 'utf8');
+  expect(wxml).toContain('bird-image-placeholder');
+});

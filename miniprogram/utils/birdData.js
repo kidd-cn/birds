@@ -168,7 +168,7 @@ const realBirdObservations = [
     habitat: "山林",
     season: "全年",
     description: "中型林鸟，体羽棕褐色，最具辨识度的特征是白色眼圈并向后延伸成白色眉纹。善鸣，声音洪亮婉转，多栖息于山地灌丛与次生林中，在深圳山林公园常见。",
-    imageUrl: "/images/default-bird.jpg",
+    imageUrl: "",
     hasDistinctPhoto: false,
     observer: "凤凰山森林公园管理员",
     confidence: 0.93
