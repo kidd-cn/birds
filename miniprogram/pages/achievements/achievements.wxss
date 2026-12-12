@@ -355,7 +355,7 @@
 .poster-btn:active {
   opacity: 0.85;
   transform: translateY(4rpx);
-  box-shadow: var(--shadow-button-press);
+  box-shadow: 0 2rpx 0 #c77f00, 0 3rpx 6rpx rgba(255, 152, 0, 0.2);
 }
 
 .poster-btn::after {
