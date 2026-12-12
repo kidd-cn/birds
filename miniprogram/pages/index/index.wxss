@@ -484,3 +484,29 @@ page {
   transform: translateY(4rpx);
   box-shadow: var(--shadow-button-press);
 }
+
+/* ===== 季节筛选 chips（2026-12-12 扩展）===== */
+.season-filter {
+  position: fixed;
+  bottom: 50rpx;
+  left: 24rpx;
+  z-index: 998;
+  display: flex;
+  gap: 14rpx;
+}
+
+.season-chip {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 24rpx;
+  padding: 10rpx 28rpx;
+  border-radius: 30rpx;
+  box-shadow: var(--shadow-button-neutral);
+}
+
+.season-chip.active {
+  background: var(--icon-bg);
+  color: #175635;
+  font-weight: bold;
+  box-shadow: var(--shadow-button);
+}

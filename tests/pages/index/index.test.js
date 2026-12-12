@@ -297,3 +297,24 @@ it('再关图层恢复纯鸟标记', () => {
   page.onToggleSpotLayer();
   expect(page.data.markers.some(m => m.id >= 2001)).toBe(false);
 });
+
+it('点位视图筛至空档：toast 并自动回退全部', () => {
+  page.onLoad({ latitude: '22.52', longitude: '113.993', spotName: encodeURIComponent('深圳湾公园') });
+  expect(page.data.birdData.length).toBe(2);   // 深圳湾 2 条均夏季
+  page.onSeasonFilter({ currentTarget: { dataset: { filter: '冬季' } } });
+  expect(page.data.seasonFilter).toBe('全部');
+  expect(page.data.birdData.length).toBe(2);
+  expect(wx.showToast).toHaveBeenCalledWith(expect.objectContaining({
+    title: expect.stringContaining('暂无此季节记录') }));
+});
+
+it('季节筛选：夏季档只留含夏的记录，回全部恢复底表', () => {
+  page.onLoad({});
+  const total = page.data.birdData.length;
+  page.onSeasonFilter({ currentTarget: { dataset: { filter: '夏季' } } });
+  expect(page.data.seasonFilter).toBe('夏季');
+  expect(page.data.birdData.length).toBeGreaterThan(0);
+  expect(page.data.birdData.length).toBeLessThan(total);
+  page.onSeasonFilter({ currentTarget: { dataset: { filter: '全部' } } });
+  expect(page.data.birdData.length).toBe(total);
+});

@@ -30,6 +30,13 @@
     show-location="{{true}}"
   ></map>
 
+  <!-- 季节筛选 -->
+  <view class="season-filter">
+    <text class="season-chip {{seasonFilter === '全部' ? 'active' : ''}}" bindtap="onSeasonFilter" data-filter="全部">全部</text>
+    <text class="season-chip {{seasonFilter === '夏季' ? 'active' : ''}}" bindtap="onSeasonFilter" data-filter="夏季">夏季</text>
+    <text class="season-chip {{seasonFilter === '冬季' ? 'active' : ''}}" bindtap="onSeasonFilter" data-filter="冬季">冬季</text>
+  </view>
+
   <!-- 找附近观鸟点：定位 → 最近点卡片 → 导航 -->
   <button class="find-nearby-btn" bindtap="onFindNearby">📍 找附近</button>
   <button class="layer-toggle {{spotLayerOn ? 'on' : ''}}" bindtap="onToggleSpotLayer">🏞 观鸟点图层</button>

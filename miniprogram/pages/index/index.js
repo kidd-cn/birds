@@ -1,6 +1,7 @@
 // pages/index/index.js
 const { isCloudEnabled } = require('../../utils/config');
 const { findNearestSpot } = require('../../utils/geo');
+const { matchSeason } = require('../../utils/season');
 const { SHENZHEN_BIRDING_SPOTS } = require('../../utils/birdingSpots');
 const { matchesSpot, findSpotByName } = require('../../utils/birdingSpots');
 const { realBirdObservations } = require('../../utils/birdData');
@@ -19,6 +20,7 @@ Page({
     spotLayerOn: false,
     spotMarkers: [],
     spotCard: null,
+    seasonFilter: '全部',
     mapIncludePoints: [],
     showDetail: false,
     currentBird: {},
@@ -257,6 +259,26 @@ Page({
   },
 
   /**
+   * 季节筛选：基于未筛选底表重算（避免 夏→全部 卡在子集）。
+   * 点位视图筛至空档：toast 提示并保持「全部」（防演示空地图事故）。
+   */
+  onSeasonFilter(e) {
+    const filter = (e.currentTarget && e.currentTarget.dataset.filter) || e.filter || '全部';
+    // 从「全部」切出时快照底表；其余档位基于底表计算
+    if (this.data.seasonFilter === '全部' || !this._seasonBase) {
+      this._seasonBase = this.data.birdData;
+    }
+    const base = this._seasonBase || this.data.birdData;
+    const filtered = base.filter(b => matchSeason(b.season, filter));
+    if (filtered.length === 0) {
+      wx.showToast({ title: '该观鸟点暂无此季节记录', icon: 'none' });
+      return;
+    }
+    this.setData({ seasonFilter: filter, birdData: filtered });
+    this.updateMapMarkers(filtered);
+  },
+
+  /**
    * 打开观鸟点小卡（底部抽屉）
    */
   openSpotCard(spotId) {
@@ -452,8 +474,14 @@ Page({
       { latitude: Math.max(...lats) + PAD, longitude: Math.max(...lngs) + PAD }
     ];
 
+    // 观鸟点图层开启时，任何重建路径（云/本地装载、季节筛选）都重新合并 spot 标记，
+    // 避免图层状态与标记实际内容脱节
+    const composedMarkers = this.data.spotLayerOn
+      ? markers.concat(this.buildSpotMarkers())
+      : markers;
+
     this.setData({
-      markers,
+      markers: composedMarkers,
       birdData,
       mapIncludePoints,
       ...(options.extra || {})
