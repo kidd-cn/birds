@@ -271,3 +271,29 @@ it('导航：openLocation 收到所选点坐标与名称', () => {
   expect(wx.openLocation).toHaveBeenCalledWith(expect.objectContaining({
     latitude: 22.52, longitude: 113.993, name: '深圳湾公园' }));
 });
+
+it('观鸟点图层：开启后标记含 6 个 spot 标记且 id 与鸟类标记无交集', () => {
+  page.onLoad({});
+  page.onToggleSpotLayer();
+  const ids = page.data.markers.map(m => m.id);
+  const spotIds = page.data.spotMarkers.map(m => m.id);
+  expect(spotIds).toHaveLength(6);
+  expect(spotIds.every(id => id >= 2001 && id <= 2006)).toBe(true);
+  expect(ids.filter(id => id >= 2001 && id <= 2006)).toHaveLength(6);
+});
+
+it('点 spot 标记（id≥2000）弹观鸟点小卡而非鸟详情', () => {
+  page.onLoad({});
+  page.onToggleSpotLayer();
+  page.onMarkerTap({ markerId: 2001 });
+  expect(page.data.spotCard).toBeTruthy();
+  expect(page.data.spotCard.name).toBe('深圳湾公园');
+  expect(page.data.spotCard.specialSpecies).toHaveLength(12);
+});
+
+it('再关图层恢复纯鸟标记', () => {
+  page.onLoad({});
+  page.onToggleSpotLayer();
+  page.onToggleSpotLayer();
+  expect(page.data.markers.some(m => m.id >= 2001)).toBe(false);
+});

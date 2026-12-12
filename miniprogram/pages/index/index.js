@@ -16,6 +16,9 @@ Page({
     scale: 12,
     markers: [],
     nearbySpot: null,
+    spotLayerOn: false,
+    spotMarkers: [],
+    spotCard: null,
     mapIncludePoints: [],
     showDetail: false,
     currentBird: {},
@@ -174,10 +177,15 @@ Page({
   },
 
   /**
-   * 点击标记事件
+   * 点击标记事件。兼容真实事件（e.detail.markerId）与测试直调（e.markerId）。
+   * id ≥ 2000 为观鸟点图层标记（2000 + spot.id），走观鸟点小卡分支。
    */
   onMarkerTap(e) {
-    const markerId = e.detail.markerId;
+    const markerId = (e.detail && e.detail.markerId !== undefined) ? e.detail.markerId : e.markerId;
+    if (markerId >= 2001 && markerId <= 2006) {
+      this.openSpotCard(markerId - 2000);
+      return;
+    }
     const selectedBird = this.data.birdData.find(bird => {
       const birdMarkerId = bird._id
         ? parseInt(bird._id.slice(-6), 16)
@@ -190,6 +198,92 @@ Page({
         showDetail: true,
         currentBird: selectedBird
       });
+    }
+  },
+
+  /**
+   * 观鸟点图层：6 大观鸟点专属标记（id = 2000 + spot.id，与鸟类标记空间隔离）。
+   * 残余碰撞风险：云端 _id 尾 6 位 hex 解析值理论可落 2001-2006，概率 ~10/16.7M，可忽略。
+   */
+  buildSpotMarkers() {
+    return SHENZHEN_BIRDING_SPOTS.map(spot => ({
+      id: 2000 + spot.id,
+      latitude: spot.coordinates.latitude,
+      longitude: spot.coordinates.longitude,
+      width: 40,
+      height: 40,
+      callout: {
+        content: spot.name,
+        display: 'BYCLICK',
+        padding: 8,
+        borderRadius: 4,
+        bgColor: '#ffffff',
+        color: '#175635',
+        fontSize: 11,
+        textAlign: 'center'
+      },
+      label: {
+        content: spot.name.charAt(0),
+        color: '#ffffff',
+        fontSize: 12,
+        bgColor: '#175635',
+        borderColor: '#ffffff',
+        borderWidth: 1,
+        borderRadius: 5,
+        padding: 5
+      }
+    }));
+  },
+
+  /**
+   * 观鸟点图层开关：开启合并 spot 标记进 markers，关闭剥离并收起小卡。
+   */
+  onToggleSpotLayer() {
+    const turningOn = !this.data.spotLayerOn;
+    if (turningOn) {
+      const spotMarkers = this.buildSpotMarkers();
+      this.setData({
+        spotLayerOn: true,
+        spotMarkers,
+        markers: this.data.markers.concat(spotMarkers)
+      });
+    } else {
+      this.setData({
+        spotLayerOn: false,
+        markers: this.data.markers.filter(m => !(m.id >= 2001 && m.id <= 2006)),
+        spotCard: null
+      });
+    }
+  },
+
+  /**
+   * 打开观鸟点小卡（底部抽屉）
+   */
+  openSpotCard(spotId) {
+    const spot = SHENZHEN_BIRDING_SPOTS.find(s => s.id === spotId);
+    if (!spot) return;
+    this.setData({
+      spotCard: {
+        name: spot.name,
+        habitat: spot.habitat,
+        specialSpecies: spot.special_species,
+        coordinates: spot.coordinates,
+        location: spot.location
+      }
+    });
+  },
+
+  closeSpotCard() {
+    this.setData({ spotCard: null });
+  },
+
+  /**
+   * 小卡导航入口（WXML 经 data 中转）
+   */
+  onSpotCardNav() {
+    const card = this.data.spotCard;
+    if (card) {
+      this.onNavigateToSpot(card);
     }
   },
 

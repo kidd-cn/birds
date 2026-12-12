@@ -32,12 +32,28 @@
 
   <!-- 找附近观鸟点：定位 → 最近点卡片 → 导航 -->
   <button class="find-nearby-btn" bindtap="onFindNearby">📍 找附近</button>
+  <button class="layer-toggle {{spotLayerOn ? 'on' : ''}}" bindtap="onToggleSpotLayer">🏞 观鸟点图层</button>
   <view class="nearby-card" wx:if="{{nearbySpot}}">
     <view class="nearby-info">
       <text class="nearby-name">{{nearbySpot.spot.name}}</text>
       <text class="nearby-distance">{{nearbySpot.distanceM >= 1000 ? (nearbySpot.distanceM / 1000).toFixed(1) + ' km' : nearbySpot.distanceM + ' m'}}</text>
     </view>
     <button class="nearby-nav-btn" bindtap="onNavNearby">🧭 导航</button>
+  </view>
+
+  <!-- 观鸟点小卡（底部抽屉） -->
+  <view class="spot-card-mask" wx:if="{{spotCard}}" bindtap="closeSpotCard"></view>
+  <view class="spot-card" wx:if="{{spotCard}}">
+    <view class="bird-detail-header">
+      <text class="bird-detail-close" bindtap="closeSpotCard">✕</text>
+      <text class="bird-detail-title">{{spotCard.name}}</text>
+      <text></text>
+    </view>
+    <text class="spot-card-meta">{{spotCard.habitat}} · 特色鸟种 {{spotCard.specialSpecies.length}} 种</text>
+    <view class="spot-card-species">
+      <text class="spot-species-chip" wx:for="{{spotCard.specialSpecies}}" wx:key="*this">{{item}}</text>
+    </view>
+    <button class="spot-card-nav-btn" bindtap="onSpotCardNav">🧭 导航到这里</button>
   </view>
 
   <!-- 鸟类详情弹窗 -->

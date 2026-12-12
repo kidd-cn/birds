@@ -381,3 +381,106 @@ page {
   transform: translateY(4rpx);
   box-shadow: var(--shadow-button-press);
 }
+
+/* ===== 观鸟点图层与小卡（2026-12-12 扩展）===== */
+.layer-toggle {
+  position: absolute;
+  top: 40rpx;
+  left: 280rpx;
+  z-index: 999;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-radius: 50rpx;
+  padding: 12rpx 24rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: var(--shadow-button-neutral);
+  display: flex;
+  align-items: center;
+}
+
+.layer-toggle::after {
+  border: none;
+}
+
+.layer-toggle.on {
+  background: var(--icon-bg);
+  color: #175635;
+  box-shadow: var(--shadow-button);
+}
+
+.layer-toggle:active {
+  opacity: 0.85;
+  transform: translateY(3rpx);
+}
+
+.spot-card-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 999;
+}
+
+.spot-card {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-height: 60%;
+  background-color: var(--bg-card);
+  border-top-left-radius: var(--radius-card);
+  border-top-right-radius: var(--radius-card);
+  padding: 30rpx;
+  box-shadow: var(--shadow-modal);
+  z-index: 1000;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.spot-card-meta {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-bottom: 20rpx;
+}
+
+.spot-card-species {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 24rpx;
+}
+
+.spot-species-chip {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #175635;
+  background-color: var(--icon-bg);
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  margin: 5rpx;
+}
+
+.spot-card-nav-btn {
+  background: var(--gradient-primary);
+  color: #fff;
+  border-radius: 50rpx;
+  padding: 14rpx 0;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: var(--shadow-button);
+}
+
+.spot-card-nav-btn::after {
+  border: none;
+}
+
+.spot-card-nav-btn:active {
+  opacity: 0.85;
+  transform: translateY(4rpx);
+  box-shadow: var(--shadow-button-press);
+}
