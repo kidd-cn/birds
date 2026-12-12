@@ -244,3 +244,10 @@ it('百科来源标注行：文案、复制处理函数与 fromBaike 条件渲�
   // 记录元信息块对百科弹层整体隐藏（词条无观察地点/季节/时间/观察者等字段，避免空标签行）
   expect(wxml).toContain('wx:if="{{!currentBird.fromBaike}}"');
 });
+
+it('地图标记 label 使用主题绿字面量', () => {
+  page.onLoad({});
+  const m = page.data.markers[0];
+  expect(m.callout.bgColor).toBe('#ffffff');
+  expect(m.label.bgColor).toBe('#2e8b57');
+});

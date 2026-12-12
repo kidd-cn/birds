@@ -279,7 +279,7 @@ Page({
         content: (bird.commonName || bird.species || '?').charAt(0),
         color: '#ffffff',
         fontSize: 12,
-        bgColor: '#4CAF50',
+        bgColor: '#2e8b57',
         borderColor: '#ffffff',
         borderWidth: 1,
         borderRadius: 5,
