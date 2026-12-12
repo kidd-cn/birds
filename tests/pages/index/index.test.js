@@ -253,11 +253,22 @@ it('地图标记 label 使用主题绿字面量', () => {
   expect(m.label.bgColor).toBe('#2e8b57');
 });
 
-it('找附近：定位成功显示最近点卡片（WXML 不支持方法调用，距离文本须预计算）', async () => {
+it('找附近：跳转最近点（居中+缩放+自动开观鸟点图层），不弹卡片', async () => {
   await page.onFindNearby();
-  expect(page.data.nearbySpot.spot.name).toBeTruthy();
-  expect(page.data.nearbySpot.distanceM).toBeGreaterThan(0);
-  expect(page.data.nearbySpot.distanceText).toMatch(/^\d+(\.\d+)? (km|m)$/);
+  expect(page.data.spotLayerOn).toBe(true);
+  expect(page.data.markers.some(m => m.id >= 2001)).toBe(true);
+  expect(page.data.scale).toBe(14);
+  expect(page.data.mapIncludePoints).toHaveLength(2);
+});
+
+it('离开页面自动还原默认设置（居中/缩放/图层）', () => {
+  page.onHide();
+  expect(page.data.spotLayerOn).toBe(false);
+  expect(page.data.markers.some(m => m.id >= 2001)).toBe(false);
+  expect(page.data.latitude).toBeCloseTo(22.547);
+  expect(page.data.longitude).toBeCloseTo(114.085947);
+  expect(page.data.scale).toBe(12);
+  expect(page.data.nearbySpot).toBeNull();
 });
 
 it('找附近：拒绝授权 toast 降级不崩溃', async () => {
@@ -382,7 +393,8 @@ it('地图菜单：开合与三项动作分发', async () => {
 
   await page.onMenuFindNearby();
   expect(page.data.mapMenuOpen).toBe(false);
-  expect(page.data.nearbySpot).toBeTruthy();
+  expect(page.data.spotLayerOn).toBe(true);
+  page.onHide();   // 还原，避免影响后续用例
 });
 
 it('地图菜单：生态/季节/上传三项收口', () => {

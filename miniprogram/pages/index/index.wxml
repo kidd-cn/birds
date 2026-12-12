@@ -106,13 +106,6 @@
   <text class="eco-disclaimer" wx:if="{{ecoLayerOn}}">生态敏感区示意边界，以官方公布为准</text>
 
   <!-- 找附近观鸟点：定位 → 最近点卡片 → 导航 -->
-  <view class="nearby-card" wx:if="{{nearbySpot}}">
-    <view class="nearby-info">
-      <text class="nearby-name">{{nearbySpot.spot.name}}</text>
-      <text class="nearby-distance">{{nearbySpot.distanceText}}</text>
-    </view>
-    <button class="nearby-nav-btn" bindtap="onNavNearby">🧭 导航</button>
-  </view>
 
   <!-- 观鸟点小卡（底部抽屉） -->
   <view class="spot-card-mask" wx:if="{{spotCard}}" bindtap="closeSpotCard"></view>

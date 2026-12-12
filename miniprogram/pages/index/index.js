@@ -5,6 +5,9 @@ const { matchSeason } = require('../../utils/season');
 const { SHENZHEN_BIRDING_SPOTS } = require('../../utils/birdingSpots');
 
 // 内伶仃福田保护区沿岸近似示意区（非精确边界；spec 反目标：必须伴示意声明）
+// 地图默认视角（深圳中心）——找附近跳转态 onHide 还原基准
+const DEFAULT_MAP_CENTER = { longitude: 114.085947, latitude: 22.547000, scale: 12 };
+
 const ECO_POLYGON_POINTS = [
   { latitude: 22.478, longitude: 113.970 },
   { latitude: 22.478, longitude: 114.000 },
@@ -506,7 +509,8 @@ Page({
   },
 
   /**
-   * 找附近观鸟点：定位 → 本地对 6 大观鸟点算距离 → 最近点卡片。
+   * 找附近观鸟点（跳转式）：定位 → 最近点 → 地图居中该点并自动开启观鸟点
+   * 图层（不弹卡片，详情/导航走点标记小卡）。跳转态为临时态：onHide 还原默认。
    * 拒绝授权为一等路径：toast 降级并引导手动选点，不阻塞使用。
    */
   onFindNearby() {
@@ -515,11 +519,21 @@ Page({
         success: (res) => {
           const nearest = findNearestSpot(res.latitude, res.longitude, SHENZHEN_BIRDING_SPOTS);
           if (nearest) {
-            // WXML 表达式不支持方法调用（.toFixed 会编译报错），距离文本必须预计算
-            const distanceText = nearest.distanceM >= 1000
-              ? (nearest.distanceM / 1000).toFixed(1) + ' km'
-              : nearest.distanceM + ' m';
-            this.setData({ nearbySpot: { ...nearest, distanceText } });
+            const { latitude, longitude } = nearest.spot.coordinates;
+            this._nearbyMode = true;
+            this.setData({
+              longitude,
+              latitude,
+              scale: 14,
+              // include-points 绑定会覆盖 center，须同步框定到该点周边（±0.008° 同弹层惯例）
+              mapIncludePoints: [
+                { latitude: latitude - 0.008, longitude: longitude - 0.008 },
+                { latitude: latitude + 0.008, longitude: longitude + 0.008 }
+              ]
+            });
+            if (!this.data.spotLayerOn) {
+              this.onToggleSpotLayer();
+            }
           }
           resolve();
         },
@@ -542,15 +556,6 @@ Page({
       name: spot.name,
       address: spot.location || ''
     });
-  },
-
-  /**
-   * 最近点卡片的导航入口（WXML 不能直接传对象参数，经 data 中转）
-   */
-  onNavNearby() {
-    if (this.data.nearbySpot) {
-      this.onNavigateToSpot(this.data.nearbySpot.spot);
-    }
   },
 
   /**
@@ -789,10 +794,24 @@ Page({
   },
 
   /**
-   * 生命周期函数--监听页面隐藏
+   * 生命周期函数--监听页面隐藏。
+   * 找附近跳转态在此还原默认设置（用户返回后地图回到深圳中心默认视图）。
    */
   onHide() {
-    // 页面隐藏时执行
+    if (this._nearbyMode) {
+      this._nearbyMode = false;
+      if (this.data.spotLayerOn) {
+        this.onToggleSpotLayer();
+      }
+      this.setData({
+        longitude: DEFAULT_MAP_CENTER.longitude,
+        latitude: DEFAULT_MAP_CENTER.latitude,
+        scale: DEFAULT_MAP_CENTER.scale,
+        mapIncludePoints: [],
+        nearbySpot: null,
+        spotCard: null
+      });
+    }
   },
 
   /**

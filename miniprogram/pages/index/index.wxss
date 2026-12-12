@@ -244,60 +244,19 @@ page {
 /* ===== 找附近观鸟点（2026-12-12 扩展）===== */
 
 
-.nearby-card {
-  position: absolute;
-  top: 130rpx;
-  left: 24rpx;
-  right: 24rpx;
-  z-index: 998;
-  background: var(--bg-card);
-  border-radius: var(--radius-card);
-  padding: 20rpx 24rpx;
-  box-shadow: var(--shadow-card);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
 
-.nearby-info {
-  display: flex;
-  flex-direction: column;
-}
 
-.nearby-name {
-  font-size: 28rpx;
-  font-weight: bold;
-  color: var(--text-primary);
-}
 
-.nearby-distance {
-  font-size: 22rpx;
-  color: var(--text-secondary);
-  margin-top: 4rpx;
-}
 
-.nearby-nav-btn {
-  background: var(--gradient-primary);
-  color: #fff;
-  border-radius: 50rpx;
-  padding: 10rpx 28rpx;
-  font-size: 24rpx;
-  font-weight: bold;
-  border: none;
-  box-shadow: var(--shadow-button);
-  display: flex;
-  align-items: center;
-}
 
-.nearby-nav-btn::after {
-  border: none;
-}
 
-.nearby-nav-btn:active {
-  opacity: 0.85;
-  transform: translateY(4rpx);
-  box-shadow: var(--shadow-button-press);
-}
+
+
+
+
+
+
+
 
 /* ===== 观鸟点图层与小卡（2026-12-12 扩展）===== */
 
