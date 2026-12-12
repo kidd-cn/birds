@@ -1,7 +1,7 @@
 // 深圳鸟类大全：100+ 条已背书名录，居留型 × 区域双维筛选，点鸟种出详情。
 const { SIBIAO_BIRDS } = require('../../utils/shenzhenBirds');
 const { SHENZHEN_BIRDING_SPOTS } = require('../../utils/birdingSpots');
-const { buildSpeciesRegions, regionsOf, filterBirds, CITYWIDE } = require('../../utils/birdEncyclopedia');
+const { buildSpeciesRegions, regionsOf, filterBirds, HABITATS } = require('../../utils/birdEncyclopedia');
 const { isCloudEnabled } = require('../../utils/config');
 const { realBirdObservations } = require('../../utils/birdData');
 
@@ -12,6 +12,8 @@ Page({
     residencyTabs: RESIDENCY_TABS,
     residencyFilter: '全部',
     regionChips: ['全部'],
+    spotRegionChips: [],
+    habitatChips: [],
     regionFilter: '全部',
     residencyPickerOpen: false,
     regionPickerOpen: false,
@@ -29,8 +31,13 @@ Page({
       const regions = regionsOf(bird.name, regionMap);
       return { ...bird, regions, regionText: regions.join(' · '), residencyClass: classMap[bird.residency] || '' };
     });
-    const regionChips = ['全部'].concat(SHENZHEN_BIRDING_SPOTS.map((spot) => spot.name), [CITYWIDE]);
-    this.setData({ birds, filtered: birds, count: birds.length, regionChips });
+    // 区域下拉两段：观鸟点（6）+ 生境类型（5）
+    const spotRegionChips = SHENZHEN_BIRDING_SPOTS.map((spot) => spot.name);
+    const regionChips = ['全部'].concat(spotRegionChips, HABITATS);
+    this.setData({
+      birds, filtered: birds, count: birds.length,
+      regionChips, spotRegionChips, habitatChips: HABITATS
+    });
   },
 
   /** 下拉选择器：先类型后区域，开合互斥（选类型时收区域，反之亦然） */

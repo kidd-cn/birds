@@ -5,6 +5,7 @@ const { SIBIAO_BIRDS } = require('../../miniprogram/utils/shenzhenBirds');
 const { SHENZHEN_BIRDING_SPOTS } = require('../../miniprogram/utils/birdingSpots');
 
 const ENUM = ['留鸟', '冬候鸟', '夏候鸟', '旅鸟'];
+const HABITATS = ['湿地海岸', '红树林', '水库湖泊', '山地林区', '城市公园绿地'];
 
 it('数据集形态完整：≥100 条、无重复种名、枚举合法、学名非空', () => {
   expect(SIBIAO_BIRDS.length).toBeGreaterThanOrEqual(100);
@@ -14,6 +15,9 @@ it('数据集形态完整：≥100 条、无重复种名、枚举合法、学名
     expect(ENUM).toContain(b.residency);
     expect(['spot-verified', 'common']).toContain(b.tier);
     expect(b.scientificName.trim().length).toBeGreaterThan(3);
+    // 生境标签：非空数组且枚举合法（区域细分维度）
+    expect(Array.isArray(b.habitats) && b.habitats.length > 0).toBe(true);
+    b.habitats.forEach(h => expect(HABITATS).toContain(h));
   });
 });
 

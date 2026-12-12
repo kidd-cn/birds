@@ -203,3 +203,10 @@
   color: #175635;
   font-weight: bold;
 }
+
+.picker-group-label {
+  display: block;
+  font-size: 20rpx;
+  color: var(--text-muted);
+  padding: 12rpx 32rpx 4rpx;
+}

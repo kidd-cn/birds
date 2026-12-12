@@ -17,9 +17,16 @@
       <text class="dropdown-value">{{regionFilter}}{{regionPickerOpen ? ' ▾' : ' ▸'}}</text>
     </view>
     <view class="picker-options" wx:if="{{regionPickerOpen}}">
+      <text class="picker-group-label">观鸟点</text>
       <text class="picker-option {{regionFilter === item ? 'active' : ''}}"
-            wx:for="{{regionChips}}" wx:key="*this"
+            wx:for="{{spotRegionChips}}" wx:key="*this"
             bindtap="onPickRegion" data-region="{{item}}">{{item}}</text>
+      <text class="picker-group-label">生境类型</text>
+      <text class="picker-option {{regionFilter === item ? 'active' : ''}}"
+            wx:for="{{habitatChips}}" wx:key="*this"
+            bindtap="onPickRegion" data-region="{{item}}">{{item}}</text>
+      <text class="picker-option {{regionFilter === '全部' ? 'active' : ''}}"
+            bindtap="onPickRegion" data-region="全部">全部区域</text>
     </view>
 
     <text class="result-count">共 {{count}} 种</text>

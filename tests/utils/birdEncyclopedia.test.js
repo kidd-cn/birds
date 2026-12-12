@@ -22,3 +22,15 @@ it('双维筛选：冬候鸟×深圳湾 与 全部 档行为', () => {
   expect(winter.every(b => b.residency === '冬候鸟' && b.regions.includes('深圳湾公园'))).toBe(true);
   expect(filterBirds(birds, {}).length).toBe(birds.length);
 });
+
+it('区域筛选支持生境维度（山/绿地/水库/湿地）', () => {
+  const map = buildSpeciesRegions();
+  const birds = SIBIAO_BIRDS.map(b => ({ ...b, regions: regionsOf(b.name, map) }));
+  const mountain = filterBirds(birds, { region: '山地林区' });
+  expect(mountain.length).toBeGreaterThan(0);
+  expect(mountain.every(b => b.habitats.includes('山地林区'))).toBe(true);
+  const reservoir = filterBirds(birds, { region: '水库湖泊' });
+  expect(reservoir.some(b => b.name === '小䴙䴘')).toBe(true);
+  // 观鸟点维度不受影响
+  expect(filterBirds(birds, { region: '深圳湾公园' }).every(b => b.regions.includes('深圳湾公园'))).toBe(true);
+});

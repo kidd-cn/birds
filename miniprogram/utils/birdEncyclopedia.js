@@ -11,6 +11,9 @@ const { SHENZHEN_BIRDING_SPOTS } = require('./birdingSpots');
 const ALIAS = { 白鹭: '小白鹭' };
 const CITYWIDE = '全市公园绿地';
 
+// 生境类型（数据侧 habitats 字段的合法枚举，也是区域下拉的第二段选项）
+const HABITATS = ['湿地海岸', '红树林', '水库湖泊', '山地林区', '城市公园绿地'];
+
 function normalizeName(name) {
   return ALIAS[name] || name;
 }
@@ -42,14 +45,17 @@ function regionsOf(name, regionMap) {
 }
 
 /**
- * 双维筛选（纯过滤，不排序）。birds 需已带 regions 字段。
+ * 双维筛选（纯过滤，不排序）。region 支持两个维度：
+ * 观鸟点名（匹配运行时反查的 regions）或生境类型名（匹配数据集 habitats）。
  * @param {{residency?: string, region?: string}} criteria '全部' 或缺省表示不限
  */
 function filterBirds(birds, { residency = '全部', region = '全部' } = {}) {
   return birds.filter((bird) =>
     (residency === '全部' || bird.residency === residency) &&
-    (region === '全部' || (bird.regions || []).includes(region))
+    (region === '全部' ||
+      (bird.regions || []).includes(region) ||
+      (bird.habitats || []).includes(region))
   );
 }
 
-module.exports = { buildSpeciesRegions, regionsOf, filterBirds, ALIAS, CITYWIDE };
+module.exports = { buildSpeciesRegions, regionsOf, filterBirds, ALIAS, CITYWIDE, HABITATS };

@@ -15,7 +15,9 @@ it('onLoad 装载全量并按区域文本展开', () => {
   expect(page.data.filtered[0].regionText).toBeTruthy();
   expect(page.data.regionChips[0]).toBe('全部');
   expect(page.data.regionChips).toContain('深圳湾公园');
-  expect(page.data.regionChips).toContain('全市公园绿地');
+  expect(page.data.regionChips).toContain('山地林区');
+  expect(page.data.regionChips).toContain('水库湖泊');
+  expect(page.data.regionChips).toContain('城市公园绿地');
 });
 
 it('下拉列表：先类型后区域，开合互斥，点选即应用', () => {
