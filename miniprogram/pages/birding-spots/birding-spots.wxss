@@ -158,26 +158,17 @@ page {
   margin: 5rpx;
 }
 
-/* 特色鸟种 chip：名称与「有观鸟记录」角标垂直居中；
-   两态——有记录：浅绿底+主题绿强调；无记录：灰阶弱化（同一圆角/字号体系） */
+/* 特色鸟种 chip：全墙统一（浅绿底+深绿粗体，深色保证分辨度），📷 角标为唯一记录标记 */
 .special-species-chip {
   display: inline-flex;
   align-items: center;
-}
-
-.special-species-chip.has-record {
-  color: var(--primary-green);
+  color: #175635;
   background-color: var(--icon-bg);
   font-weight: bold;
 }
 
-.special-species-chip:not(.has-record) {
-  color: var(--text-muted);
-  background-color: var(--bg-card-alt);
-}
-
 .chip-record-badge {
-  font-size: 20rpx;
+  font-size: 24rpx;
   margin-left: 6rpx;
 }
 
