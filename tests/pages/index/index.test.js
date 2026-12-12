@@ -4,7 +4,11 @@ let wx, page, config;
 const buildPage = () => createPageInstance(capturePage('miniprogram/pages/index/index'));
 // config 必须在 buildPage() 之后加载：capturePage 内部会 resetModules，
 // 先加载 config 会拿到与 index.js 所绑实例不同的另一份模块
-beforeEach(() => { wx = installWxMock(); page = buildPage(); config = loadModule('miniprogram/utils/config'); });
+beforeEach(() => {
+  wx = installWxMock(); page = buildPage(); config = loadModule('miniprogram/utils/config');
+  // 仓库默认已切云开启（f35e7cd）：本地模式用例显式回到关闭基线，云用例自行置 true
+  config.CONFIG.cloudEnabled = false; config.CONFIG.cloudEnvId = '';
+});
 
 it('本地模式下跳过云函数，不重复加载（onLoad 后紧跟 onShow）', () => {
   const spy = jest.spyOn(page, 'loadLocalBirdData');
@@ -67,6 +71,24 @@ it('云端启用后调用云函数，失败或 success:false 时回退本地数�
   wx.cloud.callFunction.mockResolvedValueOnce({ result: { success: false } });
   await page.loadBirdData();
   expect(page.data.birdData.length).toBe(10);
+});
+
+it('云端 success:true 但 data 为空时回退本地数据（空集合不吞标记）', async () => {
+  config.CONFIG.cloudEnabled = true; config.CONFIG.cloudEnvId = 'env-1';
+  wx.cloud.callFunction.mockResolvedValueOnce({ result: { success: true, data: [] } });
+  await page.loadBirdData();
+  expect(wx.cloud.callFunction).toHaveBeenCalledWith(expect.objectContaining({ name: 'getFeaturedBirdingSpots' }));
+  expect(page.data.birdData.length).toBe(10);
+  expect(page.data.markers.length).toBe(10);
+});
+
+it('指定观鸟点云端返回空数据时同样回退本地数据', async () => {
+  config.CONFIG.cloudEnabled = true; config.CONFIG.cloudEnvId = 'env-1';
+  wx.__storage.set('selectedSpot', { name: '仙湖植物园' });
+  wx.cloud.callFunction.mockResolvedValueOnce({ result: { success: true, data: [] } });
+  await page.loadBirdData();
+  expect(wx.cloud.callFunction).toHaveBeenCalledWith(expect.objectContaining({ name: 'getBirdDataBySpot' }));
+  expect(page.data.birdData.length).toBeGreaterThan(0);
 });
 
 it('大图预览：本地图开内置弹层，外链图走 wx.previewImage', () => {
@@ -159,7 +181,7 @@ it('未命中 + 云开 + found:false：复制百科链接并提示，不弹层',
 });
 
 it('未命中 + 云关：直接复制链接降级，不调云函数', () => {
-  // CONFIG 默认 cloudEnabled:false / cloudEnvId:''，isCloudEnabled() 为 false
+  // beforeEach 已显式关闭云：isCloudEnabled() 为 false
   wx.__storage.set('pendingBirdSpecies', '白鹭');
   page.loadLocalBirdData();
 

@@ -9,7 +9,7 @@ beforeEach(() => {
   config = loadModule('miniprogram/utils/config');
 });
 
-it('未开启云开发时不调用 wx.cloud.init', () => { app.onLaunch(); expect(wx.cloud.init).not.toHaveBeenCalled(); });
+it('未开启云开发时不调用 wx.cloud.init', () => { config.CONFIG.cloudEnabled = false; config.CONFIG.cloudEnvId = ''; app.onLaunch(); expect(wx.cloud.init).not.toHaveBeenCalled(); });
 it('开启后用配置的环境 ID 初始化', () => { enableCloud(); app.onLaunch(); expect(wx.cloud.init).toHaveBeenCalledWith({ env: 'env-123', traceUser: true }); });
 it('基础库不支持云开发时不抛错', () => { enableCloud(); delete wx.cloud; expect(() => app.onLaunch()).not.toThrow(); });
 it('启动时初始化积分与头像系统', () => { app.onLaunch(); expect(wx.__storage.has('avatar-system')).toBe(true); });

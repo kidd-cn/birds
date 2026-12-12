@@ -88,6 +88,10 @@ Page({
     if (!result.result.success) {
       return false;
     }
+    // 空数据（如集合未初始化）也是失败：回退本地，避免地图标记被静默清空
+    if (!Array.isArray(result.result.data) || result.result.data.length === 0) {
+      return false;
+    }
 
     this.updateMapMarkers(result.result.data, {
       selectedSpot: result.result.selectedSpot,
@@ -114,6 +118,10 @@ Page({
     });
 
     if (!result.result.success) {
+      return false;
+    }
+    // 空数据（如集合未初始化）也是失败：回退本地，避免地图标记被静默清空
+    if (!Array.isArray(result.result.data) || result.result.data.length === 0) {
       return false;
     }
 
