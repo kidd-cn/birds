@@ -64,6 +64,16 @@ it('福田生态公园与内伶仃保护区的 special_species 为扩充后的�
   for (const name of ['黑脸琵鹭', '黄胸鹀', '白肩雕', '反嘴鹬']) {
     expect(ft.special_species).toContain(name);
   }
+  const xianhu = spots.SHENZHEN_BIRDING_SPOTS.find(s => s.name === '仙湖植物园');
+  expect(xianhu.special_species.length).toBeGreaterThanOrEqual(10);
+  for (const name of ['夜鹭', '赤红山椒鸟', '朱背啄花鸟', '叉尾太阳鸟']) {
+    expect(xianhu.special_species).toContain(name);
+  }
+  const donghu = spots.SHENZHEN_BIRDING_SPOTS.find(s => s.name === '东湖公园');
+  expect(donghu.special_species.length).toBeGreaterThanOrEqual(10);
+  for (const name of ['池鹭', '小白鹭', '普通翠鸟', '白胸苦恶鸟']) {
+    expect(donghu.special_species).toContain(name);
+  }
   const ocz = spots.SHENZHEN_BIRDING_SPOTS.find(s => s.name === '华侨城国家湿地公园');
   expect(ocz.special_species.length).toBeGreaterThanOrEqual(10);
   for (const name of ['黑脸琵鹭', '凤头潜鸭', '蓝翡翠', '凤头䴙䴘']) {

@@ -48,7 +48,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     coordinates: { latitude: 22.586000, longitude: 114.175000 },
     radius: 1.8, // 1.8km范围
     habitat: "山林湿地",
-    special_species: ["夜鹭", "赤红山椒鸟", "朱背啄花鸟", "叉尾太阳鸟"]
+    special_species: ["夜鹭", "白鹭", "池鹭", "赤红山椒鸟", "朱背啄花鸟", "叉尾太阳鸟", "普通翠鸟", "白胸翡翠", "黑鸢", "红嘴蓝鹊", "暗绿绣眼鸟", "红耳鹎"]
   },
   {
     name: "东湖公园",
@@ -56,7 +56,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     coordinates: { latitude: 22.559000, longitude: 114.148000 },
     radius: 1.5, // 1.5km范围
     habitat: "城市湖泊湿地",
-    special_species: ["鹭类", "黑水鸡"]
+    special_species: ["夜鹭", "池鹭", "小白鹭", "大白鹭", "普通翠鸟", "白胸翡翠", "小䴙䴘", "白胸苦恶鸟", "黑鸢", "红耳鹎", "暗绿绣眼鸟", "红嘴蓝鹊"]
   }
 ];
 
