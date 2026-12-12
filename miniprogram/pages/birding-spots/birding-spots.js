@@ -23,9 +23,12 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    // 加载观鸟点数据（统一数据源）
+    // 加载观鸟点数据（统一数据源），预计算特色鸟种数量供列表卡片提示行展示
     this.setData({
-      birdingSpots: getAllSpots()
+      birdingSpots: getAllSpots().map(spot => ({
+        ...spot,
+        specialSpeciesCount: (spot.special_species || []).length
+      }))
     });
   },
 
@@ -128,11 +131,21 @@ Page({
       }
     });
 
+    // 特色鸟种标签墙：标注名录中每个鸟种在本点是否有观鸟记录
+    const specialSpeciesChips = (spot.special_species || []).map(name => {
+      const record = realBirdObservations.find(
+        r => r.species === name && matchesSpot(r.locationName, spot)
+      );
+      return { name, hasRecord: !!record, recordId: record ? record.id : null };
+    });
+
     // 构建公园详情对象
     return {
       ...spot,
       rating: typeof spot.rating === 'number' ? spot.rating : parseInt(spot.rating) || 0,  // 确保rating是数字
       birds: uniqueBirds,
+      specialSpeciesChips,
+      specialSpeciesCount: specialSpeciesChips.length,
       area: spot.area || '未知',
       openingHours: spot.openingHours || '详见公园公告',
       transportation: spot.transportation || '未提供',
@@ -146,6 +159,26 @@ Page({
         conservationStatus: spot.ecology?.conservationStatus || '未提供'
       }
     };
+  },
+
+  /**
+   * 点击特色鸟种标签：有观鸟记录则记下鸟种 id 前往地图，无记录给出提示
+   */
+  tapSpeciesChip(e) {
+    const index = e.currentTarget.dataset.index;
+    const chips = (this.data.selectedSpot && this.data.selectedSpot.specialSpeciesChips) || [];
+    const chip = chips[index];
+
+    if (!chip || !chip.hasRecord) {
+      wx.showToast({
+        title: '暂无观鸟记录，去现场遇见它',
+        icon: 'none'
+      });
+      return;
+    }
+
+    wx.setStorageSync('pendingBirdId', chip.recordId);
+    this.goToMap();
   },
 
   /**

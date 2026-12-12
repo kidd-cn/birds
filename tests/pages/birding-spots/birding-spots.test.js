@@ -27,6 +27,48 @@ it('未选观鸟点时点前往地图给出提示，不跳转', () => {
   expect(wx.redirectTo).not.toHaveBeenCalled();
 });
 
+it('特色鸟种标签墙：仙湖植物园 12 个 chip，夜鹭有记录 id=5，白鹭无记录，观鸟记录不受影响', () => {
+  const xianhuIndex = page.data.birdingSpots.findIndex(spot => spot.name === '仙湖植物园');
+  expect(page.data.birdingSpots[xianhuIndex].specialSpeciesCount).toBe(12);
+  page.viewSpotDetail({ currentTarget: { dataset: { index: xianhuIndex } } });
+  const spot = page.data.selectedSpot;
+  expect(spot.specialSpeciesChips.length).toBe(page.data.birdingSpots[xianhuIndex].special_species.length);
+  expect(spot.specialSpeciesChips.length).toBe(12);
+  expect(spot.specialSpeciesCount).toBe(12);
+  expect(spot.specialSpeciesChips.find(chip => chip.name === '夜鹭'))
+    .toEqual({ name: '夜鹭', hasRecord: true, recordId: 5 });
+  expect(spot.specialSpeciesChips.find(chip => chip.name === '白鹭'))
+    .toEqual({ name: '白鹭', hasRecord: false, recordId: null });
+  expect(spot.birds.some(bird => bird.species === '夜鹭')).toBe(true);
+});
+
+it('special_species 缺失的观鸟点：chips 为空数组、计数为 0，不抛错', () => {
+  const spot = { ...page.data.birdingSpots[0] };
+  delete spot.special_species;
+  const details = page.buildParkDetails(spot);
+  expect(details.specialSpeciesChips).toEqual([]);
+  expect(details.specialSpeciesCount).toBe(0);
+});
+
+it('点击有记录的特色鸟种 chip：写入 pendingBirdId=5 并前往地图', () => {
+  const xianhuIndex = page.data.birdingSpots.findIndex(spot => spot.name === '仙湖植物园');
+  page.viewSpotDetail({ currentTarget: { dataset: { index: xianhuIndex } } });
+  const chipIndex = page.data.selectedSpot.specialSpeciesChips.findIndex(chip => chip.name === '夜鹭');
+  page.tapSpeciesChip({ currentTarget: { dataset: { index: chipIndex } } });
+  expect(wx.__storage.get('pendingBirdId')).toBe(5);
+  expect(wx.redirectTo).toHaveBeenCalled();
+});
+
+it('点击无记录的特色鸟种 chip：提示暂无记录，不写 pendingBirdId，不跳转', () => {
+  const xianhuIndex = page.data.birdingSpots.findIndex(spot => spot.name === '仙湖植物园');
+  page.viewSpotDetail({ currentTarget: { dataset: { index: xianhuIndex } } });
+  const chipIndex = page.data.selectedSpot.specialSpeciesChips.findIndex(chip => chip.name === '白鹭');
+  page.tapSpeciesChip({ currentTarget: { dataset: { index: chipIndex } } });
+  expect(wx.showToast).toHaveBeenCalledWith({ title: '暂无观鸟记录，去现场遇见它', icon: 'none' });
+  expect(wx.__storage.has('pendingBirdId')).toBe(false);
+  expect(wx.redirectTo).not.toHaveBeenCalled();
+});
+
 it('旧详情模态框已移除，WXML 无「未 provide」错字', () => {
   const dir = path.resolve(__dirname, '../../../miniprogram/pages/birding-spots');
   const wxml = fs.readFileSync(path.join(dir, 'birding-spots.wxml'), 'utf8');

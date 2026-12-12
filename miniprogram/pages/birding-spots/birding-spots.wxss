@@ -153,6 +153,17 @@ page {
   margin: 5rpx;
 }
 
+/* 特色鸟种 chip：名称与「有观鸟记录」角标垂直居中 */
+.special-species-chip {
+  display: inline-flex;
+  align-items: center;
+}
+
+.chip-record-badge {
+  font-size: 20rpx;
+  margin-left: 6rpx;
+}
+
 /* 评级星星样式 */
 .rating-stars {
   display: flex;
