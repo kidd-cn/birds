@@ -168,6 +168,17 @@ Page({
 
   savePoster(filePath) {
     wx.hideLoading();
+    // 开发者工具模拟器不支持写真实相册（saveImageToPhotosAlbum 必失败），提前给出友好提示
+    const device = wx.getDeviceInfo && wx.getDeviceInfo();
+    if (device && device.platform === 'devtools') {
+      this._generating = false;
+      wx.showModal({
+        title: '模拟器不支持保存相册',
+        content: '开发者工具模拟器无法写入手机相册，请使用预览二维码在真机上测试保存功能。',
+        showCancel: false
+      });
+      return;
+    }
     wx.saveImageToPhotosAlbum({
       filePath,
       success: () => {
