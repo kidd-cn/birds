@@ -253,10 +253,11 @@ it('地图标记 label 使用主题绿字面量', () => {
   expect(m.label.bgColor).toBe('#2e8b57');
 });
 
-it('找附近：定位成功显示最近点卡片', async () => {
+it('找附近：定位成功显示最近点卡片（WXML 不支持方法调用，距离文本须预计算）', async () => {
   await page.onFindNearby();
   expect(page.data.nearbySpot.spot.name).toBeTruthy();
   expect(page.data.nearbySpot.distanceM).toBeGreaterThan(0);
+  expect(page.data.nearbySpot.distanceText).toMatch(/^\d+(\.\d+)? (km|m)$/);
 });
 
 it('找附近：拒绝授权 toast 降级不崩溃', async () => {

@@ -463,7 +463,11 @@ Page({
         success: (res) => {
           const nearest = findNearestSpot(res.latitude, res.longitude, SHENZHEN_BIRDING_SPOTS);
           if (nearest) {
-            this.setData({ nearbySpot: nearest });
+            // WXML 表达式不支持方法调用（.toFixed 会编译报错），距离文本必须预计算
+            const distanceText = nearest.distanceM >= 1000
+              ? (nearest.distanceM / 1000).toFixed(1) + ' km'
+              : nearest.distanceM + ' m';
+            this.setData({ nearbySpot: { ...nearest, distanceText } });
           }
           resolve();
         },
