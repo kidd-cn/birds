@@ -354,7 +354,8 @@
 
 .poster-btn:active {
   opacity: 0.85;
-  transform: scale(0.98);
+  transform: translateY(4rpx);
+  box-shadow: var(--shadow-button-press);
 }
 
 .poster-btn::after {
@@ -427,5 +428,6 @@
 
 .shop-btn:active {
   opacity: 0.85;
-  transform: scale(0.98);
+  transform: translateY(4rpx);
+  box-shadow: var(--shadow-button-press);
 }

@@ -180,5 +180,6 @@
 
 .next-button:active {
   opacity: 0.85;
-  transform: scale(0.98);
+  transform: translateY(4rpx);
+  box-shadow: var(--shadow-button-press);
 }

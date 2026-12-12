@@ -98,17 +98,24 @@
 
 .confirm-button:active {
   opacity: 0.85;
-  transform: scale(0.98);
+  transform: translateY(4rpx);
+  box-shadow: var(--shadow-button-press);
 }
 
 .next-button {
   width: 100%;
   padding: 24rpx;
   background: var(--info);
-  box-shadow: 0 4rpx 16rpx rgba(52, 152, 219, 0.3);
+  box-shadow: 0 6rpx 0 #2471a3, 0 10rpx 18rpx rgba(52, 152, 219, 0.25);
   color: #fff;
   border-radius: 16rpx;
   font-size: 28rpx;
   font-weight: bold;
   border: none;
+}
+
+.next-button:active {
+  opacity: 0.85;
+  transform: translateY(4rpx);
+  box-shadow: 0 2rpx 0 #2471a3, 0 3rpx 6rpx rgba(52, 152, 219, 0.2);
 }

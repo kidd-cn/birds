@@ -41,8 +41,11 @@ page {
   /* 渐变与图标底色（2026-12-12 精修新增） */
   --gradient-primary: linear-gradient(135deg, #2e8b57, #3cb371);
   --icon-bg: #e8f5e9;
-  --shadow-button: 0 4rpx 16rpx rgba(46, 139, 87, 0.3);   /* 主按钮高程阴影 */
-  --shadow-button-neutral: 0 4rpx 12rpx rgba(0, 0, 0, 0.15); /* 次级按钮 */
+  /* 键帽式立体：底面实体侧棱 + 悬浮环境影（2026-12-12 二轮加强） */
+  --shadow-button: 0 6rpx 0 #1f6b41, 0 10rpx 18rpx rgba(46, 139, 87, 0.25);
+  --shadow-button-press: 0 2rpx 0 #1f6b41, 0 3rpx 6rpx rgba(46, 139, 87, 0.2);
+  --shadow-button-neutral: 0 4rpx 0 #616f70, 0 8rpx 14rpx rgba(0, 0, 0, 0.15);
+  --shadow-button-neutral-press: 0 1rpx 0 #616f70, 0 2rpx 5rpx rgba(0, 0, 0, 0.18);
 
   background-color: var(--bg-page);
   color: var(--text-primary);
@@ -139,6 +142,6 @@ page {
 
 .button:active {
   opacity: 0.85;
-  transform: scale(0.98);
-  box-shadow: var(--shadow-button-neutral);
+  transform: translateY(4rpx);
+  box-shadow: var(--shadow-button-press);
 }

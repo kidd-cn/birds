@@ -90,13 +90,13 @@ page {
   background: var(--icon-bg);
   border-radius: 30rpx;
   padding: 10rpx 22rpx;
-  box-shadow: var(--shadow-button-neutral);
+  box-shadow: 0 4rpx 0 #a8ccb4, 0 6rpx 12rpx rgba(46, 139, 87, 0.2);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .status-points:active {
-  transform: scale(0.94);
-  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.12);
+  transform: translateY(3rpx);
+  box-shadow: 0 1rpx 0 #a8ccb4, 0 2rpx 5rpx rgba(46, 139, 87, 0.2);
 }
 
 .status-points text {
@@ -167,13 +167,13 @@ page {
   align-items: center;
   justify-content: space-between;
   /* 卡片式按钮：稍高静止高程 + 按下下沉（立体体系与全 app 按钮一致） */
-  box-shadow: 0 6rpx 20rpx rgba(46, 139, 87, 0.14);
+  box-shadow: 0 10rpx 28rpx rgba(46, 139, 87, 0.18);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .feature-card:active {
-  transform: scale(0.98);
-  box-shadow: 0 2rpx 8rpx rgba(46, 139, 87, 0.22);
+  transform: scale(0.97) translateY(4rpx);
+  box-shadow: 0 3rpx 10rpx rgba(46, 139, 87, 0.25);
 }
 
 .feature-card .feature-title {

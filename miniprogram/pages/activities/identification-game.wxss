@@ -222,7 +222,8 @@
 
 .action-button:active {
   opacity: 0.85;
-  transform: scale(0.98);
+  transform: translateY(4rpx);
+  box-shadow: var(--shadow-button-press);
 }
 
 .restart {
@@ -235,4 +236,10 @@
   background-color: var(--text-muted);
   color: white;
   box-shadow: var(--shadow-button-neutral);
+}
+
+.exit:active {
+  opacity: 0.85;
+  transform: translateY(3rpx);
+  box-shadow: var(--shadow-button-neutral-press);
 }
