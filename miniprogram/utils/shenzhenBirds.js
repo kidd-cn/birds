@@ -1,0 +1,142 @@
+/**
+ * 深圳鸟类大全数据集。
+ *
+ * 字段：name 中文名 / scientificName 学名 / residency 居留型 / tier 来源梯队。
+ * 居留型枚举：留鸟（全年可见）｜冬候鸟（秋冬至次年春）｜夏候鸟（春夏繁殖）｜旅鸟（春秋过境）。
+ * 区域**不入库**——运行时由 utils/birdEncyclopedia.js 从 birdingSpots.js
+ * 六点 special_species 反查（单源原则），不在任何点的种归「全市公园绿地」。
+ *
+ * 收录纪律（宁缺毋滥）：tier='spot-verified' 为 6 大观鸟点特色鸟种并集（37 种，
+ * 当初按 birdalbum/城管局/官网等来源查证后入榜，全部收录；白鹭=小白鹭同种归一）；
+ * tier='common' 为深圳常见种补充（居留型按华南实际居留情况判定，拿不准的种不收）。
+ *
+ * tests/utils/shenzhenBirds.test.js 守护：条数 ≥100、无重复、枚举合法、学名非空、
+ * 六点并集全覆盖、锚点种居留型。
+ */
+const SIBIAO_BIRDS = [
+  // ===== 第一梯队：6 大观鸟点特色鸟种并集（37 种）=====
+  { name: '黑脸琵鹭', scientificName: 'Platalea minor', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '大白鹭', scientificName: 'Ardea alba', residency: '留鸟', tier: 'spot-verified' },
+  { name: '苍鹭', scientificName: 'Ardea cinerea', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '普通鸬鹚', scientificName: 'Phalacrocorax carbo', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '反嘴鹬', scientificName: 'Recurvirostra avosetta', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '红嘴鸥', scientificName: 'Chroicocephalus ridibundus', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '琵嘴鸭', scientificName: 'Spatula clypeata', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '赤颈鸭', scientificName: 'Mareca penelope', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '针尾鸭', scientificName: 'Anas acuta', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '绿翅鸭', scientificName: 'Anas crecca', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '黑翅长脚鹬', scientificName: 'Himantopus himantopus', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '凤头䴙䴘', scientificName: 'Podiceps cristatus', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '黄胸鹀', scientificName: 'Emberiza aureola', residency: '旅鸟', tier: 'spot-verified' },
+  { name: '白肩雕', scientificName: 'Aquila heliaca', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '弯嘴滨鹬', scientificName: 'Calidris ferruginea', residency: '旅鸟', tier: 'spot-verified' },
+  { name: '黑尾塍鹬', scientificName: 'Limosa limosa', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '小白鹭', scientificName: 'Egretta garzetta', residency: '留鸟', tier: 'spot-verified' },
+  { name: '凤头潜鸭', scientificName: 'Aythya fuligula', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '蓝翡翠', scientificName: 'Halcyon pileata', residency: '夏候鸟', tier: 'spot-verified' },
+  { name: '黑嘴鸥', scientificName: 'Saundersilarus saundersi', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '卷羽鹈鹕', scientificName: 'Pelecanus crispus', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '东方白鹳', scientificName: 'Ciconia boyciana', residency: '冬候鸟', tier: 'spot-verified' },
+  { name: '赤腹鹰', scientificName: 'Accipiter soloensis', residency: '夏候鸟', tier: 'spot-verified' },
+  { name: '蛇雕', scientificName: 'Spilornis cheela', residency: '留鸟', tier: 'spot-verified' },
+  { name: '夜鹭', scientificName: 'Nycticorax nycticorax', residency: '留鸟', tier: 'spot-verified' },
+  { name: '池鹭', scientificName: 'Ardeola bacchus', residency: '夏候鸟', tier: 'spot-verified' },
+  { name: '赤红山椒鸟', scientificName: 'Pericrocotus speciosus', residency: '留鸟', tier: 'spot-verified' },
+  { name: '朱背啄花鸟', scientificName: 'Dicaeum cruentatum', residency: '留鸟', tier: 'spot-verified' },
+  { name: '叉尾太阳鸟', scientificName: 'Aethopyga christinae', residency: '留鸟', tier: 'spot-verified' },
+  { name: '普通翠鸟', scientificName: 'Alcedo atthis', residency: '留鸟', tier: 'spot-verified' },
+  { name: '白胸翡翠', scientificName: 'Halcyon smyrnensis', residency: '留鸟', tier: 'spot-verified' },
+  { name: '黑鸢', scientificName: 'Milvus migrans', residency: '留鸟', tier: 'spot-verified' },
+  { name: '红嘴蓝鹊', scientificName: 'Urocissa erythroryncha', residency: '留鸟', tier: 'spot-verified' },
+  { name: '暗绿绣眼鸟', scientificName: 'Zosterops simplex', residency: '留鸟', tier: 'spot-verified' },
+  { name: '红耳鹎', scientificName: 'Pycnonotus jocosus', residency: '留鸟', tier: 'spot-verified' },
+  { name: '小䴙䴘', scientificName: 'Tachybaptus ruficollis', residency: '留鸟', tier: 'spot-verified' },
+  { name: '白胸苦恶鸟', scientificName: 'Amaurornis phoenicurus', residency: '留鸟', tier: 'spot-verified' },
+
+  // ===== 第二梯队：城市与林地常见鸟（留鸟）=====
+  { name: '树麻雀', scientificName: 'Passer montanus', residency: '留鸟', tier: 'common' },
+  { name: '珠颈斑鸠', scientificName: 'Spilopelia chinensis', residency: '留鸟', tier: 'common' },
+  { name: '山斑鸠', scientificName: 'Streptopelia orientalis', residency: '留鸟', tier: 'common' },
+  { name: '乌鸫', scientificName: 'Turdus mandarinus', residency: '留鸟', tier: 'common' },
+  { name: '鹊鸲', scientificName: 'Copsychus saularis', residency: '留鸟', tier: 'common' },
+  { name: '黑领椋鸟', scientificName: 'Gracupica nigricollis', residency: '留鸟', tier: 'common' },
+  { name: '八哥', scientificName: 'Acridotheres cristatellus', residency: '留鸟', tier: 'common' },
+  { name: '白喉红臀鹎', scientificName: 'Pycnonotus aurigaster', residency: '留鸟', tier: 'common' },
+  { name: '白头鹎', scientificName: 'Pycnonotus sinensis', residency: '留鸟', tier: 'common' },
+  { name: '长尾缝叶莺', scientificName: 'Orthotomus sutorius', residency: '留鸟', tier: 'common' },
+  { name: '大山雀', scientificName: 'Parus minor', residency: '留鸟', tier: 'common' },
+  { name: '黄腹山鹪莺', scientificName: 'Prinia flaviventris', residency: '留鸟', tier: 'common' },
+  { name: '褐头鹪莺', scientificName: 'Prinia inornata', residency: '留鸟', tier: 'common' },
+  { name: '白腰文鸟', scientificName: 'Lonchura striata', residency: '留鸟', tier: 'common' },
+  { name: '斑文鸟', scientificName: 'Lonchura punctulata', residency: '留鸟', tier: 'common' },
+  { name: '棕背伯劳', scientificName: 'Lanius schach', residency: '留鸟', tier: 'common' },
+  { name: '白鹡鸰', scientificName: 'Motacilla alba', residency: '留鸟', tier: 'common' },
+  { name: '褐翅鸦鹃', scientificName: 'Centropus sinensis', residency: '留鸟', tier: 'common' },
+  { name: '小鸦鹃', scientificName: 'Centropus bengalensis', residency: '留鸟', tier: 'common' },
+  { name: '灰树鹊', scientificName: 'Dendrocitta formosae', residency: '留鸟', tier: 'common' },
+  { name: '画眉', scientificName: 'Garrulax canorus', residency: '留鸟', tier: 'common' },
+  { name: '黑喉噪鹛', scientificName: 'Garrulax chinensis', residency: '留鸟', tier: 'common' },
+  { name: '白喉扇尾鹟', scientificName: 'Rhipidura albicollis', residency: '留鸟', tier: 'common' },
+  { name: '牛背鹭', scientificName: 'Bubulcus ibis', residency: '留鸟', tier: 'common' },
+  { name: '黑水鸡', scientificName: 'Gallinula chloropus', residency: '留鸟', tier: 'common' },
+  { name: '黑翅鸢', scientificName: 'Elanus caeruleus', residency: '留鸟', tier: 'common' },
+  { name: '凤头鹰', scientificName: 'Accipiter trivirgatus', residency: '留鸟', tier: 'common' },
+
+  // ===== 第二梯队：林鸟候鸟（冬候鸟 / 夏候鸟 / 旅鸟）=====
+  { name: '黑卷尾', scientificName: 'Dicrurus macrocercus', residency: '夏候鸟', tier: 'common' },
+  { name: '黑冠鹃隼', scientificName: 'Aviceda leuphotes', residency: '夏候鸟', tier: 'common' },
+  { name: '北红尾鸲', scientificName: 'Phoenicurus auroreus', residency: '冬候鸟', tier: 'common' },
+  { name: '红胁蓝尾鸲', scientificName: 'Tarsiger cyanurus', residency: '冬候鸟', tier: 'common' },
+  { name: '树鹨', scientificName: 'Anthus hodgsoni', residency: '冬候鸟', tier: 'common' },
+  { name: '理氏鹨', scientificName: 'Anthus richardi', residency: '冬候鸟', tier: 'common' },
+  { name: '红尾伯劳', scientificName: 'Lanius cristatus', residency: '冬候鸟', tier: 'common' },
+  { name: '黄眉柳莺', scientificName: 'Phylloscopus inornatus', residency: '冬候鸟', tier: 'common' },
+  { name: '黄腰柳莺', scientificName: 'Phylloscopus proregulus', residency: '冬候鸟', tier: 'common' },
+  { name: '褐柳莺', scientificName: 'Phylloscopus fuscatus', residency: '冬候鸟', tier: 'common' },
+  { name: '灰椋鸟', scientificName: 'Spodiopsar cineraceus', residency: '冬候鸟', tier: 'common' },
+  { name: '灰背鸫', scientificName: 'Turdus hortulorum', residency: '冬候鸟', tier: 'common' },
+  { name: '紫啸鸫', scientificName: 'Myophonus caeruleus', residency: '冬候鸟', tier: 'common' },
+  { name: '蓝矶鸫', scientificName: 'Monticola solitarius', residency: '冬候鸟', tier: 'common' },
+  { name: '黑喉石䳭', scientificName: 'Saxicola stejnegeri', residency: '冬候鸟', tier: 'common' },
+  { name: '灰鹡鸰', scientificName: 'Motacilla cinerea', residency: '冬候鸟', tier: 'common' },
+  { name: '灰头鹀', scientificName: 'Emberiza spodocephala', residency: '冬候鸟', tier: 'common' },
+  { name: '小鹀', scientificName: 'Emberiza pusilla', residency: '冬候鸟', tier: 'common' },
+  { name: '黑尾蜡嘴雀', scientificName: 'Eophona migratoria', residency: '冬候鸟', tier: 'common' },
+  { name: '白腹蓝鹟', scientificName: 'Cyanoptila cyanomelana', residency: '旅鸟', tier: 'common' },
+  { name: '北灰鹟', scientificName: 'Muscicapa dauurica', residency: '旅鸟', tier: 'common' },
+
+  // ===== 第二梯队：湿地水鸟（鸭 / 鸻鹬 / 鸥 / 猛禽）=====
+  { name: '斑嘴鸭', scientificName: 'Anas zonorhyncha', residency: '冬候鸟', tier: 'common' },
+  { name: '绿头鸭', scientificName: 'Anas platyrhynchos', residency: '冬候鸟', tier: 'common' },
+  { name: '中白鹭', scientificName: 'Ardea intermedia', residency: '冬候鸟', tier: 'common' },
+  { name: '白琵鹭', scientificName: 'Platalea leucorodia', residency: '冬候鸟', tier: 'common' },
+  { name: '骨顶鸡', scientificName: 'Fulica atra', residency: '冬候鸟', tier: 'common' },
+  { name: '灰头麦鸡', scientificName: 'Vanellus cinereus', residency: '冬候鸟', tier: 'common' },
+  { name: '金眶鸻', scientificName: 'Charadrius dubius', residency: '冬候鸟', tier: 'common' },
+  { name: '环颈鸻', scientificName: 'Charadrius alexandrinus', residency: '冬候鸟', tier: 'common' },
+  { name: '灰斑鸻', scientificName: 'Pluvialis squatarola', residency: '冬候鸟', tier: 'common' },
+  { name: '金斑鸻', scientificName: 'Pluvialis fulva', residency: '冬候鸟', tier: 'common' },
+  { name: '青脚鹬', scientificName: 'Tringa nebularia', residency: '冬候鸟', tier: 'common' },
+  { name: '红脚鹬', scientificName: 'Tringa totanus', residency: '冬候鸟', tier: 'common' },
+  { name: '泽鹬', scientificName: 'Tringa stagnatilis', residency: '冬候鸟', tier: 'common' },
+  { name: '鹤鹬', scientificName: 'Tringa erythropus', residency: '冬候鸟', tier: 'common' },
+  { name: '白腰草鹬', scientificName: 'Tringa ochropus', residency: '冬候鸟', tier: 'common' },
+  { name: '矶鹬', scientificName: 'Actitis hypoleucos', residency: '冬候鸟', tier: 'common' },
+  { name: '扇尾沙锥', scientificName: 'Gallinago gallinago', residency: '冬候鸟', tier: 'common' },
+  { name: '白腰杓鹬', scientificName: 'Numenius arquata', residency: '冬候鸟', tier: 'common' },
+  { name: '黑腹滨鹬', scientificName: 'Calidris alpina', residency: '冬候鸟', tier: 'common' },
+  { name: '红颈滨鹬', scientificName: 'Calidris ruficollis', residency: '旅鸟', tier: 'common' },
+  { name: '林鹬', scientificName: 'Tringa glareola', residency: '旅鸟', tier: 'common' },
+  { name: '翘嘴鹬', scientificName: 'Xenus cinereus', residency: '旅鸟', tier: 'common' },
+  { name: '大杓鹬', scientificName: 'Numenius madagascariensis', residency: '旅鸟', tier: 'common' },
+  { name: '黑尾鸥', scientificName: 'Larus crassirostris', residency: '冬候鸟', tier: 'common' },
+  { name: '红嘴巨鸥', scientificName: 'Hydroprogne caspia', residency: '冬候鸟', tier: 'common' },
+  { name: '白额燕鸥', scientificName: 'Sternula albifrons', residency: '夏候鸟', tier: 'common' },
+  { name: '普通鵟', scientificName: 'Buteo japonicus', residency: '冬候鸟', tier: 'common' },
+  { name: '红隼', scientificName: 'Falco tinnunculus', residency: '冬候鸟', tier: 'common' },
+  { name: '游隼', scientificName: 'Falco peregrinus', residency: '冬候鸟', tier: 'common' },
+  { name: '燕隼', scientificName: 'Falco subbuteo', residency: '旅鸟', tier: 'common' },
+  { name: '鹗', scientificName: 'Pandion haliaetus', residency: '冬候鸟', tier: 'common' }
+];
+
+module.exports = { SIBIAO_BIRDS };
