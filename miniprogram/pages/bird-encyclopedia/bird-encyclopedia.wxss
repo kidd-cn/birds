@@ -190,6 +190,8 @@
   border-radius: var(--radius-small);
   padding: 4rpx 0;
   margin-bottom: 12rpx;
+  max-height: 55vh;
+  overflow-y: auto;
 }
 
 .picker-option {

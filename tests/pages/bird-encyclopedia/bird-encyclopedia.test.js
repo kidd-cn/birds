@@ -85,3 +85,11 @@ it('未命中 + 云关：复制百科链接降级不崩溃', () => {
   expect(wx.setClipboardData).toHaveBeenCalledWith(expect.objectContaining({
     data: expect.stringContaining('baike.baidu.com') }));
 });
+
+it('下拉选项区可滚动（限高 + 内部滚动）', () => {
+  const fs = require('fs'), path = require('path');
+  const wxss = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/bird-encyclopedia/bird-encyclopedia.wxss'), 'utf8');
+  const block = wxss.match(/\.picker-options\s*\{([^}]*)\}/)[1];
+  expect(block).toContain('max-height');
+  expect(block).toContain('overflow-y: auto');
+});
