@@ -29,6 +29,9 @@ miniprogram_npm/
 # 云函数本地依赖安装产物（云端部署用「云端安装依赖」，仓库不锁版本）
 cloudfunctions/*/package-lock.json
 
+# Brainstorm 可视化草稿（本地会话产物）
+.superpowers/
+
 # Backup archives
 miniprogram.tar.gz
 
