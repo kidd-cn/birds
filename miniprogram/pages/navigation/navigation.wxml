@@ -58,6 +58,19 @@
       <view class="feature-arrow">›</view>
     </view>
 
+    <view class="feature-card encyclopedia" bindtap="goToBirdEncyclopedia">
+      <view class="feature-left">
+        <view class="feature-icon-bg">
+          <text class="feature-icon">🐦</text>
+        </view>
+        <view class="feature-info">
+          <text class="feature-title">鸟类大全</text>
+          <text class="feature-desc">深圳鸟类 · 按季节按区域归类</text>
+        </view>
+      </view>
+      <view class="feature-arrow">›</view>
+    </view>
+
     <view class="feature-card school" bindtap="goToSchool">
       <view class="feature-left">
         <view class="feature-icon-bg">

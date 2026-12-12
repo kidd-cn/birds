@@ -94,6 +94,15 @@ Page({
   },
 
   /**
+   * 前往深圳鸟类大全
+   */
+  goToBirdEncyclopedia() {
+    wx.navigateTo({
+      url: '../bird-encyclopedia/bird-encyclopedia'
+    });
+  },
+
+  /**
    * 生命周期函数--监听页面初次渲染完成
    */
   onReady() {

@@ -41,3 +41,8 @@ it('onLoad 订阅 onChange 实时刷新积分，onUnload 退订后不再刷新',
   ps.addPoints('live2', 5);
   expect(page.data.currentPoints).toBe(5);      // 退订后不再刷新
 });
+
+it('鸟类大全入口跳转', () => {
+  page.goToBirdEncyclopedia();
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: '../bird-encyclopedia/bird-encyclopedia' });
+});
