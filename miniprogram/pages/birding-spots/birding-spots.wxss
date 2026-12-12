@@ -371,27 +371,31 @@ page {
 }
 
 .bird-list {
+  display: flex;
+  flex-wrap: wrap;
   margin: 20rpx 0;
 }
 
+/* 与特色鸟种 chip 同款风格（用户反馈：观鸟记录列表与📷角标 chip 一致） */
 .bird-item {
-  padding: 15rpx 0;
-  border-bottom: 1rpx solid var(--border-light);
-}
-
-.bird-item:last-child {
-  border-bottom: none;
+  display: inline-flex;
+  align-items: baseline;
+  background-color: var(--icon-bg);
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  margin: 5rpx;
 }
 
 .bird-name {
   font-weight: bold;
-  color: var(--text-primary);
-  display: block;
+  color: var(--primary-green);
+  font-size: 24rpx;
 }
 
 .bird-scientific {
-  font-size: 24rpx;
-  color: var(--text-secondary);
-  display: block;
+  font-size: 20rpx;
+  color: var(--primary-green);
+  opacity: 0.7;
+  margin-left: 6rpx;
   font-style: italic;
 }
