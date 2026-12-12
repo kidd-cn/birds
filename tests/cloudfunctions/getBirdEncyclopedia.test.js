@@ -24,8 +24,8 @@ describe('getBirdEncyclopedia _normalizeBaikePayload', () => {
       found: true,
       title: FIXTURE.title,
       abstract: FIXTURE.abstract,
-      // 线上 image 已带查询参数（x-bce-process=image/format,f_auto）→ 原样保留，不重复追加 resize
-      imageUrl: FIXTURE.image,
+      // 线上 image 已带处理链（x-bce-process=image/format,f_auto）→ resize 并入链尾
+      imageUrl: `${FIXTURE.image}/resize,w_480`,
       // 真实值为 <i>Platalea minor</i><sup>6</sup><a name="ref_6"></a>：
       // <sup> 引用角标整块剥除（含数字 6），其余标签剥标签留文本
       scientificName: 'Platalea minor',
@@ -44,21 +44,31 @@ describe('getBirdEncyclopedia _normalizeBaikePayload', () => {
     expect(result.scientificName).not.toMatch(/[<>]/);
   });
 
-  test('imageUrl 缩放规则：无查询参数追加 resize，已有查询参数原样，空/缺失置空串', () => {
-    const noQuery = _normalizeBaikePayload(
-      { id: 17729, title: '白鹭', abstract: '摘要', image: 'https://bkimg.cdn.bcebos.com/pic/abc' },
-      '白鹭'
-    );
-    expect(noQuery.imageUrl).toBe('https://bkimg.cdn.bcebos.com/pic/abc?x-bce-process=image/resize,w_480');
+  test('imageUrl 缩放规则：统一带 w_480（无处理链新增参数，已有处理链并入链尾，已含 resize 原样）', () => {
+    const normalize = (image) =>
+      _normalizeBaikePayload({ id: 1, title: 'x', abstract: 'y', image }, 'x').imageUrl;
 
-    const hasQuery = _normalizeBaikePayload(
-      { id: 1, title: 'x', abstract: 'y', image: 'https://bkimg.cdn.bcebos.com/pic/abc?x-bce-process=image/format,f_auto' },
-      'x'
-    );
-    expect(hasQuery.imageUrl).toBe('https://bkimg.cdn.bcebos.com/pic/abc?x-bce-process=image/format,f_auto');
+    // 无查询参数 → 追加 ?x-bce-process=image/resize,w_480
+    expect(normalize('https://bkimg.cdn.bcebos.com/pic/abc'))
+      .toBe('https://bkimg.cdn.bcebos.com/pic/abc?x-bce-process=image/resize,w_480');
 
-    expect(_normalizeBaikePayload({ id: 1, title: 'x', abstract: 'y', image: '' }, 'x').imageUrl).toBe('');
-    expect(_normalizeBaikePayload({ id: 1, title: 'x', abstract: 'y' }, 'x').imageUrl).toBe('');
+    // 有查询参数但无 x-bce-process → & 追加
+    expect(normalize('https://bkimg.cdn.bcebos.com/pic/abc?tokenId=xyz'))
+      .toBe('https://bkimg.cdn.bcebos.com/pic/abc?tokenId=xyz&x-bce-process=image/resize,w_480');
+
+    // 已有处理链（无 resize）→ 并入链尾（BOS 链式操作以 / 分隔）
+    expect(normalize('https://bkimg.cdn.bcebos.com/pic/abc?x-bce-process=image/format,f_auto'))
+      .toBe('https://bkimg.cdn.bcebos.com/pic/abc?x-bce-process=image/format,f_auto/resize,w_480');
+
+    // 处理链已含 resize → 原样（含纯 resize 与 f_auto+resize 组合）
+    expect(normalize('https://bkimg.cdn.bcebos.com/pic/abc?x-bce-process=image/resize,w_480'))
+      .toBe('https://bkimg.cdn.bcebos.com/pic/abc?x-bce-process=image/resize,w_480');
+    expect(normalize('https://bkimg.cdn.bcebos.com/pic/abc?x-bce-process=image/format,f_auto/resize,w_480'))
+      .toBe('https://bkimg.cdn.bcebos.com/pic/abc?x-bce-process=image/format,f_auto/resize,w_480');
+
+    // 空 / 缺失 → 空串
+    expect(normalize('')).toBe('');
+    expect(normalize(undefined)).toBe('');
   });
 
   test('title/abstract 富文本残留剥标签 + trim（弹层不得出现标签串）', () => {

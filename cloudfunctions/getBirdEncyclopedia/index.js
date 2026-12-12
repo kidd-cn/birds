@@ -15,8 +15,11 @@ const REQUEST_TIMEOUT_MS = 5000;
 const REQUEST_HEADERS = {
   "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 };
-// bkimg 外链无查询参数时追加的缩放参数（原始大图实测 2.7MB，弱网不可加载）
-const IMAGE_RESIZE_PARAM = "x-bce-process=image/resize,w_480";
+// bkimg 外链统一追加 w_480 缩放（原始大图实测 2.7MB，弱网不可加载）；
+// BOS 图片处理支持链式操作：已有 x-bce-process 时把 resize 并入链尾
+const IMAGE_RESIZE_OP = "resize";
+const BOS_PROCESS_PARAM = "x-bce-process=";
+const BOS_RESIZE_CHAIN = "x-bce-process=image/resize,w_480";
 // 拉丁学名所在 card 项的 key
 const SCIENTIFIC_NAME_CARD_KEY = "m76_nameE";
 const ITEM_URL_PREFIX = "https://baike.baidu.com/item/";
@@ -28,6 +31,31 @@ function stripHtml(str) {
     .replace(/<sup[^>]*>[\s\S]*?<\/sup>/gi, "")
     .replace(/<[^>]*>/g, "")
     .trim();
+}
+
+// 为 bkimg 外链统一带上 w_480 缩放：
+// 处理链已含 resize → 原样；已有 x-bce-process → 把 resize,w_480 并入链尾（/ 分隔）；
+// 无 x-bce-process → 新增该参数（无查询参数用 ? 起，已有其他查询参数用 & 起）
+function withImageResize(imageUrl) {
+  const processIndex = imageUrl.indexOf(BOS_PROCESS_PARAM);
+  const atParamStart = processIndex !== -1 &&
+    (processIndex === 0 ||
+      imageUrl.charAt(processIndex - 1) === "?" ||
+      imageUrl.charAt(processIndex - 1) === "&");
+  if (atParamStart) {
+    const chainEnd = imageUrl.indexOf("&", processIndex);
+    const processValue = chainEnd === -1
+      ? imageUrl.slice(processIndex + BOS_PROCESS_PARAM.length)
+      : imageUrl.slice(processIndex + BOS_PROCESS_PARAM.length, chainEnd);
+    if (processValue.indexOf(IMAGE_RESIZE_OP) !== -1) {
+      return imageUrl;
+    }
+    return `${imageUrl}/resize,w_480`;
+  }
+  if (imageUrl.indexOf("?") === -1) {
+    return `${imageUrl}?${BOS_RESIZE_CHAIN}`;
+  }
+  return `${imageUrl}&${BOS_RESIZE_CHAIN}`;
 }
 
 // 整形 Baike 原始响应为响应契约对象；纯函数不碰网络。
@@ -47,9 +75,7 @@ function _normalizeBaikePayload(raw, name) {
 
     let imageUrl = "";
     if (typeof raw.image === "string" && raw.image) {
-      imageUrl = raw.image.indexOf("?") === -1
-        ? `${raw.image}?${IMAGE_RESIZE_PARAM}`
-        : raw.image;
+      imageUrl = withImageResize(raw.image);
     }
 
     const card = Array.isArray(raw.card) ? raw.card : [];
