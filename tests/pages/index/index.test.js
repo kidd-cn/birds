@@ -212,3 +212,11 @@ it('index.json 仅注册两个在用组件，index.js 无遗留死方法且无 W
     expect(page[dead]).toBeUndefined();
   });
 });
+
+it('百科来源标注行：文案、复制处理函数与 fromBaike 条件渲染齐备', () => {
+  const dir = path.resolve(__dirname, '../../../miniprogram/pages/index');
+  const wxml = fs.readFileSync(path.join(dir, 'index.wxml'), 'utf8');
+  expect(wxml).toContain('内容来自百度百科 · 点按复制原文链接');
+  expect(wxml).toContain('bindtap="copyBaikeSource"');
+  expect(wxml).toContain('wx:if="{{currentBird.fromBaike}}"');
+});

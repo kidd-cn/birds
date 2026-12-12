@@ -542,6 +542,18 @@ Page({
   },
 
   /**
+   * 复制百度百科原文链接：仅云端词条合成弹层（fromBaike）有 sourceUrl，
+   * 普通记录弹层不会渲染来源行，此处兜底防御缺字段/无弹层的调用
+   */
+  copyBaikeSource() {
+    if (!this.data.currentBird || !this.data.currentBird.sourceUrl) return;
+    wx.setClipboardData({
+      data: this.data.currentBird.sourceUrl,
+      success: () => wx.showToast({ title: '已复制原文链接', icon: 'none' })
+    });
+  },
+
+  /**
    * 跳转到头像商店
    */
   goToAvatarShop() {

@@ -288,3 +288,14 @@ page {
   flex: 1;
   word-wrap: break-word;
 }
+
+/* 百度百科来源标注行：沿用 info-item 弱化风格，字号更小 */
+.baike-source-row {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--border-light);
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  text-align: center;
+  flex-shrink: 0;
+}
