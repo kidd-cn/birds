@@ -31,13 +31,13 @@
 
 .level-name {
   font-size: 28rpx;
-  color: #333;
+  color: var(--text-primary);
   font-weight: 500;
 }
 
 .level-count {
   font-size: 22rpx;
-  color: #888;
+  color: var(--text-muted);
   margin-top: 6rpx;
 }
 

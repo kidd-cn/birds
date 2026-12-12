@@ -39,13 +39,13 @@
   justify-content: space-between;
   align-items: center;
   padding: 20px 20px 10px 20px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .title {
   font-size: 18px;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .close-btn {
@@ -61,7 +61,7 @@
 
 .close-icon {
   font-size: 20px;
-  color: #999;
+  color: var(--text-muted);
   line-height: 1;
 }
 
@@ -98,14 +98,14 @@
 .activity-title {
   font-size: 16px;
   font-weight: 600;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 5px;
   text-align: center;
 }
 
 .activity-description {
   font-size: 14px;
-  color: #666;
+  color: var(--text-secondary);
   text-align: center;
   line-height: 1.4;
 }

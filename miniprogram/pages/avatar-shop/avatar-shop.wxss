@@ -22,7 +22,7 @@
 
 .points-label {
   font-size: 24rpx;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .points-value {
@@ -34,7 +34,7 @@
 
 .points-value.small {
   font-size: 32rpx;
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .equipped-section {
@@ -60,7 +60,7 @@
   text-align: center;
   padding: 24rpx 0;
   font-size: 28rpx;
-  color: #666;
+  color: var(--text-secondary);
   border-bottom: 4rpx solid transparent;
 }
 
@@ -104,7 +104,7 @@
 
 .card-name {
   font-size: 24rpx;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 8rpx;
 }
 
@@ -113,7 +113,7 @@
   padding: 4rpx 12rpx;
   border-radius: 8rpx;
   background: var(--bg-card-alt);
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .badge.using {

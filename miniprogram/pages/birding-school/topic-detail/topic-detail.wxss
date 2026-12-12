@@ -31,7 +31,7 @@
 
 .topic-desc {
   font-size: 26rpx;
-  color: #666;
+  color: var(--text-secondary);
   margin-top: 8rpx;
   display: block;
 }
@@ -46,7 +46,7 @@
 .section-title {
   font-size: 28rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 20rpx;
   display: block;
 }
@@ -74,5 +74,5 @@
 
 .reward-desc {
   font-size: 24rpx;
-  color: #666;
+  color: var(--text-secondary);
 }

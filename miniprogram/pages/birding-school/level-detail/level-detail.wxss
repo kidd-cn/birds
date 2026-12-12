@@ -24,12 +24,12 @@
 .level-name {
   font-size: 32rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .topic-tag {
   font-size: 22rpx;
-  color: #888;
+  color: var(--text-muted);
   margin-top: 6rpx;
 }
 
@@ -70,7 +70,7 @@
 
 .guide-text {
   font-size: 28rpx;
-  color: #333;
+  color: var(--text-primary);
   line-height: 1.6;
 }
 
@@ -141,7 +141,7 @@
 
 .complete-subtitle {
   font-size: 28rpx;
-  color: #888;
+  color: var(--text-muted);
   display: block;
   margin-bottom: 40rpx;
 }
@@ -167,7 +167,7 @@
 .score-number {
   font-size: 48rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
   line-height: 1.2;
 }
 
@@ -176,7 +176,7 @@
 }
 
 .score-number.total {
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .score-number.percentage {
@@ -185,7 +185,7 @@
 
 .score-label {
   font-size: 22rpx;
-  color: #888;
+  color: var(--text-muted);
   margin-top: 8rpx;
 }
 
@@ -228,7 +228,7 @@
 
 .badge-desc {
   font-size: 24rpx;
-  color: #888;
+  color: var(--text-muted);
   margin-top: 4rpx;
 }
 
@@ -261,7 +261,7 @@
 
 .action-btn.secondary {
   background: var(--bg-card-alt);
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .action-btn.secondary .btn-icon {

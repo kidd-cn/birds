@@ -63,14 +63,14 @@
 .node-label {
   font-size: 28rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 6rpx;
   text-align: center;
 }
 
 .node-progress {
   font-size: 20rpx;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .node-badge {
@@ -119,7 +119,7 @@
 
 .total-progress {
   font-size: 24rpx;
-  color: #666;
+  color: var(--text-secondary);
   background: rgba(255,255,255,0.8);
   padding: 10rpx 24rpx;
   border-radius: 20rpx;

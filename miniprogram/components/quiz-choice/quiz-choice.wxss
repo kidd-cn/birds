@@ -114,13 +114,13 @@
 
 .feedback-label {
   font-size: 26rpx;
-  color: #666;
+  color: var(--text-secondary);
   margin-right: 12rpx;
 }
 
 .feedback-value {
   font-size: 28rpx;
-  color: #333;
+  color: var(--text-primary);
   font-weight: 500;
 }
 
@@ -162,7 +162,7 @@
 .explanation-text {
   display: block;
   font-size: 26rpx;
-  color: #666;
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 

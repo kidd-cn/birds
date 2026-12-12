@@ -21,6 +21,6 @@
 
 .avatar-name {
   font-size: 24rpx;
-  color: #333;
+  color: var(--text-primary);
   margin-top: 8rpx;
 }

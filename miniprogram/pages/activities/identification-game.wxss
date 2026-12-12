@@ -11,18 +11,18 @@
   align-items: center;
   margin-bottom: 20px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .title {
   font-size: 24px;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .score {
   font-size: 16px;
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .progress-container {
@@ -33,7 +33,7 @@
   display: block;
   text-align: center;
   margin-top: 5px;
-  color: #666;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
@@ -115,21 +115,21 @@
   display: block;
   font-size: 28px;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 15px;
 }
 
 .final-score {
   display: block;
   font-size: 20px;
-  color: #555;
+  color: var(--text-primary);
   margin-bottom: 15px;
 }
 
 .performance {
   display: block;
   font-size: 16px;
-  color: #666;
+  color: var(--text-secondary);
   line-height: 1.5;
 }
 
@@ -145,10 +145,10 @@
   display: block;
   font-size: 18px;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
   margin-bottom: 15px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .result-item {
@@ -169,7 +169,7 @@
 
 .question-number {
   font-weight: bold;
-  color: #555;
+  color: var(--text-primary);
 }
 
 .result-status {
@@ -197,7 +197,7 @@
 }
 
 .your-answer {
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .correct-answer {

@@ -78,7 +78,7 @@
 .user-title {
   font-size: 36rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
   display: block;
 }
 
@@ -99,7 +99,7 @@
 .score-section {
   text-align: center;
   padding-left: 24rpx;
-  border-left: 2rpx solid #eee;
+  border-left: 2rpx solid var(--border-light);
 }
 
 .score-number-large {
@@ -111,7 +111,7 @@
 
 .score-unit {
   font-size: 22rpx;
-  color: #888;
+  color: var(--text-muted);
   display: block;
   white-space: nowrap;
 }
@@ -137,12 +137,12 @@
 .card-title {
   font-size: 30rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .card-count {
   font-size: 24rpx;
-  color: #888;
+  color: var(--text-muted);
 }
 
 /* 学习进度 */
@@ -174,12 +174,12 @@
 
 .stat-max {
   font-size: 22rpx;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .stat-label {
   font-size: 22rpx;
-  color: #666;
+  color: var(--text-secondary);
 }
 
 /* 进度条 */
@@ -195,7 +195,7 @@
 
 .progress-bar-title {
   font-size: 24rpx;
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .progress-bar-percent {
@@ -254,14 +254,14 @@
 .badge-name {
   font-size: 24rpx;
   font-weight: bold;
-  color: #333;
+  color: var(--text-primary);
   display: block;
   margin-bottom: 4rpx;
 }
 
 .badge-desc {
   font-size: 18rpx;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .badge-glow {
@@ -289,14 +289,14 @@
 
 .empty-text {
   font-size: 28rpx;
-  color: #666;
+  color: var(--text-secondary);
   display: block;
   margin-bottom: 10rpx;
 }
 
 .empty-hint {
   font-size: 24rpx;
-  color: #888;
+  color: var(--text-muted);
 }
 
 /* 称号预览 */
@@ -327,7 +327,7 @@
 .rank-name {
   flex: 1;
   font-size: 26rpx;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .rank-status {
@@ -388,7 +388,7 @@
 
 .points-title {
   font-size: 24rpx;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .points-balance {
@@ -400,12 +400,12 @@
 
 .points-hint {
   font-size: 22rpx;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .shop-arrow {
   font-size: 40rpx;
-  color: #ccc;
+  color: var(--text-muted);
   margin-left: 16rpx;
 }
 
