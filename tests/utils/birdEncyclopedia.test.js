@@ -1,0 +1,24 @@
+// 鸟类大全纯函数层：区域反查（含白鹭→小白鹭别名归一）与双维筛选。
+const { buildSpeciesRegions, regionsOf, filterBirds } = require('../../miniprogram/utils/birdEncyclopedia');
+const { SIBIAO_BIRDS } = require('../../miniprogram/utils/shenzhenBirds');
+
+it('区域反查：白鹭别名归入小白鹭（福田+仙湖+东湖三点）', () => {
+  const map = buildSpeciesRegions();
+  expect(map['小白鹭']).toEqual(expect.arrayContaining(['福田红树林生态公园', '仙湖植物园', '东湖公园']));
+  expect(map['白鹭']).toBeUndefined();   // 别名键不得单独存在
+});
+
+it('无点归属种归全市公园绿地', () => {
+  const map = buildSpeciesRegions();
+  expect(regionsOf('珠颈斑鸠', map)).toEqual(['全市公园绿地']);
+  expect(regionsOf('黑脸琵鹭', map)).toContain('深圳湾公园');
+});
+
+it('双维筛选：冬候鸟×深圳湾 与 全部 档行为', () => {
+  const map = buildSpeciesRegions();
+  const birds = SIBIAO_BIRDS.map(b => ({ ...b, regions: regionsOf(b.name, map) }));
+  const winter = filterBirds(birds, { residency: '冬候鸟', region: '深圳湾公园' });
+  expect(winter.length).toBeGreaterThan(0);
+  expect(winter.every(b => b.residency === '冬候鸟' && b.regions.includes('深圳湾公园'))).toBe(true);
+  expect(filterBirds(birds, {}).length).toBe(birds.length);
+});
