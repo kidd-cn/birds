@@ -241,17 +241,8 @@ exports.main = async (event, context) => {
   const wxContext = cloud.getWXContext();
 
   try {
-    // 检查并创建集合
-    const collections = await db.listCollections();
-    const collectionExists = collections.collections.some(
-      collection => collection.name === 'bird_observations'
-    );
-
-    if (!collectionExists) {
-      // 如果集合不存在，输出提示信息
-      // 注意：在云开发中，写入数据时会自动创建集合
-      console.log('bird_observations 集合将自动创建');
-    }
+    // 注：wx-server-sdk 无 db.listCollections API（曾误用致函数永远失败）；
+    // add() 写入时集合不存在会自动创建，无需预检查
 
     // 批量插入播种数据（按 species+坐标+date 去重，幂等可重复执行）
     let inserted = 0;
@@ -281,7 +272,7 @@ exports.main = async (event, context) => {
     return {
       success: true,
       message: `数据库初始化完成，新增 ${inserted} 条（共 ${SEED_OBSERVATIONS.length} 条播种数据）`,
-      collections: collections.collections.map(c => c.name),
+      inserted,
       openid: wxContext.OPENID,
       appid: wxContext.APPID,
       unionid: wxContext.UNIONID,
