@@ -143,13 +143,13 @@
 
 .achievements {
   background: var(--warning);
-  box-shadow: 0 6rpx 0 #c77f00, 0 10rpx 18rpx rgba(255, 152, 0, 0.25);
+  box-shadow: inset 0 3rpx 0 rgba(255, 255, 255, 0.3), 0 8rpx 0 #c77f00, 0 14rpx 24rpx rgba(255, 152, 0, 0.28);
 }
 
 .achievements:active {
   opacity: 0.85;
   transform: translateY(4rpx);
-  box-shadow: 0 2rpx 0 #c77f00, 0 3rpx 6rpx rgba(255, 152, 0, 0.2);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.25), 0 2rpx 0 #c77f00, 0 4rpx 8rpx rgba(255, 152, 0, 0.22);
 }
 
 .exit {
