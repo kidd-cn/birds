@@ -4,65 +4,7 @@ page {
   background-color: var(--bg-page);
 }
 
-.activity-entry-button {
-  position: absolute;
-  top: 40rpx;
-  right: 40rpx;
-  z-index: 999;
-  background-color: var(--primary-green);
-  color: white;
-  border-radius: 50rpx;
-  padding: 20rpx 30rpx;
-  font-size: 28rpx;
-  font-weight: bold;
-  box-shadow: 0 4rpx 12rpx rgba(46, 139, 87, 0.2); /* Match theme color */
-  border: none;
-  min-width: 180rpx;
-  text-align: center;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
-.avatar-entry {
-  position: absolute;
-  top: 40rpx;
-  right: 250rpx;
-  z-index: 999;
-}
-
-.activity-entry-button:active {
-  transform: scale(0.95);
-  box-shadow: 0 2rpx 8rpx rgba(46, 139, 87, 0.3);
-  background-color: var(--secondary-green);
-}
-
-.activity-entry-button::after {
-  border: none;
-}
-
-/* Focus styles for accessibility */
-.activity-entry-button:focus {
-  outline: 4rpx solid var(--accent-green);
-  outline-offset: 2rpx;
-}
-
-/* Responsive adjustments for smaller screens */
-@media (max-width: 375px) {
-  .activity-entry-button {
-    top: 20rpx;
-    right: 20rpx;
-    min-width: 160rpx;
-    padding: 16rpx 20rpx;
-    font-size: 26rpx;
-  }
-
-  .avatar-entry {
-    top: 20rpx;
-    right: 200rpx;
-  }
-}
 
 /* Additional activity-related styles */
 .activity-section {
@@ -300,32 +242,7 @@ page {
   flex-shrink: 0;
 }
 /* ===== 找附近观鸟点（2026-12-12 扩展）===== */
-.find-nearby-btn {
-  position: absolute;
-  top: 40rpx;
-  left: 40rpx;
-  z-index: 999;
-  background: var(--gradient-primary);
-  color: #fff;
-  border-radius: 50rpx;
-  padding: 14rpx 30rpx;
-  font-size: 26rpx;
-  font-weight: bold;
-  border: none;
-  box-shadow: var(--shadow-button);
-  display: flex;
-  align-items: center;
-}
 
-.find-nearby-btn::after {
-  border: none;
-}
-
-.find-nearby-btn:active {
-  opacity: 0.85;
-  transform: translateY(4rpx);
-  box-shadow: var(--shadow-button-press);
-}
 
 .nearby-card {
   position: absolute;
@@ -383,37 +300,7 @@ page {
 }
 
 /* ===== 观鸟点图层与小卡（2026-12-12 扩展）===== */
-.layer-toggle {
-  position: absolute;
-  top: 40rpx;
-  left: 280rpx;
-  z-index: 999;
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  border-radius: 50rpx;
-  padding: 12rpx 24rpx;
-  font-size: 24rpx;
-  font-weight: bold;
-  border: none;
-  box-shadow: var(--shadow-button-neutral);
-  display: flex;
-  align-items: center;
-}
 
-.layer-toggle::after {
-  border: none;
-}
-
-.layer-toggle.on {
-  background: var(--icon-bg);
-  color: #175635;
-  box-shadow: var(--shadow-button);
-}
-
-.layer-toggle:active {
-  opacity: 0.85;
-  transform: translateY(3rpx);
-}
 
 .spot-card-mask {
   position: fixed;
@@ -709,4 +596,73 @@ page {
   padding: 8rpx 16rpx;
   border-radius: 12rpx;
   box-shadow: var(--shadow-card);
+}
+
+/* ===== 地图下拉菜单（2026-12-12 扩展二轮：收口三个独立按钮）===== */
+.map-menu-btn {
+  position: absolute;
+  top: 40rpx;
+  left: 40rpx;
+  z-index: 999;
+  background: var(--gradient-primary);
+  color: #fff;
+  border-radius: 50rpx;
+  padding: 14rpx 30rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: var(--shadow-button);
+  display: flex;
+  align-items: center;
+}
+
+.map-menu-btn::after {
+  border: none;
+}
+
+.map-menu-btn:active {
+  opacity: 0.85;
+  transform: translateY(4rpx);
+  box-shadow: var(--shadow-button-press);
+}
+
+.map-menu {
+  position: absolute;
+  top: 130rpx;
+  left: 24rpx;
+  z-index: 999;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 10rpx 0;
+  box-shadow: 0 10rpx 28rpx rgba(23, 86, 53, 0.25);
+  width: 360rpx;
+  overflow: hidden;
+}
+
+.map-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 28rpx;
+  font-size: 26rpx;
+  color: var(--text-primary);
+  border-bottom: 1rpx solid var(--border-light);
+}
+
+.map-menu-item:last-child {
+  border-bottom: none;
+}
+
+.map-menu-item:active {
+  background: var(--icon-bg);
+}
+
+.map-menu-state {
+  font-size: 20rpx;
+  color: var(--text-secondary);
+}
+
+.map-menu-arrow {
+  color: var(--text-muted);
+  font-size: 30rpx;
 }

@@ -363,3 +363,24 @@ it('保护区图层：开启设多边形并带声明，关闭清空', () => {
   expect(page.data.ecoLayerOn).toBe(false);
   expect(page.data.ecoPolygons).toHaveLength(0);
 });
+
+it('地图菜单：开合与三项动作分发', async () => {
+  page.onLoad({});
+  page.onToggleMapMenu();
+  expect(page.data.mapMenuOpen).toBe(true);
+  page.onToggleMapMenu();
+  expect(page.data.mapMenuOpen).toBe(false);
+  page.onToggleMapMenu();
+
+  page.onMenuSpotLayer();
+  expect(page.data.mapMenuOpen).toBe(false);
+  expect(page.data.spotLayerOn).toBe(true);
+
+  page.onMenuActivity();
+  expect(page.data.mapMenuOpen).toBe(false);
+  expect(page.data.showActivityPanel).toBe(true);
+
+  await page.onMenuFindNearby();
+  expect(page.data.mapMenuOpen).toBe(false);
+  expect(page.data.nearbySpot).toBeTruthy();
+});

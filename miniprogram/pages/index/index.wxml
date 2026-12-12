@@ -5,10 +5,23 @@
     <avatar-display size="small" bind:tap="goToAvatarShop"></avatar-display>
   </view>
 
-  <!-- Activity Entry Button -->
-  <button class="activity-entry-button" bindtap="showActivityPanel" aria-label="打开活动中心">
-    <text>活动中心</text>
+  <!-- 地图菜单：找附近 / 观鸟点图层 / 活动中心 收口 -->
+  <button class="map-menu-btn" bindtap="onToggleMapMenu" aria-label="打开地图菜单">
+    <text>☰ 地图菜单</text>
   </button>
+  <view class="map-menu" wx:if="{{mapMenuOpen}}">
+    <view class="map-menu-item" bindtap="onMenuFindNearby">
+      <text>📍 找附近观鸟点</text>
+    </view>
+    <view class="map-menu-item" bindtap="onMenuSpotLayer">
+      <text>🏞 观鸟点图层</text>
+      <text class="map-menu-state">{{spotLayerOn ? '已开启' : '未开启'}}</text>
+    </view>
+    <view class="map-menu-item" bindtap="onMenuActivity">
+      <text>🎯 活动中心</text>
+      <text class="map-menu-arrow">›</text>
+    </view>
+  </view>
 
   <!-- Activity Panel Component -->
   <activity-panel
@@ -88,8 +101,6 @@
   </view>
 
   <!-- 找附近观鸟点：定位 → 最近点卡片 → 导航 -->
-  <button class="find-nearby-btn" bindtap="onFindNearby">📍 找附近</button>
-  <button class="layer-toggle {{spotLayerOn ? 'on' : ''}}" bindtap="onToggleSpotLayer">🏞 观鸟点图层</button>
   <view class="nearby-card" wx:if="{{nearbySpot}}">
     <view class="nearby-info">
       <text class="nearby-name">{{nearbySpot.spot.name}}</text>

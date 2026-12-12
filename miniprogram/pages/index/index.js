@@ -40,6 +40,7 @@ Page({
     myObservations: [],
     ecoLayerOn: false,
     ecoPolygons: [],
+    mapMenuOpen: false,
     mapIncludePoints: [],
     showDetail: false,
     currentBird: {},
@@ -397,6 +398,28 @@ Page({
           }]
         : []
     });
+  },
+
+  /**
+   * 地图下拉菜单：找附近 / 观鸟点图层 / 活动中心三项收口，动作执行即收菜单。
+   */
+  onToggleMapMenu() {
+    this.setData({ mapMenuOpen: !this.data.mapMenuOpen });
+  },
+
+  onMenuFindNearby() {
+    this.setData({ mapMenuOpen: false });
+    return this.onFindNearby();
+  },
+
+  onMenuSpotLayer() {
+    this.setData({ mapMenuOpen: false });
+    this.onToggleSpotLayer();
+  },
+
+  onMenuActivity() {
+    this.setData({ mapMenuOpen: false });
+    this.showActivityPanel();
   },
 
   /**
