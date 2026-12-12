@@ -13,6 +13,8 @@ Page({
     residencyFilter: '全部',
     regionChips: ['全部'],
     regionFilter: '全部',
+    residencyPickerOpen: false,
+    regionPickerOpen: false,
     birds: [],
     filtered: [],
     count: 0,
@@ -22,22 +24,43 @@ Page({
 
   onLoad() {
     const regionMap = buildSpeciesRegions();
+    const classMap = { 留鸟: 'badge-resident', 冬候鸟: 'badge-winter', 夏候鸟: 'badge-summer', 旅鸟: 'badge-passage' };
     const birds = SIBIAO_BIRDS.map((bird) => {
       const regions = regionsOf(bird.name, regionMap);
-      return { ...bird, regions, regionText: regions.join(' · ') };
+      return { ...bird, regions, regionText: regions.join(' · '), residencyClass: classMap[bird.residency] || '' };
     });
     const regionChips = ['全部'].concat(SHENZHEN_BIRDING_SPOTS.map((spot) => spot.name), [CITYWIDE]);
     this.setData({ birds, filtered: birds, count: birds.length, regionChips });
   },
 
-  onResidencyTab(e) {
-    const index = e.currentTarget.dataset.index;
-    this.setData({ residencyFilter: this.data.residencyTabs[index] });
+  /** 下拉选择器：先类型后区域，开合互斥（选类型时收区域，反之亦然） */
+  onToggleResidencyPicker() {
+    this.setData({
+      residencyPickerOpen: !this.data.residencyPickerOpen,
+      regionPickerOpen: false
+    });
+  },
+
+  onToggleRegionPicker() {
+    this.setData({
+      regionPickerOpen: !this.data.regionPickerOpen,
+      residencyPickerOpen: false
+    });
+  },
+
+  onPickResidency(e) {
+    this.setData({
+      residencyFilter: e.currentTarget.dataset.residency,
+      residencyPickerOpen: false
+    });
     this.applyFilter();
   },
 
-  onRegionChip(e) {
-    this.setData({ regionFilter: e.currentTarget.dataset.region });
+  onPickRegion(e) {
+    this.setData({
+      regionFilter: e.currentTarget.dataset.region,
+      regionPickerOpen: false
+    });
     this.applyFilter();
   },
 

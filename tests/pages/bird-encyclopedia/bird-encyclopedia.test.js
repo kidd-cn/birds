@@ -18,10 +18,26 @@ it('onLoad 装载全量并按区域文本展开', () => {
   expect(page.data.regionChips).toContain('全市公园绿地');
 });
 
+it('下拉列表：先类型后区域，开合互斥，点选即应用', () => {
+  page.onLoad({});
+  page.onToggleResidencyPicker();
+  expect(page.data.residencyPickerOpen).toBe(true);
+  page.onToggleRegionPicker();   // 开区域下拉应关掉类型下拉
+  expect(page.data.residencyPickerOpen).toBe(false);
+  expect(page.data.regionPickerOpen).toBe(true);
+  page.onPickRegion({ currentTarget: { dataset: { region: '仙湖植物园' } } });
+  expect(page.data.regionFilter).toBe('仙湖植物园');
+  expect(page.data.regionPickerOpen).toBe(false);
+  page.onToggleResidencyPicker();
+  page.onPickResidency({ currentTarget: { dataset: { residency: '冬候鸟' } } });
+  expect(page.data.residencyFilter).toBe('冬候鸟');
+  expect(page.data.residencyPickerOpen).toBe(false);
+});
+
 it('双维筛选联动：冬候鸟×仙湖植物园 只剩冬候鸟且区域含仙湖', () => {
   page.onLoad({});
-  page.onRegionChip({ currentTarget: { dataset: { region: '仙湖植物园' } } });
-  page.onResidencyTab({ currentTarget: { dataset: { index: 2 } } });   // tabs：全部/留鸟/冬候鸟/夏候鸟/旅鸟
+  page.onPickRegion({ currentTarget: { dataset: { region: '仙湖植物园' } } });
+  page.onPickResidency({ currentTarget: { dataset: { residency: '冬候鸟' } } });
   page.applyFilter();
   expect(page.data.filtered.every(b => b.residency === '冬候鸟' && b.regions.includes('仙湖植物园'))).toBe(true);
   expect(page.data.count).toBe(page.data.filtered.length);
@@ -29,12 +45,12 @@ it('双维筛选联动：冬候鸟×仙湖植物园 只剩冬候鸟且区域含�
 
 it('筛选空态与复位', () => {
   page.onLoad({});
-  page.onRegionChip({ currentTarget: { dataset: { region: '全市公园绿地' } } });
-  page.onResidencyTab({ currentTarget: { dataset: { index: 3 } } });   // 夏候鸟
+  page.onPickRegion({ currentTarget: { dataset: { region: '全市公园绿地' } } });
+  page.onPickResidency({ currentTarget: { dataset: { residency: '夏候鸟' } } });
   page.applyFilter();
   expect(page.data.count).toBeGreaterThanOrEqual(0);
-  page.onRegionChip({ currentTarget: { dataset: { region: '全部' } } });
-  page.onResidencyTab({ currentTarget: { dataset: { index: 0 } } });
+  page.onPickRegion({ currentTarget: { dataset: { region: '全部' } } });
+  page.onPickResidency({ currentTarget: { dataset: { residency: '全部' } } });
   page.applyFilter();
   expect(page.data.count).toBe(page.data.birds.length);
 });

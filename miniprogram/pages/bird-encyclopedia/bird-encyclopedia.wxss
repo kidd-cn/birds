@@ -13,54 +13,19 @@
   padding: 20rpx 24rpx 10rpx;
 }
 
-.residency-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12rpx;
-  margin-bottom: 14rpx;
-}
 
-.residency-tab {
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  font-size: 24rpx;
-  padding: 10rpx 26rpx;
-  border-radius: 30rpx;
-  box-shadow: var(--shadow-button-neutral);
-}
 
-.residency-tab.active {
-  background: var(--icon-bg);
-  color: #175635;
-  font-weight: bold;
-  box-shadow: var(--shadow-button);
-}
 
-.region-scroll {
-  white-space: nowrap;
-  margin-bottom: 8rpx;
-}
 
-.region-row {
-  display: inline-flex;
-  gap: 10rpx;
-}
 
-.region-chip {
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  font-size: 22rpx;
-  padding: 8rpx 20rpx;
-  border-radius: 24rpx;
-  box-shadow: var(--shadow-button-neutral);
-  flex-shrink: 0;
-}
 
-.region-chip.active {
-  background: var(--icon-bg);
-  color: #175635;
-  font-weight: bold;
-}
+
+
+
+
+
+
+
 
 .result-count {
   display: block;
@@ -125,20 +90,20 @@
   font-weight: bold;
 }
 
-.badge-冬候鸟 {
+.badge-winter {
   background: var(--icon-bg);
 }
 
-.badge-留鸟 {
+.badge-resident {
   background: var(--bg-card-alt);
 }
 
-.badge-夏候鸟 {
+.badge-summer {
   background: #fff8e1;
   color: #8a6d1a;
 }
 
-.badge-旅鸟 {
+.badge-passage {
   background: #e3f2fd;
   color: #1a5c8a;
 }
@@ -191,4 +156,50 @@
   color: var(--text-secondary);
   text-align: center;
   flex-shrink: 0;
+}
+
+/* ===== 双下拉筛选（2026-12-12 用户反馈）===== */
+.dropdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 18rpx 24rpx;
+  margin-bottom: 12rpx;
+  box-shadow: var(--shadow-button-neutral);
+}
+
+.dropdown-row:active {
+  background: var(--icon-bg);
+}
+
+.dropdown-label {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+}
+
+.dropdown-value {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #175635;
+}
+
+.picker-options {
+  background: var(--bg-card-alt);
+  border-radius: var(--radius-small);
+  padding: 4rpx 0;
+  margin-bottom: 12rpx;
+}
+
+.picker-option {
+  display: block;
+  padding: 14rpx 32rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.picker-option.active {
+  color: #175635;
+  font-weight: bold;
 }
