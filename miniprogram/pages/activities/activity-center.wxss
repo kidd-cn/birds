@@ -1,7 +1,7 @@
 /* pages/activities/activity-center.wxss */
 .container {
   padding: 40rpx;
-  background-color: #f5f5f5;
+  background-color: var(--bg-card-alt);
   min-height: 100vh;
 }
 
@@ -13,7 +13,7 @@
 .title {
   font-size: 36rpx;
   font-weight: bold;
-  color: #2e8b57;
+  color: var(--primary-green);
 }
 
 .activities-list {
@@ -27,7 +27,7 @@
   display: flex;
   align-items: center;
   padding: 30rpx;
-  border-bottom: 1rpx solid #f0f0f0;
+  border-bottom: 1rpx solid var(--bg-card-alt);
 }
 
 .activity-item:last-child {

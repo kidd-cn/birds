@@ -12,13 +12,13 @@
 }
 
 .level-card.unlocked {
-  border-color: #2e8b57;
+  border-color: var(--primary-green);
 }
 
 .level-number {
   width: 60rpx;
   height: 60rpx;
-  background: #2e8b57;
+  background: var(--primary-green);
   color: #fff;
   border-radius: 50%;
   display: flex;
@@ -43,5 +43,5 @@
 
 .level-status-icon {
   font-size: 32rpx;
-  color: #2e8b57;
+  color: var(--primary-green);
 }

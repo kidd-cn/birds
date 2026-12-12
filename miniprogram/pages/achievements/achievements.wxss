@@ -6,7 +6,7 @@
 
 /* 顶部Banner */
 .top-banner {
-  background: linear-gradient(135deg, #2e8b57, #4caf50);
+  background: var(--gradient-primary);
   padding: 40rpx 30rpx;
   display: flex;
   justify-content: space-between;
@@ -89,8 +89,8 @@
 }
 
 .title-badge-item {
-  background: #f0f8f4;
-  color: #2e8b57;
+  background: var(--bg-page);
+  color: var(--primary-green);
   padding: 6rpx 16rpx;
   border-radius: 20rpx;
   font-size: 20rpx;
@@ -105,7 +105,7 @@
 .score-number-large {
   font-size: 44rpx;
   font-weight: bold;
-  color: #ffc107;
+  color: var(--warning);
   display: block;
 }
 
@@ -160,7 +160,7 @@
   display: flex;
   align-items: baseline;
   justify-content: center;
-  background: #f0f8f4;
+  background: var(--bg-page);
   padding: 16rpx 24rpx;
   border-radius: 16rpx;
   margin-bottom: 10rpx;
@@ -169,7 +169,7 @@
 .stat-value {
   font-size: 36rpx;
   font-weight: bold;
-  color: #2e8b57;
+  color: var(--primary-green);
 }
 
 .stat-max {
@@ -201,19 +201,19 @@
 .progress-bar-percent {
   font-size: 24rpx;
   font-weight: bold;
-  color: #2e8b57;
+  color: var(--primary-green);
 }
 
 .progress-bar {
   height: 16rpx;
-  background: #e0e0e0;
+  background: var(--border-light);
   border-radius: 8rpx;
   overflow: hidden;
 }
 
 .progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #2e8b57, #4caf50);
+  background: var(--gradient-primary);
   border-radius: 8rpx;
   transition: width 0.3s ease;
 }
@@ -232,7 +232,7 @@
   padding: 20rpx 10rpx;
   text-align: center;
   position: relative;
-  border: 2rpx solid #ffc107;
+  border: 2rpx solid var(--warning);
 }
 
 .badge-icon-box {
@@ -270,7 +270,7 @@
   right: -5rpx;
   width: 30rpx;
   height: 30rpx;
-  background: #ffc107;
+  background: var(--warning);
   border-radius: 50%;
   border: 4rpx solid #fff;
 }
@@ -310,7 +310,7 @@
   display: flex;
   align-items: center;
   padding: 16rpx 20rpx;
-  background: #f5f5f5;
+  background: var(--bg-card-alt);
   border-radius: 12rpx;
   transition: all 0.3s ease;
 }
@@ -332,7 +332,7 @@
 
 .rank-status {
   font-size: 28rpx;
-  color: #4caf50;
+  color: var(--success);
   font-weight: bold;
 }
 
@@ -394,7 +394,7 @@
 .points-balance {
   font-size: 48rpx;
   font-weight: bold;
-  color: #2e8b57;
+  color: var(--primary-green);
   margin: 4rpx 0;
 }
 
@@ -410,7 +410,7 @@
 }
 
 .shop-btn {
-  background: linear-gradient(135deg, #2e8b57, #43a047);
+  background: var(--gradient-primary);
   color: #fff;
   border-radius: 16rpx;
   margin: 24rpx 0;

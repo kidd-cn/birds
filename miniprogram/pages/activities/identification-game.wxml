@@ -6,7 +6,7 @@
   </view>
 
   <view class="progress-container">
-    <progress percent="{{completedProgress}}" stroke-width="6" activeColor="#4CAF50"/>
+    <progress percent="{{completedProgress}}" stroke-width="6" activeColor="#2e8b57"/>
     <text class="progress-text">{{currentQuestion + 1}} / {{gameBirds.length}}</text>
   </view>
 

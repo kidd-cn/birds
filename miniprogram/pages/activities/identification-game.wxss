@@ -2,7 +2,7 @@
 .container {
   padding: 20px;
   min-height: 100vh;
-  background-color: #f9f9f9;
+  background-color: var(--bg-card-alt);
 }
 
 .header {
@@ -67,34 +67,34 @@
   border-radius: 5px;
   padding: 12px;
   margin: 5px 0;
-  color: #1976d2;
+  color: var(--info);
   font-size: 16px;
 }
 
 .option-button.correct {
-  background-color: #e8f5e9;
-  border-color: #4caf50;
-  color: #2e7d32;
+  background-color: var(--icon-bg);
+  border-color: var(--success);
+  color: var(--primary-green);
 }
 
 .option-button.incorrect {
   background-color: #ffebee;
-  border-color: #f44336;
-  color: #c62828;
+  border-color: var(--error);
+  color: var(--error);
 }
 
 .feedback {
   text-align: center;
   margin-top: 15px;
   padding: 10px;
-  background-color: #f5f5f5;
+  background-color: var(--bg-card-alt);
   border-radius: 5px;
 }
 
 .correct-answer-text {
   display: block;
   font-weight: bold;
-  color: #4CAF50;
+  color: var(--success);
   margin-top: 8px;
 }
 
@@ -153,7 +153,7 @@
 
 .result-item {
   padding: 12px 0;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--bg-card-alt);
 }
 
 .result-item:last-child {
@@ -178,11 +178,11 @@
 }
 
 .result-status.correct {
-  color: #4CAF50;
+  color: var(--success);
 }
 
 .result-status.incorrect {
-  color: #f44336;
+  color: var(--error);
 }
 
 .result-content {
@@ -201,7 +201,7 @@
 }
 
 .correct-answer {
-  color: #4CAF50;
+  color: var(--success);
   font-weight: 500;
 }
 
@@ -221,11 +221,11 @@
 }
 
 .restart {
-  background-color: #4CAF50;
+  background-color: var(--success);
   color: white;
 }
 
 .exit {
-  background-color: #9E9E9E;
+  background-color: var(--text-muted);
   color: white;
 }

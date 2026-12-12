@@ -14,7 +14,7 @@
   display: block;
   font-size: 32rpx;
   font-weight: bold;
-  color: #2c3e50;
+  color: var(--text-primary);
   line-height: 1.5;
 }
 
@@ -24,26 +24,26 @@
 
 .input-wrapper {
   padding: 24rpx;
-  background: #f5f5f5;
+  background: var(--bg-card-alt);
   border-radius: 16rpx;
-  border: 2rpx solid #e0e0e0;
+  border: 2rpx solid var(--border-light);
   transition: all 0.3s ease;
 }
 
 .input-wrapper.correct {
-  background: #e8f5e9;
-  border-color: #4caf50;
+  background: var(--icon-bg);
+  border-color: var(--success);
 }
 
 .input-wrapper.incorrect {
   background: #ffebee;
-  border-color: #f44336;
+  border-color: var(--error);
 }
 
 .fill-input {
   width: 100%;
   font-size: 28rpx;
-  color: #424242;
+  color: var(--text-primary);
   background: transparent;
   border: none;
   outline: none;
@@ -59,7 +59,7 @@
 }
 
 .result-area.correct {
-  background: #e8f5e9;
+  background: var(--icon-bg);
 }
 
 .result-area.incorrect {
@@ -73,24 +73,24 @@
 }
 
 .result-area.correct .result-icon {
-  color: #4caf50;
+  color: var(--success);
 }
 
 .result-area.incorrect .result-icon {
-  color: #f44336;
+  color: var(--error);
 }
 
 .result-text {
   font-size: 28rpx;
   font-weight: bold;
-  color: #424242;
+  color: var(--text-primary);
 }
 
 .correct-answer {
   display: block;
   margin-top: 8rpx;
   font-size: 26rpx;
-  color: #616161;
+  color: var(--text-primary);
 }
 
 .action-area {
@@ -100,7 +100,7 @@
 .confirm-button {
   width: 100%;
   padding: 24rpx;
-  background: #4caf50;
+  background: var(--success);
   color: #fff;
   border-radius: 16rpx;
   font-size: 28rpx;
@@ -111,7 +111,7 @@
 .next-button {
   width: 100%;
   padding: 24rpx;
-  background: #2196f3;
+  background: var(--info);
   color: #fff;
   border-radius: 16rpx;
   font-size: 28rpx;

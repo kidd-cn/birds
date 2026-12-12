@@ -2,7 +2,7 @@
 .container {
   padding: 20px;
   min-height: 100vh;
-  background-color: #f9f9f9;
+  background-color: var(--bg-card-alt);
   color: #333;
 }
 
@@ -50,7 +50,7 @@
   display: block;
   font-size: 32px;
   font-weight: bold;
-  color: #667eea;
+  color: var(--primary-green);
 }
 
 .stat-label {
@@ -71,7 +71,7 @@
 }
 
 .not-checked-in {
-  background: linear-gradient(to right, #667eea, #764ba2);
+  background: var(--gradient-primary);
 }
 
 .checked-in {
@@ -86,7 +86,7 @@
 
 .success-text {
   font-size: 18px;
-  color: #4CAF50;
+  color: var(--success);
   font-weight: bold;
 }
 
@@ -128,9 +128,9 @@
 }
 
 .achievements {
-  background: #FF9800;
+  background: var(--warning);
 }
 
 .exit {
-  background: #9E9E9E;
+  background: var(--text-muted);
 }

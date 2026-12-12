@@ -14,7 +14,7 @@
   display: block;
   font-size: 32rpx;
   font-weight: bold;
-  color: #2c3e50;
+  color: var(--text-primary);
   line-height: 1.5;
 }
 
@@ -28,7 +28,7 @@
   display: flex;
   align-items: center;
   padding: 24rpx;
-  background: #f5f5f5;
+  background: var(--bg-card-alt);
   border-radius: 16rpx;
   border: 2rpx solid transparent;
   transition: all 0.3s ease;
@@ -36,17 +36,17 @@
 
 .option-item.selected {
   background: #e3f2fd;
-  border-color: #2196f3;
+  border-color: var(--info);
 }
 
 .option-item.correct {
-  background: #e8f5e9;
-  border-color: #4caf50;
+  background: var(--icon-bg);
+  border-color: var(--success);
 }
 
 .option-item.incorrect {
   background: #ffebee;
-  border-color: #f44336;
+  border-color: var(--error);
 }
 
 .option-id {
@@ -55,8 +55,8 @@
   line-height: 48rpx;
   text-align: center;
   border-radius: 50%;
-  background: #e0e0e0;
-  color: #616161;
+  background: var(--border-light);
+  color: var(--text-primary);
   font-size: 24rpx;
   font-weight: bold;
   margin-right: 16rpx;
@@ -64,32 +64,32 @@
 }
 
 .option-item.correct .option-id {
-  background: #4caf50;
+  background: var(--success);
   color: #fff;
 }
 
 .option-item.incorrect .option-id {
-  background: #f44336;
+  background: var(--error);
   color: #fff;
 }
 
 .option-text {
   flex: 1;
   font-size: 28rpx;
-  color: #424242;
+  color: var(--text-primary);
   line-height: 1.4;
 }
 
 .result-icon {
   font-size: 24rpx;
-  color: #4caf50;
+  color: var(--success);
   margin-left: 16rpx;
   font-weight: bold;
 }
 
 .result-icon-wrong {
   font-size: 24rpx;
-  color: #f44336;
+  color: var(--error);
   margin-left: 16rpx;
   font-weight: bold;
 }
@@ -98,7 +98,7 @@
 .feedback-area {
   margin-top: 24rpx;
   padding: 24rpx;
-  background: #f8f9fa;
+  background: var(--bg-card-alt);
   border-radius: 16rpx;
 }
 
@@ -131,15 +131,15 @@
 }
 
 .correct-text {
-  color: #4caf50;
+  color: var(--success);
 }
 
 .wrong-text {
-  color: #f44336;
+  color: var(--error);
 }
 
 .correct-answer .feedback-value {
-  color: #4caf50;
+  color: var(--success);
 }
 
 /* Explanation Area */
@@ -148,14 +148,14 @@
   padding: 24rpx;
   background: #fff8e1;
   border-radius: 16rpx;
-  border-left: 8rpx solid #ffc107;
+  border-left: 8rpx solid var(--warning);
 }
 
 .explanation-title {
   display: block;
   font-size: 28rpx;
   font-weight: bold;
-  color: #f57c00;
+  color: var(--warning);
   margin-bottom: 8rpx;
 }
 
@@ -169,7 +169,7 @@
 .next-button {
   margin-top: 32rpx;
   padding: 24rpx 48rpx;
-  background: #2e8b57;
+  background: var(--primary-green);
   color: #fff;
   border-radius: 40rpx;
   font-size: 28rpx;

@@ -14,11 +14,11 @@
 }
 
 .star.filled {
-  color: #FFD700; /* 金色，已点亮 */
+  color: var(--warning); /* 金色，已点亮 */
 }
 
 .star.empty {
-  color: #E0E0E0; /* 灰色，未点亮 */
+  color: var(--border-light); /* 灰色，未点亮 */
   opacity: 0.6;
 }
 

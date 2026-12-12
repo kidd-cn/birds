@@ -48,11 +48,11 @@
 }
 
 .topic-node.unlocked {
-  border: 3rpx solid #ffc107;
+  border: 3rpx solid var(--warning);
 }
 
 .topic-node.completed {
-  border: 3rpx solid #4caf50;
+  border: 3rpx solid var(--success);
 }
 
 .node-icon {
@@ -101,7 +101,7 @@
 .line {
   position: absolute;
   width: 4rpx;
-  background: #2e8b57;
+  background: var(--primary-green);
   opacity: 0.25;
 }
 

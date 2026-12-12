@@ -1,6 +1,6 @@
 .container {
   padding: 20rpx;
-  background: #f0f8f4;
+  background: var(--bg-page);
   min-height: 100vh;
 }
 
@@ -12,7 +12,7 @@
 .title {
   font-size: 44rpx;
   font-weight: bold;
-  color: #2e8b57;
+  color: var(--primary-green);
   display: block;
 }
 
@@ -34,7 +34,7 @@
 
 .progress-text {
   font-size: 24rpx;
-  color: #2e8b57;
+  color: var(--primary-green);
   font-weight: 500;
 }
 
@@ -50,7 +50,7 @@
 
 .points-badge {
   display: inline-block;
-  background: linear-gradient(135deg, #2e8b57, #43a047);
+  background: var(--gradient-primary);
   color: #fff;
   padding: 8rpx 24rpx;
   border-radius: 24rpx;
