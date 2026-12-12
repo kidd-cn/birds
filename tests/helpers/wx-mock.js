@@ -76,8 +76,19 @@ function createWxMock(overrides = {}) {
     createSelectorQuery: jest.fn(() => query),
     canvasToTempFilePath: jest.fn(),
     saveImageToPhotosAlbum: jest.fn(),
+    // 定位：默认授权成功返回固定坐标；置 wx.__locationDenied = true 走拒绝路径。
+    // openLocation 为纯 spy，供「一键导航」断言入参
+    getLocation: jest.fn((options) => {
+      if (mock.__locationDenied) {
+        if (options && options.fail) options.fail({ errMsg: 'getLocation:fail auth deny' });
+        return;
+      }
+      if (options && options.success) options.success({ latitude: 22.54, longitude: 113.93 });
+    }),
+    openLocation: jest.fn(),
     cloud: { init: jest.fn(), callFunction: jest.fn() }
   };
+  mock.__locationDenied = false;
   return Object.assign(mock, overrides);
 }
 

@@ -27,5 +27,6 @@
     "scope.userLocation": {
       "desc": "你的位置信息将用于显示附近的鸟类分布"
     }
-  }
+  },
+  "requiredPrivateInfos": ["getLocation"]
 }
