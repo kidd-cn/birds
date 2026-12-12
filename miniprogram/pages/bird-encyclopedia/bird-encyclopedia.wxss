@@ -1,0 +1,159 @@
+/* pages/bird-encyclopedia/bird-encyclopedia.wxss —— 清新湿地主题 */
+.container {
+  min-height: 100vh;
+  background: var(--bg-page);
+  padding-bottom: 40rpx;
+}
+
+.filter-panel {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg-page);
+  padding: 20rpx 24rpx 10rpx;
+}
+
+.residency-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 14rpx;
+}
+
+.residency-tab {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 24rpx;
+  padding: 10rpx 26rpx;
+  border-radius: 30rpx;
+  box-shadow: var(--shadow-button-neutral);
+}
+
+.residency-tab.active {
+  background: var(--icon-bg);
+  color: #175635;
+  font-weight: bold;
+  box-shadow: var(--shadow-button);
+}
+
+.region-scroll {
+  white-space: nowrap;
+  margin-bottom: 8rpx;
+}
+
+.region-row {
+  display: inline-flex;
+  gap: 10rpx;
+}
+
+.region-chip {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 22rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  box-shadow: var(--shadow-button-neutral);
+  flex-shrink: 0;
+}
+
+.region-chip.active {
+  background: var(--icon-bg);
+  color: #175635;
+  font-weight: bold;
+}
+
+.result-count {
+  display: block;
+  font-size: 22rpx;
+  color: var(--text-muted);
+  padding: 6rpx 4rpx 0;
+}
+
+.bird-list {
+  padding: 8rpx 24rpx;
+}
+
+.bird-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 20rpx 24rpx;
+  margin-bottom: 12rpx;
+  box-shadow: var(--shadow-card);
+}
+
+.bird-row:active {
+  opacity: 0.85;
+  transform: translateY(3rpx);
+}
+
+.bird-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.bird-row-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #175635;
+}
+
+.bird-row-sci {
+  font-size: 20rpx;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-top: 4rpx;
+}
+
+.bird-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  max-width: 300rpx;
+}
+
+.residency-badge {
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+  background: var(--icon-bg);
+  color: #175635;
+  font-weight: bold;
+}
+
+.badge-冬候鸟 {
+  background: var(--icon-bg);
+}
+
+.badge-留鸟 {
+  background: var(--bg-card-alt);
+}
+
+.badge-夏候鸟 {
+  background: #fff8e1;
+  color: #8a6d1a;
+}
+
+.badge-旅鸟 {
+  background: #e3f2fd;
+  color: #1a5c8a;
+}
+
+.bird-row-regions {
+  font-size: 18rpx;
+  color: var(--text-muted);
+  margin-top: 6rpx;
+  text-align: right;
+}
+
+.empty-hint {
+  display: block;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 26rpx;
+  padding: 80rpx 0;
+}
