@@ -190,10 +190,11 @@ Page({
     // 无坐标时 applyMapCenterFromSpot 安全返回 false，不影响默认中心
     this.applyMapCenterFromSpot(selectedSpot);
 
-    // 图片路径统一交由 normalizeBirdImageUrl 校验并回退默认图
+    // 图片路径统一交由 normalizeBirdImageUrl 校验并回退默认图；
+    // 无实拍图的记录保持空串（渲染层走占位块，不得回退成其他鸟种照片）
     birdData = birdData.map(bird => ({
       ...bird,
-      imageUrl: normalizeBirdImageUrl(bird.imageUrl)
+      imageUrl: bird.hasDistinctPhoto === false ? '' : normalizeBirdImageUrl(bird.imageUrl)
     }));
 
     this.updateMapMarkers(birdData, {
@@ -729,6 +730,10 @@ Page({
         showDetail: true,
         currentBird: selectedBird
       });
+      // 无实拍图：按百科模式补图片（本地观察元数据保留）
+      if (selectedBird.hasDistinctPhoto === false || !selectedBird.imageUrl) {
+        this.enrichImageFromBaike(selectedBird.species);
+      }
       return;
     }
 
@@ -772,6 +777,29 @@ Page({
     }
 
     this.fallbackClipboard(pendingSpecies);
+  },
+
+  /**
+   * 无实拍图的本地记录：调百科补图片（含来源标注）。
+   * 仅当详情仍停留在该鸟种时填充，防止用户已切换后串图。
+   */
+  enrichImageFromBaike(name) {
+    if (!(isCloudEnabled() && wx.cloud && wx.cloud.callFunction)) return;
+    wx.cloud.callFunction({
+      name: 'getBirdEncyclopedia',
+      data: { name },
+      success: (res) => {
+        const result = res && res.result;
+        const bird = this.data.currentBird;
+        if (result && result.found && result.imageUrl && bird && bird.species === name) {
+          this.setData({
+            'currentBird.imageUrl': result.imageUrl,
+            'currentBird.imageFromBaike': true
+          });
+        }
+      },
+      fail: () => {}
+    });
   },
 
   /**

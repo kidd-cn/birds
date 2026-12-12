@@ -480,3 +480,29 @@ it('地图菜单：生态/季节/上传三项收口', () => {
   expect(page.data.showObsForm).toBe(true);
   expect(page.data.mapMenuOpen).toBe(false);
 });
+
+it('本地记录无实拍图：从百科补图片并标注来源', () => {
+  config.CONFIG.cloudEnabled = true; config.CONFIG.cloudEnvId = 'env-1';
+  wx.cloud.callFunction.mockImplementation((opts) => {
+    if (opts && opts.name === 'getBirdEncyclopedia' && opts.success) {
+      opts.success({ result: { found: true, title: '画眉',
+        imageUrl: 'https://example.com/huamei.jpg', abstract: '画眉摘要。',
+        scientificName: 'Garrulax canorus', sourceUrl: 'https://baike.baidu.com/item/x' } });
+    }
+  });
+  wx.__storage.set('pendingBirdSpecies', '画眉');
+  page.loadLocalBirdData();
+  expect(page.data.currentBird.species).toBe('画眉');
+  expect(page.data.currentBird.locationName).toBeTruthy();          // 本地观察元数据保留
+  expect(page.data.currentBird.imageUrl).toBe('https://example.com/huamei.jpg');
+  expect(page.data.currentBird.imageFromBaike).toBe(true);
+  expect(wx.cloud.callFunction).toHaveBeenCalledWith(expect.objectContaining({
+    name: 'getBirdEncyclopedia', data: { name: '画眉' } }));
+});
+
+it('本地记录无实拍图且云关：保持占位不调云', () => {
+  wx.__storage.set('pendingBirdSpecies', '画眉');
+  page.loadLocalBirdData();
+  expect(page.data.currentBird.imageUrl).toBe('');
+  expect(wx.cloud.callFunction).not.toHaveBeenCalledWith(expect.objectContaining({ name: 'getBirdEncyclopedia' }));
+});

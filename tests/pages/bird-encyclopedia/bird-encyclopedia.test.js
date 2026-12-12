@@ -128,3 +128,18 @@ it('画眉详情不再显示白鹭图：无实拍图走占位块', () => {
   const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/bird-encyclopedia/bird-encyclopedia.wxml'), 'utf8');
   expect(wxml).toContain('bird-image-placeholder');
 });
+
+it('大全页本地记录无实拍图：从百科补图片并标注来源', () => {
+  config.CONFIG.cloudEnabled = true; config.CONFIG.cloudEnvId = 'env-1';
+  wx.cloud.callFunction.mockImplementation((opts) => {
+    if (opts && opts.name === 'getBirdEncyclopedia' && opts.success) {
+      opts.success({ result: { found: true, title: '画眉',
+        imageUrl: 'https://example.com/huamei.jpg', abstract: '画眉摘要。',
+        scientificName: 'Garrulax canorus', sourceUrl: 'https://baike.baidu.com/item/x' } });
+    }
+  });
+  page.onLoad({});
+  page.onBirdTap({ currentTarget: { dataset: { name: '画眉' } } });
+  expect(page.data.currentBird.imageUrl).toBe('https://example.com/huamei.jpg');
+  expect(page.data.currentBird.imageFromBaike).toBe(true);
+});

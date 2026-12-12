@@ -98,6 +98,9 @@ Page({
     const local = realBirdObservations.find((bird) => bird.species === name || bird.commonName === name);
     if (local) {
       this.setData({ showDetail: true, currentBird: local });
+      if (local.hasDistinctPhoto === false || !local.imageUrl) {
+        this.enrichImageFromBaike(name);
+      }
       return;
     }
     this.loadBaikeDetail(name);
@@ -137,6 +140,26 @@ Page({
         }
       },
       fail: () => this.fallbackClipboard(name)
+    });
+  },
+
+  /** 无实拍图的本地记录：调百科补图片（仅当详情仍是该鸟种时填充） */
+  enrichImageFromBaike(name) {
+    if (!(isCloudEnabled() && wx.cloud && wx.cloud.callFunction)) return;
+    wx.cloud.callFunction({
+      name: 'getBirdEncyclopedia',
+      data: { name },
+      success: (res) => {
+        const result = res && res.result;
+        const bird = this.data.currentBird;
+        if (result && result.found && result.imageUrl && bird && bird.species === name) {
+          this.setData({
+            'currentBird.imageUrl': result.imageUrl,
+            'currentBird.imageFromBaike': true
+          });
+        }
+      },
+      fail: () => {}
     });
   },
 

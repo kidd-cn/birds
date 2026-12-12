@@ -130,13 +130,14 @@
       <text></text> <!-- 占位符，保持居中 -->
     </view>
 
-    <view class="bird-image-placeholder" wx:if="{{currentBird.hasDistinctPhoto === false || !currentBird.imageUrl}}">
+    <view class="bird-image-placeholder" wx:if="{{!currentBird.imageUrl}}">
       <text class="bird-placeholder-icon">🐦</text>
       <text class="bird-placeholder-text">暂无实拍图</text>
     </view>
     <view class="bird-image-container" wx:else bindtap="previewBirdImage">
       <image class="bird-image" src="{{currentBird.imageUrl}}" mode="aspectFit" binderror="onImageError"></image>
     </view>
+    <text class="photo-source-hint" wx:if="{{currentBird.imageFromBaike}}">图片来自百度百科</text>
 
     <view class="bird-info">
       <view class="bird-name">{{currentBird.species}}</view>
