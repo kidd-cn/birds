@@ -1,5 +1,5 @@
 // 云开发显式配置：默认关闭，启用需同时满足开关与环境 ID。
-const CONFIG = { cloudEnabled: false, cloudEnvId: '' };
+const CONFIG = { cloudEnabled: true, cloudEnvId: 'cloud1-d4g0l6om081f24abe' };
 
 function isCloudEnabled() {
   return Boolean(CONFIG.cloudEnabled && CONFIG.cloudEnvId);
