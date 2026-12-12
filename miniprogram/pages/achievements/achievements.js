@@ -87,8 +87,19 @@ Page({
       this.drawPoster(ctx, info.windowWidth, info.windowHeight * 0.8);
       wx.canvasToTempFilePath({
         canvas: node,
+        x: 0,
+        y: 0,
+        width: node.width,
+        height: node.height,
+        destWidth: node.width,
+        destHeight: node.height,
         success: (r) => this.savePoster(r.tempFilePath),
-        fail: () => { this._generating = false; wx.hideLoading(); wx.showToast({ title: '生成失败', icon: 'none' }); }
+        fail: (e) => {
+          const msg = (e && e.errMsg) || '未知错误';
+          console.error('canvasToTempFilePath fail:', msg);
+          this._generating = false; wx.hideLoading();
+          wx.showModal({ title: '生成失败', content: msg, showCancel: false });
+        }
       });
     });
   },
@@ -168,17 +179,16 @@ Page({
       },
       fail: (e) => {
         this._generating = false;
-        if (/auth deny|authorize/i.test(e.errMsg)) {
+        const msg = (e && e.errMsg) || '未知错误';
+        console.error('saveImageToPhotosAlbum fail:', msg);
+        if (/auth deny|authorize/i.test(msg)) {
           wx.showModal({
             title: '需要相册权限',
             content: '请在设置中开启相册权限后重试',
             success: (res) => { if (res.confirm) wx.openSetting(); }
           });
         } else {
-          wx.showToast({
-            title: '保存失败',
-            icon: 'none'
-          });
+          wx.showModal({ title: '保存失败', content: msg, showCancel: false });
         }
       }
     });
