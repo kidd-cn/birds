@@ -50,13 +50,13 @@ it('6 个推荐观鸟点各自至少匹配到一条观察记录', () => {
   });
 });
 
-it('每个观鸟点匹配到的记录坐标与观鸟点坐标一致（误差 ≤ 0.02°，防 3-5km 数据漂移复发）', () => {
+it('每个观鸟点匹配到的记录钉在观鸟点位置中心（误差 ≤ 0.002°，多记录点仅 ≤60m 视觉微偏移）', () => {
   spots.SHENZHEN_BIRDING_SPOTS.forEach(spot => {
     birdData.realBirdObservations
       .filter(b => spots.matchesSpot(b.locationName, spot))
       .forEach(b => {
-        expect(Math.abs(b.location.latitude - spot.coordinates.latitude)).toBeLessThan(0.02);
-        expect(Math.abs(b.location.longitude - spot.coordinates.longitude)).toBeLessThan(0.02);
+        expect(Math.abs(b.location.latitude - spot.coordinates.latitude)).toBeLessThan(0.002);
+        expect(Math.abs(b.location.longitude - spot.coordinates.longitude)).toBeLessThan(0.002);
       });
   });
 });
