@@ -1,6 +1,8 @@
 // pages/index/index.js
 const { isCloudEnabled } = require('../../utils/config');
 const { toBaikeQuery } = require('../../utils/baikeQuery');
+const { BIRD_SOUNDS } = require('../../utils/birdSounds');
+const birdAudio = require('../../utils/birdAudio');
 const { findNearestSpot } = require('../../utils/geo');
 const { matchSeason } = require('../../utils/season');
 const { SHENZHEN_BIRDING_SPOTS } = require('../../utils/birdingSpots');
@@ -60,6 +62,8 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
+    // 鸟鸣播放结束/失败时同步按钮状态
+    birdAudio.setStateListener((playing) => this.setData({ isSoundPlaying: playing }));
     const selectedSpot = this.resolveSelectedSpot(options);
     if (selectedSpot) {
       wx.setStorageSync('selectedSpot', selectedSpot);
@@ -222,11 +226,25 @@ Page({
     });
 
     if (selectedBird) {
-      this.setData({
-        showDetail: true,
-        currentBird: selectedBird
-      });
+      this.openBirdDetail(selectedBird);
     }
+  },
+
+  /** 打开鸟种详情：附加鸟鸣数据并复位播放状态 */
+  openBirdDetail(bird) {
+    this.setData({
+      showDetail: true,
+      currentBird: { ...bird, sound: BIRD_SOUNDS[bird.species] || null },
+      isSoundPlaying: false
+    });
+  },
+
+  /** 播放/停止当前详情鸟种的叫声 */
+  toggleBirdSound() {
+    const bird = this.data.currentBird;
+    if (!bird || !bird.sound || !bird.sound.url) return;
+    const playing = birdAudio.toggle(bird.species, bird.sound.url);
+    this.setData({ isSoundPlaying: playing });
   },
 
   /**
@@ -575,8 +593,10 @@ Page({
    * 关闭详情弹窗
    */
   closeDetail() {
+    birdAudio.stop();
     this.setData({
       showDetail: false,
+      isSoundPlaying: false,
       currentBird: {}
     });
   },
@@ -727,10 +747,7 @@ Page({
     wx.removeStorageSync('pendingBirdSpecies');
     const selectedBird = this.data.birdData.find(bird => bird.species === pendingSpecies);
     if (selectedBird) {
-      this.setData({
-        showDetail: true,
-        currentBird: selectedBird
-      });
+      this.openBirdDetail(selectedBird);
       // 无实拍图：按百科模式补图片（本地观察元数据保留）
       if (selectedBird.hasDistinctPhoto === false || !selectedBird.imageUrl) {
         this.enrichImageFromBaike(selectedBird.species);
@@ -752,8 +769,10 @@ Page({
             const contextSpot = contextName ? findSpotByName(contextName) : null;
             this.setData({
               showDetail: true,
+              isSoundPlaying: false,
               currentBird: {
                 species: pendingSpecies,
+                sound: BIRD_SOUNDS[pendingSpecies] || null,
                 commonName: result.title || pendingSpecies,
                 scientificName: result.scientificName || '',
                 description: result.abstract || '',

@@ -144,6 +144,12 @@
       <view class="bird-scientific-name">{{currentBird.scientificName}}</view>
       <view class="bird-description">{{currentBird.description}}</view>
 
+      <!-- 鸟鸣：Wikimedia Commons 开放音频，播放时标注署名与许可证 -->
+      <view class="bird-sound-row" wx:if="{{currentBird.sound}}">
+        <button class="bird-sound-btn" bindtap="toggleBirdSound">{{isSoundPlaying ? '⏸ 停止叫声' : '🔊 播放叫声'}}</button>
+        <text class="bird-sound-credit">声音：{{currentBird.sound.artist}} · {{currentBird.sound.license}} · Wikimedia Commons</text>
+      </view>
+
       <!-- 附加信息（元数据同款版式）。百科词条按本地格式呈现可用字段：
            地点标「特色鸟种」出处、栖息环境取所选点；时间/观察者无数据行隐藏 -->
       <view class="bird-additional-info" wx:if="{{!currentBird.fromBaike || currentBird.locationName}}">

@@ -86,6 +86,22 @@ function createWxMock(overrides = {}) {
       if (options && options.success) options.success({ latitude: 22.54, longitude: 113.93 });
     }),
     openLocation: jest.fn(),
+    // InnerAudioContext 桩：记录 src/play/stop 调用，onEnded 回调可手动触发
+    createInnerAudioContext: jest.fn(() => {
+      const audio = {
+        src: '',
+        paused: true,
+        play: jest.fn(() => { audio.paused = false; }),
+        pause: jest.fn(() => { audio.paused = true; }),
+        stop: jest.fn(() => { audio.paused = true; }),
+        destroy: jest.fn(),
+        _ended: null,
+        onEnded: jest.fn((cb) => { audio._ended = cb; }),
+        onError: jest.fn(),
+        _fireEnded: () => { if (audio._ended) audio._ended(); }
+      };
+      return audio;
+    }),
     cloud: { init: jest.fn(), callFunction: jest.fn() }
   };
   mock.__locationDenied = false;

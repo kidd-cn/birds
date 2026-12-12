@@ -506,3 +506,25 @@ it('本地记录无实拍图且云关：保持占位不调云', () => {
   expect(page.data.currentBird.imageUrl).toBe('');
   expect(wx.cloud.callFunction).not.toHaveBeenCalledWith(expect.objectContaining({ name: 'getBirdEncyclopedia' }));
 });
+
+it('详情叫声：有链接的鸟显示播放按钮，点按流式播放，关闭停止', () => {
+  wx.__storage.set('pendingBirdSpecies', '画眉');
+  page.loadLocalBirdData();
+  expect(page.data.currentBird.sound).toBeTruthy();          // 画眉有 Commons 链接
+  page.toggleBirdSound();
+  expect(wx.createInnerAudioContext).toHaveBeenCalled();
+  const audio = wx.createInnerAudioContext.mock.results[0].value;
+  expect(audio.src).toContain('upload.wikimedia.org');
+  expect(audio.play).toHaveBeenCalled();
+  expect(page.data.isSoundPlaying).toBe(true);
+  page.closeDetail();
+  expect(audio.stop).toHaveBeenCalled();
+  expect(page.data.isSoundPlaying).toBe(false);
+});
+
+it('详情叫声：无链接的鸟不渲染播放区（wxml 门控）', () => {
+  const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/index/index.wxml'), 'utf8');
+  expect(wxml).toContain('bird-sound-row');
+  expect(wxml).toContain('wx:if="{{currentBird.sound}}"');
+  expect(wxml).toContain('Wikimedia Commons');
+});

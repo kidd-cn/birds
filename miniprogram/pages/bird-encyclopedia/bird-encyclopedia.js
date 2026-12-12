@@ -4,6 +4,8 @@ const { SHENZHEN_BIRDING_SPOTS } = require('../../utils/birdingSpots');
 const { buildSpeciesRegions, regionsOf, filterBirds, HABITATS, PLACE_GROUPS } = require('../../utils/birdEncyclopedia');
 const { isCloudEnabled } = require('../../utils/config');
 const { toBaikeQuery } = require('../../utils/baikeQuery');
+const { BIRD_SOUNDS } = require('../../utils/birdSounds');
+const birdAudio = require('../../utils/birdAudio');
 const { realBirdObservations } = require('../../utils/birdData');
 
 const RESIDENCY_TABS = ['全部', '留鸟', '冬候鸟', '夏候鸟', '旅鸟'];
@@ -25,6 +27,7 @@ Page({
   },
 
   onLoad() {
+    birdAudio.setStateListener((playing) => this.setData({ isSoundPlaying: playing }));
     const regionMap = buildSpeciesRegions();
     const classMap = { 留鸟: 'badge-resident', 冬候鸟: 'badge-winter', 夏候鸟: 'badge-summer', 旅鸟: 'badge-passage' };
     const birds = SIBIAO_BIRDS.map((bird) => {
@@ -98,13 +101,30 @@ Page({
     if (!name) return;
     const local = realBirdObservations.find((bird) => bird.species === name || bird.commonName === name);
     if (local) {
-      this.setData({ showDetail: true, currentBird: local });
+      this.openBirdDetail(local);
       if (local.hasDistinctPhoto === false || !local.imageUrl) {
         this.enrichImageFromBaike(name);
       }
       return;
     }
     this.loadBaikeDetail(name);
+  },
+
+  /** 打开鸟种详情：附加鸟鸣数据并复位播放状态 */
+  openBirdDetail(bird) {
+    this.setData({
+      showDetail: true,
+      currentBird: { ...bird, sound: BIRD_SOUNDS[bird.species] || null },
+      isSoundPlaying: false
+    });
+  },
+
+  /** 播放/停止当前详情鸟种的叫声 */
+  toggleBirdSound() {
+    const bird = this.data.currentBird;
+    if (!bird || !bird.sound || !bird.sound.url) return;
+    const playing = birdAudio.toggle(bird.species, bird.sound.url);
+    this.setData({ isSoundPlaying: playing });
   },
 
   loadBaikeDetail(name) {
@@ -120,8 +140,10 @@ Page({
         if (result && result.found) {
           this.setData({
             showDetail: true,
+            isSoundPlaying: false,
             currentBird: {
               species: name,
+              sound: BIRD_SOUNDS[name] || null,
               commonName: result.title || name,
               scientificName: result.scientificName || '',
               description: result.abstract || '',
@@ -171,7 +193,8 @@ Page({
   },
 
   closeDetail() {
-    this.setData({ showDetail: false, currentBird: {} });
+    birdAudio.stop();
+    this.setData({ showDetail: false, isSoundPlaying: false, currentBird: {} });
   },
 
   /**

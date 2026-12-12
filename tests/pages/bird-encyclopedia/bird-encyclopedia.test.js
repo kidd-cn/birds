@@ -160,3 +160,16 @@ it('点鹗：以别名「鱼鹰」查百科，展示名仍为鹗', () => {
   expect(page.data.currentBird.species).toBe('鹗');
   expect(page.data.currentBird.fromBaike).toBe(true);
 });
+
+it('大全页叫声：点画眉播放 Commons 链接，关闭停止', () => {
+  page.onLoad({});
+  page.onBirdTap({ currentTarget: { dataset: { name: '画眉' } } });
+  expect(page.data.currentBird.sound).toBeTruthy();
+  page.toggleBirdSound();
+  const audio = wx.createInnerAudioContext.mock.results[0].value;
+  expect(audio.src).toContain('upload.wikimedia.org');
+  expect(audio.play).toHaveBeenCalled();
+  expect(page.data.isSoundPlaying).toBe(true);
+  page.closeDetail();
+  expect(audio.stop).toHaveBeenCalled();
+});

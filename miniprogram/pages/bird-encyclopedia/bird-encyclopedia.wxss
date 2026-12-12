@@ -363,3 +363,38 @@
   color: var(--text-muted);
   margin: 0 0 10rpx;
 }
+
+/* 鸟鸣播放区 */
+.bird-sound-row {
+  margin: 10rpx 0 20rpx;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.bird-sound-btn {
+  display: inline-block;
+  background: var(--gradient-primary);
+  color: #fff;
+  border-radius: 50rpx;
+  padding: 12rpx 40rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: var(--shadow-button);
+}
+
+.bird-sound-btn::after {
+  border: none;
+}
+
+.bird-sound-btn:active {
+  opacity: 0.85;
+  transform: translateY(3rpx);
+}
+
+.bird-sound-credit {
+  display: block;
+  font-size: 20rpx;
+  color: var(--text-muted);
+  margin-top: 8rpx;
+}
