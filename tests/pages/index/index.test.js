@@ -350,3 +350,15 @@ it('云不可用：toast 需要网络且本地不写入', async () => {
     title: expect.stringContaining('需要网络') }));
   expect(wx.getStorageSync('myObservations') || []).toHaveLength(0);
 });
+
+it('保护区图层：开启设多边形并带声明，关闭清空', () => {
+  page.onLoad({});
+  page.onToggleEcoLayer();
+  expect(page.data.ecoLayerOn).toBe(true);
+  expect(page.data.ecoPolygons[0].points.length).toBeGreaterThanOrEqual(5);
+  const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/index/index.wxml'), 'utf8');
+  expect(wxml).toContain('示意边界，以官方公布为准');
+  page.onToggleEcoLayer();
+  expect(page.data.ecoLayerOn).toBe(false);
+  expect(page.data.ecoPolygons).toHaveLength(0);
+});

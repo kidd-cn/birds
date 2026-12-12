@@ -3,6 +3,17 @@ const { isCloudEnabled } = require('../../utils/config');
 const { findNearestSpot } = require('../../utils/geo');
 const { matchSeason } = require('../../utils/season');
 const { SHENZHEN_BIRDING_SPOTS } = require('../../utils/birdingSpots');
+
+// 内伶仃福田保护区沿岸近似示意区（非精确边界；spec 反目标：必须伴示意声明）
+const ECO_POLYGON_POINTS = [
+  { latitude: 22.478, longitude: 113.970 },
+  { latitude: 22.478, longitude: 114.000 },
+  { latitude: 22.495, longitude: 114.012 },
+  { latitude: 22.520, longitude: 114.008 },
+  { latitude: 22.533, longitude: 114.003 },
+  { latitude: 22.530, longitude: 113.978 },
+  { latitude: 22.505, longitude: 113.968 }
+];
 const { matchesSpot, findSpotByName } = require('../../utils/birdingSpots');
 const { realBirdObservations } = require('../../utils/birdData');
 const { DEFAULT_BIRD_IMAGE, normalizeBirdImageUrl } = require('../../utils/image-utils');
@@ -27,6 +38,8 @@ Page({
     obsQuickSpecies: [],
     myObsListOpen: false,
     myObservations: [],
+    ecoLayerOn: false,
+    ecoPolygons: [],
     mapIncludePoints: [],
     showDetail: false,
     currentBird: {},
@@ -365,6 +378,24 @@ Page({
     this.setData({
       myObsListOpen: !this.data.myObsListOpen,
       myObservations: wx.getStorageSync('myObservations') || []
+    });
+  },
+
+  /**
+   * 生态敏感区示意叠加：内伶仃福田保护区沿岸近似区（半透明绿）。
+   */
+  onToggleEcoLayer() {
+    const turningOn = !this.data.ecoLayerOn;
+    this.setData({
+      ecoLayerOn: turningOn,
+      ecoPolygons: turningOn
+        ? [{
+            points: ECO_POLYGON_POINTS,
+            strokeWidth: 2,
+            strokeColor: '#2e8b57aa',
+            fillColor: '#2e8b5722'
+          }]
+        : []
     });
   },
 

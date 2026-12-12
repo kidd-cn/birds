@@ -664,3 +664,49 @@ page {
   color: var(--text-muted);
   padding: 12rpx 0;
 }
+
+/* ===== 生态敏感区叠加（2026-12-12 扩展）===== */
+.eco-toggle {
+  position: fixed;
+  bottom: 50rpx;
+  right: 24rpx;
+  z-index: 998;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border-radius: 50rpx;
+  padding: 10rpx 26rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: var(--shadow-button-neutral);
+  display: flex;
+  align-items: center;
+}
+
+.eco-toggle::after {
+  border: none;
+}
+
+.eco-toggle.on {
+  background: var(--icon-bg);
+  color: #175635;
+  box-shadow: var(--shadow-button);
+}
+
+.eco-toggle:active {
+  opacity: 0.85;
+  transform: translateY(3rpx);
+}
+
+.eco-disclaimer {
+  position: fixed;
+  bottom: 170rpx;
+  right: 24rpx;
+  z-index: 998;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text-secondary);
+  font-size: 20rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 12rpx;
+  box-shadow: var(--shadow-card);
+}

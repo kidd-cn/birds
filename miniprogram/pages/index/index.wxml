@@ -27,8 +27,15 @@
     markers="{{markers}}"
     include-points="{{mapIncludePoints}}"
     bindmarkertap="onMarkerTap"
+    polygons="{{ecoPolygons}}"
     show-location="{{true}}"
   ></map>
+
+  <!-- 生态敏感区示意声明（图层开启时显示） -->
+  <text class="eco-disclaimer" wx:if="{{ecoLayerOn}}">生态敏感区示意边界，以官方公布为准</text>
+
+  <!-- 保护区图层开关 -->
+  <button class="eco-toggle {{ecoLayerOn ? 'on' : ''}}" bindtap="onToggleEcoLayer">🌿 生态敏感区</button>
 
   <!-- 公民科学：记录我的观察 -->
   <button class="obs-entry-btn" bindtap="onOpenObsForm">📝 记录我的观察</button>
