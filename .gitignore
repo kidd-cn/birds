@@ -28,3 +28,8 @@ miniprogram_npm/
 
 # Backup archives
 miniprogram.tar.gz
+
+# Personal / ephemeral (local only)
+docs/self-introduction-*.md
+preview-qr.png
+preview-qr.jpg
