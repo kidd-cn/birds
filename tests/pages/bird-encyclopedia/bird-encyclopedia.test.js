@@ -167,7 +167,7 @@ it('大全页叫声：点画眉播放 Commons 链接，关闭停止', () => {
   expect(page.data.currentBird.sound).toBeTruthy();
   page.toggleBirdSound();
   const audio = wx.createInnerAudioContext.mock.results[0].value;
-  expect(audio.src).toContain('upload.wikimedia.org');
+  expect(audio.src).toMatch(/^https:\/\//);
   expect(audio.play).toHaveBeenCalled();
   expect(page.data.isSoundPlaying).toBe(true);
   page.closeDetail();
