@@ -71,6 +71,15 @@ describe('getBirdEncyclopedia _normalizeBaikePayload', () => {
     expect(normalize(undefined)).toBe('');
   });
 
+  test('imageUrl 缩放规则：x-bce-process 非最后一个查询参数时并入链尾而非尾追 URL', () => {
+    const normalize = (image) =>
+      _normalizeBaikePayload({ id: 1, title: 'x', abstract: 'y', image }, 'x').imageUrl;
+
+    // resize 必须插在 x-bce-process 链尾之后、后续参数之前（尾追会把 /resize 拼进别的参数值）
+    expect(normalize('https://bkimg.cdn.bcebos.com/pic/abc?x-bce-process=image/format,f_auto&sig=x'))
+      .toBe('https://bkimg.cdn.bcebos.com/pic/abc?x-bce-process=image/format,f_auto/resize,w_480&sig=x');
+  });
+
   test('title/abstract 富文本残留剥标签 + trim（弹层不得出现标签串）', () => {
     const result = _normalizeBaikePayload(
       { id: 9, title: '<b>八声杜鹃</b>', abstract: ' 简介文本<br/>第二行 ', image: '' },

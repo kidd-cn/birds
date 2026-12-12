@@ -50,7 +50,11 @@ function withImageResize(imageUrl) {
     if (processValue.indexOf(IMAGE_RESIZE_OP) !== -1) {
       return imageUrl;
     }
-    return `${imageUrl}/resize,w_480`;
+    // x-bce-process 非最后一个查询参数时不能尾追 URL（resize 会拼进别的参数值），插到链尾之后
+    if (chainEnd === -1) {
+      return `${imageUrl}/resize,w_480`;
+    }
+    return `${imageUrl.slice(0, chainEnd)}/resize,w_480${imageUrl.slice(chainEnd)}`;
   }
   if (imageUrl.indexOf("?") === -1) {
     return `${imageUrl}?${BOS_RESIZE_CHAIN}`;
@@ -107,6 +111,8 @@ function fetchJson(url) {
         reject(new Error(`HTTP 状态码异常: ${res.statusCode}`));
         return;
       }
+      // 响应流中途出错（如连接被重置）→ reject，避免 unhandled 'error' 事件；settle 后多余 reject 被忽略
+      res.on("error", reject);
       let body = "";
       res.setEncoding("utf8");
       res.on("data", (chunk) => { body += chunk; });

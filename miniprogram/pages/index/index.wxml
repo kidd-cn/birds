@@ -48,8 +48,8 @@
       <view class="bird-scientific-name">{{currentBird.scientificName}}</view>
       <view class="bird-description">{{currentBird.description}}</view>
 
-      <!-- 附加信息 -->
-      <view class="bird-additional-info">
+      <!-- 附加信息（观察记录元数据；百科词条无这些字段，弹层时整块隐藏避免空标签行） -->
+      <view class="bird-additional-info" wx:if="{{!currentBird.fromBaike}}">
         <view class="info-item">
           <text class="info-label">观察地点：</text>
           <text class="info-value">{{currentBird.locationName}}</text>

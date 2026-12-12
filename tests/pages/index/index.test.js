@@ -219,4 +219,6 @@ it('百科来源标注行：文案、复制处理函数与 fromBaike 条件渲�
   expect(wxml).toContain('内容来自百度百科 · 点按复制原文链接');
   expect(wxml).toContain('bindtap="copyBaikeSource"');
   expect(wxml).toContain('wx:if="{{currentBird.fromBaike}}"');
+  // 记录元信息块对百科弹层整体隐藏（词条无观察地点/季节/时间/观察者等字段，避免空标签行）
+  expect(wxml).toContain('wx:if="{{!currentBird.fromBaike}}"');
 });
