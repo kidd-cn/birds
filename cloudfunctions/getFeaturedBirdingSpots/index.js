@@ -13,7 +13,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "深圳湾公园",
     aliases: [],
-    coordinates: { latitude: 22.490000, longitude: 113.940000 },
+    coordinates: { latitude: 22.496000, longitude: 113.953000 },
     radius: 1.5, // 1.5km范围
     habitat: "滨海湿地",
     special_species: ["黑脸琵鹭", "大白鹭", "反嘴鹬", "红嘴鸥"]
@@ -21,7 +21,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "福田红树林生态公园",
     aliases: [],
-    coordinates: { latitude: 22.483333, longitude: 113.950000 },
+    coordinates: { latitude: 22.518500, longitude: 114.003000 },
     radius: 1.2, // 1.2km范围
     habitat: "红树林湿地",
     special_species: ["黑脸琵鹭", "白肩雕", "黄胸鹀", "苍鹭"]
@@ -29,7 +29,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "华侨城国家湿地公园",
     aliases: ["华侨城湿地公园"],
-    coordinates: { latitude: 22.478000, longitude: 113.935000 },
+    coordinates: { latitude: 22.527000, longitude: 113.983000 },
     radius: 1.0, // 1km范围
     habitat: "淡水湿地",
     special_species: ["黑脸琵鹭", "苍鹭", "各种鸻鹬类", "鸬鹚"]
@@ -37,7 +37,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "内伶仃福田国家级自然保护区",
     aliases: ["福田红树林自然保护区", "内伶仃福田自然保护区"],
-    coordinates: { latitude: 22.483000, longitude: 113.945000 },
+    coordinates: { latitude: 22.525000, longitude: 114.005000 },
     radius: 2.0, // 2km范围
     habitat: "红树林生态系统",
     special_species: ["赤腹鹰", "各种猛禽", "迁徙鸟类", "蛇雕"]
@@ -45,7 +45,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "仙湖植物园",
     aliases: [],
-    coordinates: { latitude: 22.546000, longitude: 114.135000 },
+    coordinates: { latitude: 22.586000, longitude: 114.175000 },
     radius: 1.8, // 1.8km范围
     habitat: "山林湿地",
     special_species: ["夜鹭", "赤红山椒鸟", "朱背啄花鸟", "叉尾太阳鸟"]
