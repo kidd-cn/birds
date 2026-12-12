@@ -514,8 +514,8 @@ page {
 
 .eco-disclaimer {
   position: fixed;
-  bottom: 170rpx;
-  right: 24rpx;
+  bottom: 50rpx;
+  left: 24rpx;
   z-index: 998;
   background: rgba(255, 255, 255, 0.92);
   color: var(--text-secondary);
@@ -528,8 +528,8 @@ page {
 /* ===== 地图下拉菜单（2026-12-12 扩展二轮：收口三个独立按钮）===== */
 .map-menu-btn {
   position: absolute;
-  top: 40rpx;
-  left: 40rpx;
+  bottom: 50rpx;
+  right: 24rpx;
   z-index: 999;
   background: var(--gradient-primary);
   color: #fff;
@@ -555,14 +555,14 @@ page {
 
 .map-menu {
   position: absolute;
-  top: 130rpx;
-  left: 24rpx;
+  bottom: 130rpx;
+  right: 24rpx;
   z-index: 999;
   background: var(--bg-card);
   border-radius: var(--radius-card);
-  padding: 10rpx 0;
+  padding: 6rpx 0;
   box-shadow: 0 10rpx 28rpx rgba(23, 86, 53, 0.25);
-  width: 360rpx;
+  width: 340rpx;
   overflow: hidden;
 }
 
@@ -570,8 +570,8 @@ page {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 22rpx 28rpx;
-  font-size: 26rpx;
+  padding: 14rpx 22rpx;
+  font-size: 24rpx;
   color: var(--text-primary);
   border-bottom: 1rpx solid var(--border-light);
 }
