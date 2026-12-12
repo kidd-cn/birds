@@ -58,6 +58,24 @@ it('深圳湾公园 special_species 为扩充后的精选名录（≥10 种且�
   }
 });
 
+it('福田生态公园与内伶仃保护区的 special_species 为扩充后的精选名录（≥10 种且含各自代表鸟种）', () => {
+  const ft = spots.SHENZHEN_BIRDING_SPOTS.find(s => s.name === '福田红树林生态公园');
+  expect(ft.special_species.length).toBeGreaterThanOrEqual(10);
+  for (const name of ['黑脸琵鹭', '黄胸鹀', '白肩雕', '反嘴鹬']) {
+    expect(ft.special_species).toContain(name);
+  }
+  const ocz = spots.SHENZHEN_BIRDING_SPOTS.find(s => s.name === '华侨城国家湿地公园');
+  expect(ocz.special_species.length).toBeGreaterThanOrEqual(10);
+  for (const name of ['黑脸琵鹭', '凤头潜鸭', '蓝翡翠', '凤头䴙䴘']) {
+    expect(ocz.special_species).toContain(name);
+  }
+  const nld = spots.SHENZHEN_BIRDING_SPOTS.find(s => s.name === '内伶仃福田国家级自然保护区');
+  expect(nld.special_species.length).toBeGreaterThanOrEqual(10);
+  for (const name of ['黑脸琵鹭', '黑嘴鸥', '卷羽鹈鹕', '东方白鹳', '赤腹鹰']) {
+    expect(nld.special_species).toContain(name);
+  }
+});
+
 it('getAllSpots 返回副本，修改不影响源数据', () => {
   spots.getAllSpots()[0].name = '被改掉的名称';
   expect(spots.SHENZHEN_BIRDING_SPOTS[0].name).toBe('深圳湾公园');

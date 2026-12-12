@@ -24,7 +24,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     coordinates: { latitude: 22.518500, longitude: 114.003000 },
     radius: 1.2, // 1.2km范围
     habitat: "红树林湿地",
-    special_species: ["黑脸琵鹭", "白肩雕", "黄胸鹀", "苍鹭"]
+    special_species: ["黑脸琵鹭", "黄胸鹀", "白肩雕", "反嘴鹬", "弯嘴滨鹬", "黑尾塍鹬", "黑翅长脚鹬", "红嘴鸥", "普通鸬鹚", "大白鹭", "小白鹭", "苍鹭"]
   },
   {
     name: "华侨城国家湿地公园",
@@ -32,7 +32,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     coordinates: { latitude: 22.527000, longitude: 113.983000 },
     radius: 1.0, // 1km范围
     habitat: "淡水湿地",
-    special_species: ["黑脸琵鹭", "苍鹭", "各种鸻鹬类", "鸬鹚"]
+    special_species: ["黑脸琵鹭", "苍鹭", "普通鸬鹚", "凤头潜鸭", "针尾鸭", "绿翅鸭", "琵嘴鸭", "红嘴鸥", "反嘴鹬", "凤头䴙䴘", "蓝翡翠", "黑翅长脚鹬"]
   },
   {
     name: "内伶仃福田国家级自然保护区",
@@ -40,7 +40,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     coordinates: { latitude: 22.525000, longitude: 114.005000 },
     radius: 2.0, // 2km范围
     habitat: "红树林生态系统",
-    special_species: ["赤腹鹰", "各种猛禽", "迁徙鸟类", "蛇雕"]
+    special_species: ["黑脸琵鹭", "黑嘴鸥", "卷羽鹈鹕", "白肩雕", "东方白鹳", "普通鸬鹚", "反嘴鹬", "黑翅长脚鹬", "红嘴鸥", "绿翅鸭", "赤腹鹰", "蛇雕"]
   },
   {
     name: "仙湖植物园",

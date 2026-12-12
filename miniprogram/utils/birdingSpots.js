@@ -53,7 +53,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     hotspots: '红雨湖生态浮岛',
     observationTips: '携带望远镜，保持安静，不投喂鸟类。',
     rating: 5,
-    special_species: ['黑脸琵鹭', '白肩雕', '黄胸鹀', '苍鹭'],
+    special_species: ['黑脸琵鹭', '黄胸鹀', '白肩雕', '反嘴鹬', '弯嘴滨鹬', '黑尾塍鹬', '黑翅长脚鹬', '红嘴鸥', '普通鸬鹚', '大白鹭', '小白鹭', '苍鹭'],
     ecology: {
       habitat: '红树林湿地',
       vegetation: '红树林',
@@ -78,7 +78,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     hotspots: '湿地生境维护区、生态浮岛周边、公园内多处观鸟点',
     observationTips: '必须提前预约入园，准时到达。园内保持安静，不大声喧哗。不投喂鸟类，不离开指定路径，注意保护自然环境。观察水鸟时建议携带望远镜。',
     rating: 5,
-    special_species: ['黑脸琵鹭', '苍鹭', '各种鸻鹬类', '鸬鹚'],
+    special_species: ['黑脸琵鹭', '苍鹭', '普通鸬鹚', '凤头潜鸭', '针尾鸭', '绿翅鸭', '琵嘴鸭', '红嘴鸥', '反嘴鹬', '凤头䴙䴘', '蓝翡翠', '黑翅长脚鹬'],
     ecology: {
       habitat: '城市滨海红树林湿地生态系统',
       vegetation: '原生红树林群落、多样化生态植被',
@@ -103,7 +103,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     hotspots: '红树林海滨生态公园南侧、深圳湾地铁站南侧滩涂、沙河入海口滩涂',
     observationTips: '鸟类活动最频繁的时间是日出后2小时和日落前2小时。观察黑脸琵鹭时请保持距离，避免干扰。注意查看当日潮汐预报，选择合适时间前往。严禁捕捉、干扰野生鸟类。',
     rating: 5,
-    special_species: ['赤腹鹰', '各种猛禽', '迁徙鸟类', '蛇雕'],
+    special_species: ['黑脸琵鹭', '黑嘴鸥', '卷羽鹈鹕', '白肩雕', '东方白鹳', '普通鸬鹚', '反嘴鹬', '黑翅长脚鹬', '红嘴鸥', '绿翅鸭', '赤腹鹰', '蛇雕'],
     ecology: {
       habitat: '国家级红树林湿地生态系统',
       vegetation: '完整红树林群落，近海与海岸湿地植被',
