@@ -46,3 +46,12 @@ it('具体山体/大型公园/水库按生境归类匹配', () => {
   const szReservoir = filterBirds(birds, { region: '深圳水库' });
   expect(szReservoir.some(b => b.name === '小䴙䴘')).toBe(true);
 });
+
+it('山体分组含深圳前十座山（按海拔序）', () => {
+  const { PLACE_GROUPS } = require('../../miniprogram/utils/birdEncyclopedia');
+  const mountain = PLACE_GROUPS.find(g => g.label === '山体');
+  expect(mountain.places).toEqual([
+    '梧桐山', '七娘山', '梅沙尖', '排牙山', '田头山',
+    '马峦山', '羊台山', '塘朗山', '银湖山', '凤凰山'
+  ]);
+});
