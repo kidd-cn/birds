@@ -13,13 +13,11 @@ it('onLoad 装载全量并按区域文本展开', () => {
   expect(page.data.filtered.length).toBeGreaterThanOrEqual(100);
   expect(page.data.count).toBe(page.data.filtered.length);
   expect(page.data.filtered[0].regionText).toBeTruthy();
-  expect(page.data.regionChips[0]).toBe('全部');
-  expect(page.data.regionChips).toContain('深圳湾公园');
-  expect(page.data.regionChips).toContain('山地林区');
-  expect(page.data.regionChips).toContain('水库湖泊');
-  expect(page.data.regionChips).toContain('城市公园绿地');
-  expect(page.data.regionChips).toContain('梧桐山');
-  expect(page.data.regionChips).toContain('莲花山公园');
+  const allRegions = [].concat(...page.data.regionGroups.map(g => g.items));
+  expect(allRegions).toContain('深圳湾公园');
+  expect(allRegions).toContain('山地林区');
+  expect(allRegions).toContain('梧桐山');
+  expect(allRegions).toContain('莲花山公园');
 });
 
 it('下拉列表：先类型后区域，开合互斥，点选即应用', () => {
@@ -38,25 +36,39 @@ it('下拉列表：先类型后区域，开合互斥，点选即应用', () => {
   expect(page.data.residencyPickerOpen).toBe(false);
 });
 
-it('双维筛选联动：冬候鸟×仙湖植物园 只剩冬候鸟且区域含仙湖', () => {
+it('双维筛选联动：冬候鸟×深圳湾 非空且全匹配', () => {
   page.onLoad({});
-  page.onPickRegion({ currentTarget: { dataset: { region: '仙湖植物园' } } });
+  page.onPickRegion({ currentTarget: { dataset: { region: '深圳湾公园' } } });
   page.onPickResidency({ currentTarget: { dataset: { residency: '冬候鸟' } } });
-  page.applyFilter();
-  expect(page.data.filtered.every(b => b.residency === '冬候鸟' && b.regions.includes('仙湖植物园'))).toBe(true);
-  expect(page.data.count).toBe(page.data.filtered.length);
+  expect(page.data.count).toBeGreaterThan(0);   // 钉住非空，防 every 在空数组上空转
+  expect(page.data.filtered.every(b => b.residency === '冬候鸟' && b.regions.includes('深圳湾公园'))).toBe(true);
 });
 
-it('筛选空态与复位', () => {
+it('筛选空态：夏候鸟×深圳湾为空并出提示，复位恢复全量', () => {
   page.onLoad({});
-  page.onPickRegion({ currentTarget: { dataset: { region: '全市公园绿地' } } });
+  page.onPickRegion({ currentTarget: { dataset: { region: '深圳湾公园' } } });
   page.onPickResidency({ currentTarget: { dataset: { residency: '夏候鸟' } } });
-  page.applyFilter();
-  expect(page.data.count).toBeGreaterThanOrEqual(0);
+  expect(page.data.count).toBe(0);   // 深圳湾无夏候鸟记录
+  const fs = require('fs'), path = require('path');
+  const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/bird-encyclopedia/bird-encyclopedia.wxml'), 'utf8');
+  expect(wxml).toContain('该筛选组合下暂无鸟种');
   page.onPickRegion({ currentTarget: { dataset: { region: '全部' } } });
   page.onPickResidency({ currentTarget: { dataset: { residency: '全部' } } });
-  page.applyFilter();
   expect(page.data.count).toBe(page.data.birds.length);
+});
+
+it('区域分组结构：观鸟点6/山体12/大型公园11/水库4/生境5', () => {
+  page.onLoad({});
+  expect(page.data.regionGroups.map(g => g.label)).toEqual(['观鸟点', '山体', '大型公园', '水库', '生境类型']);
+  expect(page.data.regionGroups.map(g => g.items.length)).toEqual([6, 12, 11, 4, 5]);
+});
+
+it('区域摘要：无观鸟点记录的种按生境展示（不再误标全市公园绿地）', () => {
+  page.onLoad({});
+  const pick = (n) => page.data.birds.find(b => b.name === n);
+  expect(pick('黑腹滨鹬').regionText).toContain('湿地海岸');   // 沿海鸻鹬
+  expect(pick('灰树鹊').regionText).toContain('山地林区');     // 山鸟
+  expect(pick('黑脸琵鹭').regionText).toContain('深圳湾公园'); // 有观鸟点记录仍显示点名
 });
 
 it('本地命中：点鸟种直接出现记录详情', () => {
@@ -92,4 +104,18 @@ it('下拉选项区可滚动（限高 + 内部滚动）', () => {
   const block = wxss.match(/\.picker-options\s*\{([^}]*)\}/)[1];
   expect(block).toContain('max-height');
   expect(block).toContain('overflow-y: auto');
+});
+
+it('弹层与地图页同款：限高可滚动 + 图片预览与错误回退', () => {
+  const fs = require('fs'), path = require('path');
+  const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/bird-encyclopedia/bird-encyclopedia.wxml'), 'utf8');
+  const wxss = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/bird-encyclopedia/bird-encyclopedia.wxss'), 'utf8');
+  expect(wxml).toContain('previewBirdImage');
+  expect(wxml).toContain('onImageError');
+  const modal = wxss.match(/\.bird-detail-modal\s*\{([^}]*)\}/)[1];
+  expect(modal).toContain('max-height: 85vh');
+  expect(modal).toContain('overflow-y: auto');
+  expect(modal).toContain('box-sizing: border-box');
+  const desc = wxss.match(/\.bird-description\s*\{([^}]*)\}/)[1];
+  expect(desc).toContain('overflow-y: auto');
 });

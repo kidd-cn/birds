@@ -53,7 +53,9 @@
       <text></text>
     </view>
 
-    <image class="bird-image" src="{{currentBird.imageUrl || '/images/default-bird.jpg'}}" mode="aspectFit"></image>
+    <view class="bird-image-container" bindtap="previewBirdImage">
+      <image class="bird-image" src="{{currentBird.imageUrl || '/images/default-bird.jpg'}}" mode="aspectFit" binderror="onImageError"></image>
+    </view>
 
     <view class="bird-info">
       <view class="bird-name">{{currentBird.species}}</view>
@@ -86,5 +88,11 @@
     </view>
 
     <view class="baike-source-row" wx:if="{{currentBird.fromBaike}}" bindtap="copyBaikeSource">内容来自百度百科 · 点按复制原文链接</view>
+  </view>
+
+  <!-- 本地图片全屏预览弹层 -->
+  <view class="image-preview-overlay" wx:if="{{showImagePreview}}" bindtap="closeImagePreview">
+    <image class="image-preview-full" src="{{currentBird.imageUrl || '/images/default-bird.jpg'}}" mode="aspectFit"></image>
+    <text class="image-preview-caption">{{currentBird.commonName || currentBird.species}} · 点击关闭</text>
   </view>
 </view>

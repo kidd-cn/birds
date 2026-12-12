@@ -65,3 +65,11 @@ it('生境归属锚点：每区必有代表种，且无跨区错配', () => {
   expect(has('黑嘴鸥', '红树林')).toBe(true);
   expect(has('树麻雀', '红树林')).toBe(false);
 });
+
+it('居留型终审修正：池鹭留鸟，林鹬/红颈滨鹬/翘嘴鹬冬候鸟', () => {
+  const pick = (n) => SIBIAO_BIRDS.find(b => b.name === n).residency;
+  expect(pick('池鹭')).toBe('留鸟');       // 深圳全年留居
+  expect(pick('林鹬')).toBe('冬候鸟');     // 深圳湾稳定越冬
+  expect(pick('红颈滨鹬')).toBe('冬候鸟');
+  expect(pick('翘嘴鹬')).toBe('冬候鸟');
+});

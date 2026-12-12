@@ -123,41 +123,6 @@
   padding: 80rpx 0;
 }
 
-/* ===== 详情弹层页面级样式（app.wxss 有骨架，以下为 index 同款详情块） ===== */
-.bird-additional-info {
-  margin-top: 20rpx;
-  padding-top: 20rpx;
-  border-top: 1rpx solid var(--border-light);
-  flex-shrink: 0;
-}
-
-.info-item {
-  display: flex;
-  margin: 10rpx 0;
-  font-size: 24rpx;
-}
-
-.info-label {
-  color: var(--text-secondary);
-  min-width: 160rpx;
-}
-
-.info-value {
-  color: var(--text-primary);
-  flex: 1;
-  word-wrap: break-word;
-}
-
-.baike-source-row {
-  margin-top: 16rpx;
-  padding-top: 16rpx;
-  border-top: 1rpx solid var(--border-light);
-  font-size: 22rpx;
-  color: var(--text-secondary);
-  text-align: center;
-  flex-shrink: 0;
-}
-
 /* ===== 双下拉筛选（2026-12-12 用户反馈）===== */
 .dropdown-row {
   display: flex;
@@ -211,4 +176,160 @@
   font-size: 20rpx;
   color: var(--text-muted);
   padding: 12rpx 32rpx 4rpx;
+}
+
+/* ===== 详情弹层：与地图页弹层同款版式（自 index.wxss 复制，页面作用域覆盖全局骨架） ===== */
+.bird-image-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20rpx 0;
+}
+
+.bird-image-container:active {
+  opacity: 0.8;
+}
+
+.bird-image {
+  width: 100%;
+  max-height: 50vh;
+  min-height: 200rpx;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+  border-radius: 10rpx;
+}
+
+.image-preview-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.92);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-preview-full {
+  width: 100%;
+  height: 80vh;
+}
+
+.image-preview-caption {
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  color: #ffffff;
+  text-align: center;
+}
+
+.bird-detail-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-height: 85vh;
+  background: var(--bg-card);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  padding: 40rpx 30rpx calc(30rpx + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  z-index: 1000;
+  box-sizing: border-box;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.bird-detail-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.bird-detail-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.bird-detail-close {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 40rpx;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  padding: 10rpx;
+}
+
+.bird-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin: 20rpx 0;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.bird-scientific-name {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin: 10rpx 0;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.bird-description {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin: 20rpx 0;
+  text-align: justify;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.bird-additional-info {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.info-item {
+  display: flex;
+  margin: 10rpx 0;
+  font-size: 24rpx;
+}
+
+.info-label {
+  color: var(--text-secondary);
+  min-width: 160rpx;
+}
+
+.info-value {
+  color: var(--text-primary);
+  flex: 1;
+  word-wrap: break-word;
+}
+
+.baike-source-row {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--border-light);
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  text-align: center;
+  flex-shrink: 0;
 }

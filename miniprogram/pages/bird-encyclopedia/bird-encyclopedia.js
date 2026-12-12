@@ -4,6 +4,7 @@ const { SHENZHEN_BIRDING_SPOTS } = require('../../utils/birdingSpots');
 const { buildSpeciesRegions, regionsOf, filterBirds, HABITATS, PLACE_GROUPS } = require('../../utils/birdEncyclopedia');
 const { isCloudEnabled } = require('../../utils/config');
 const { realBirdObservations } = require('../../utils/birdData');
+const { DEFAULT_BIRD_IMAGE } = require('../../utils/image-utils');
 
 const RESIDENCY_TABS = ['全部', '留鸟', '冬候鸟', '夏候鸟', '旅鸟'];
 
@@ -11,8 +12,8 @@ Page({
   data: {
     residencyTabs: RESIDENCY_TABS,
     residencyFilter: '全部',
-    regionChips: ['全部'],
     regionGroups: [],
+    showImagePreview: false,
     regionFilter: '全部',
     residencyPickerOpen: false,
     regionPickerOpen: false,
@@ -28,7 +29,17 @@ Page({
     const classMap = { 留鸟: 'badge-resident', 冬候鸟: 'badge-winter', 夏候鸟: 'badge-summer', 旅鸟: 'badge-passage' };
     const birds = SIBIAO_BIRDS.map((bird) => {
       const regions = regionsOf(bird.name, regionMap);
-      return { ...bird, regions, regionText: regions.join(' · '), residencyClass: classMap[bird.residency] || '' };
+      // 区域摘要：有观鸟点记录显示点名；无记录的种按生境标签展示
+      // （不把「全市公园绿地」当兜底摘要——那会与 habitats 自相矛盾）
+      const displayRegions = regionMap[bird.name] && regionMap[bird.name].length
+        ? regionMap[bird.name]
+        : bird.habitats;
+      return {
+        ...bird,
+        regions,
+        regionText: displayRegions.join(' · '),
+        residencyClass: classMap[bird.residency] || ''
+      };
     });
     // 区域下拉分组：观鸟点 / 山体 / 大型公园 / 水库 / 生境类型
     const regionGroups = [
@@ -36,8 +47,7 @@ Page({
     ]
       .concat(PLACE_GROUPS.map((g) => ({ label: g.label, items: g.places })))
       .concat([{ label: '生境类型', items: HABITATS }]);
-    const regionChips = ['全部'].concat(...regionGroups.map((g) => g.items));
-    this.setData({ birds, filtered: birds, count: birds.length, regionChips, regionGroups });
+    this.setData({ birds, filtered: birds, count: birds.length, regionGroups });
   },
 
   /** 下拉选择器：先类型后区域，开合互斥（选类型时收区域，反之亦然） */
@@ -139,6 +149,32 @@ Page({
 
   closeDetail() {
     this.setData({ showDetail: false, currentBird: {} });
+  },
+
+  /**
+   * 预览鸟类图片：外链走 wx.previewImage，本地包内路径用内置全屏弹层
+   * （与地图页弹层同款行为）
+   */
+  previewBirdImage() {
+    const bird = this.data.currentBird;
+    if (!bird || !bird.imageUrl) return;
+    if (/^https?:\/\//i.test(bird.imageUrl)) {
+      wx.previewImage({ urls: [bird.imageUrl], current: bird.imageUrl });
+      return;
+    }
+    this.setData({ showImagePreview: true });
+  },
+
+  closeImagePreview() {
+    this.setData({ showImagePreview: false });
+  },
+
+  /** 图片加载失败回退默认图（仅回退一次，防死循环） */
+  onImageError() {
+    const bird = this.data.currentBird;
+    if (bird && bird.imageUrl && bird.imageUrl !== DEFAULT_BIRD_IMAGE) {
+      this.setData({ 'currentBird.imageUrl': DEFAULT_BIRD_IMAGE });
+    }
   },
 
   /** 百科来源行：复制原文链接 */
