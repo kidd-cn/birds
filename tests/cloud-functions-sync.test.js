@@ -24,6 +24,19 @@ describe('云函数与本地观鸟点事实源同步', () => {
     });
   });
 
+  test('initBirdDatabase 播种数据与本地 realBirdObservations 完全一致且全部 verified', () => {
+    const local = loadModule('miniprogram/utils/birdData').realBirdObservations;
+    const src = fs.readFileSync(CF('initBirdDatabase'), 'utf8');
+    const start = src.indexOf('const SEED_OBSERVATIONS');
+    expect(start).toBeGreaterThan(-1);
+    const seed = new Function(`return ${src.slice(src.indexOf('[', start), src.indexOf('];', start) + 1)};`)();
+    // 本地记录的 id / hasDistinctPhoto 是本地展示层字段，不入集合；
+    // 云端播种额外带 verified + region
+    expect(seed).toEqual(local.map(({ id, hasDistinctPhoto, ...rest }) => ({
+      ...rest, verified: true, region: '深圳'
+    })));
+  });
+
   test('cloudfunctions 内无失效外链域名', () => {
     let hits = 0;
     fs.readdirSync(path.join(REPO_ROOT, 'cloudfunctions')).forEach(dir => {
