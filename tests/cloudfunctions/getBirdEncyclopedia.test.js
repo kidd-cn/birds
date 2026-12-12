@@ -95,6 +95,12 @@ describe('getBirdEncyclopedia _normalizeBaikePayload', () => {
     expect(_normalizeBaikePayload({ id: 0, title: 'x', abstract: 'y' }, 'x')).toEqual({ found: false });
   });
 
+  test('汉字词条（desc=汉语文字）→ { found: false }（鹗=拼音/部首词条，不是鸟类词条）', () => {
+    const hanzi = { id: 27609, title: '鹗', desc: '汉语文字',
+      card: [{ key: 'm99_pinyin', name: '拼音', value: ['è'] }] };
+    expect(_normalizeBaikePayload(hanzi, '鹗')).toEqual({ found: false });
+  });
+
   test('null / 抛错输入 / 非对象 → { found: false } 且不抛异常', () => {
     expect(_normalizeBaikePayload(null, '黑脸琵鹭')).toEqual({ found: false });
     expect(_normalizeBaikePayload(undefined, '黑脸琵鹭')).toEqual({ found: false });

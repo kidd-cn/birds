@@ -1,5 +1,6 @@
 // pages/index/index.js
 const { isCloudEnabled } = require('../../utils/config');
+const { toBaikeQuery } = require('../../utils/baikeQuery');
 const { findNearestSpot } = require('../../utils/geo');
 const { matchSeason } = require('../../utils/season');
 const { SHENZHEN_BIRDING_SPOTS } = require('../../utils/birdingSpots');
@@ -740,7 +741,7 @@ Page({
     if (isCloudEnabled() && wx.cloud && wx.cloud.callFunction) {
       wx.cloud.callFunction({
         name: 'getBirdEncyclopedia',
-        data: { name: pendingSpecies },
+        data: { name: toBaikeQuery(pendingSpecies) },
         success: (res) => {
           const result = res && res.result;
           if (result && result.found) {
@@ -808,7 +809,7 @@ Page({
    */
   fallbackClipboard(name) {
     wx.setClipboardData({
-      data: `https://baike.baidu.com/item/${encodeURIComponent(name)}`,
+      data: `https://baike.baidu.com/item/${encodeURIComponent(toBaikeQuery(name))}`,
       success: () => wx.showToast({
         title: '已复制百科链接，请在浏览器打开',
         icon: 'none'

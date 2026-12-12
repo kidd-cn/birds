@@ -3,6 +3,7 @@ const { SIBIAO_BIRDS } = require('../../utils/shenzhenBirds');
 const { SHENZHEN_BIRDING_SPOTS } = require('../../utils/birdingSpots');
 const { buildSpeciesRegions, regionsOf, filterBirds, HABITATS, PLACE_GROUPS } = require('../../utils/birdEncyclopedia');
 const { isCloudEnabled } = require('../../utils/config');
+const { toBaikeQuery } = require('../../utils/baikeQuery');
 const { realBirdObservations } = require('../../utils/birdData');
 
 const RESIDENCY_TABS = ['全部', '留鸟', '冬候鸟', '夏候鸟', '旅鸟'];
@@ -113,7 +114,7 @@ Page({
     }
     wx.cloud.callFunction({
       name: 'getBirdEncyclopedia',
-      data: { name },
+      data: { name: toBaikeQuery(name) },
       success: (res) => {
         const result = res && res.result;
         if (result && result.found) {
@@ -148,7 +149,7 @@ Page({
     if (!(isCloudEnabled() && wx.cloud && wx.cloud.callFunction)) return;
     wx.cloud.callFunction({
       name: 'getBirdEncyclopedia',
-      data: { name },
+      data: { name: toBaikeQuery(name) },
       success: (res) => {
         const result = res && res.result;
         const bird = this.data.currentBird;
@@ -165,7 +166,7 @@ Page({
 
   /** 百科降级兜底：复制词条链接 */
   fallbackClipboard(name) {
-    wx.setClipboardData({ data: `https://baike.baidu.com/item/${encodeURIComponent(name)}` });
+    wx.setClipboardData({ data: `https://baike.baidu.com/item/${encodeURIComponent(toBaikeQuery(name))}` });
     wx.showToast({ title: '已复制百科链接', icon: 'none' });
   },
 

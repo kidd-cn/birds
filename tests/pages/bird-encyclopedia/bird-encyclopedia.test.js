@@ -143,3 +143,20 @@ it('大全页本地记录无实拍图：从百科补图片并标注来源', () =
   expect(page.data.currentBird.imageUrl).toBe('https://example.com/huamei.jpg');
   expect(page.data.currentBird.imageFromBaike).toBe(true);
 });
+
+it('点鹗：以别名「鱼鹰」查百科，展示名仍为鹗', () => {
+  config.CONFIG.cloudEnabled = true; config.CONFIG.cloudEnvId = 'env-1';
+  wx.cloud.callFunction.mockImplementation((opts) => {
+    if (opts && opts.name === 'getBirdEncyclopedia' && opts.success) {
+      opts.success({ result: { found: true, title: '鹗', abstract: '鹗是猛禽。',
+        imageUrl: 'https://example.com/osprey.jpg', scientificName: 'Pandion haliaetus',
+        sourceUrl: 'https://baike.baidu.com/item/x' } });
+    }
+  });
+  page.onLoad({});
+  page.onBirdTap({ currentTarget: { dataset: { name: '鹗' } } });
+  expect(wx.cloud.callFunction).toHaveBeenCalledWith(expect.objectContaining({
+    name: 'getBirdEncyclopedia', data: { name: '鱼鹰' } }));
+  expect(page.data.currentBird.species).toBe('鹗');
+  expect(page.data.currentBird.fromBaike).toBe(true);
+});

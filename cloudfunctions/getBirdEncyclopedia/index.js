@@ -73,6 +73,11 @@ function _normalizeBaikePayload(raw, name) {
     if (typeof raw.id !== "number" || raw.id <= 0) {
       return { found: false };
     }
+    // 汉字词条（如「鹗」首命中为拼音/部首解释，desc=汉语文字）：视为未命中，
+    // 由客户端别名（鹗→鱼鹰）重查或走降级，绝不能把字典条目当鸟种介绍
+    if (raw.desc === "汉语文字") {
+      return { found: false };
+    }
 
     const title = stripHtml(raw.title || "");
     const abstract = stripHtml(raw.abstract || "");
