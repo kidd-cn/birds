@@ -15,9 +15,9 @@ it('加载统一的 6 个观鸟点，且每个点的详情都匹配到至少 1 �
 it('选中东湖公园后点前往地图，写入 selectedSpot 并 redirectTo 地图页', () => {
   page.selectSpot({ currentTarget: { dataset: { index: 5 } } });
   page.goToMap();
-  expect(wx.__storage.get('selectedSpot')).toEqual({ name: '东湖公园', coordinates: { latitude: 22.539, longitude: 114.103 } });
+  expect(wx.__storage.get('selectedSpot')).toEqual({ name: '东湖公园', coordinates: { latitude: 22.559, longitude: 114.148 } });
   expect(wx.redirectTo).toHaveBeenCalledWith({
-    url: `../index/index?latitude=22.539&longitude=114.103&spotName=${encodeURIComponent('东湖公园')}`
+    url: `../index/index?latitude=22.559&longitude=114.148&spotName=${encodeURIComponent('东湖公园')}`
   });
 });
 

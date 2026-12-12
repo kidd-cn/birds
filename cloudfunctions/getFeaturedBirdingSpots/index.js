@@ -53,7 +53,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "东湖公园",
     aliases: ["深圳东湖公园"],
-    coordinates: { latitude: 22.539000, longitude: 114.103000 },
+    coordinates: { latitude: 22.559000, longitude: 114.148000 },
     radius: 1.5, // 1.5km范围
     habitat: "城市湖泊湿地",
     special_species: ["鹭类", "黑水鸡"]

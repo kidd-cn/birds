@@ -179,8 +179,8 @@ const realBirdObservations = [
     scientificName: "Ardea cinerea",
     commonName: "苍鹭",
     location: {
-      latitude: 22.539000,
-      longitude: 114.103000
+      latitude: 22.559000,
+      longitude: 114.148000
     },
     locationName: "东湖公园",
     date: "2026-05-20",

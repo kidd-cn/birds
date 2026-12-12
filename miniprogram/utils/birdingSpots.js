@@ -141,7 +141,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '东湖公园',
     aliases: ['深圳东湖公园'],
     location: '深圳市罗湖区爱国路4006号',
-    coordinates: { latitude: 22.539000, longitude: 114.103000 },
+    coordinates: { latitude: 22.559000, longitude: 114.148000 },
     radius: 1.5,
     area: '深圳市最早建立的市政公园之一',
     openingHours: '6:00-22:00',
