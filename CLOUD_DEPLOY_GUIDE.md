@@ -45,6 +45,12 @@
 - **用途**: 添加一般鸟类数据（向后兼容）
 - **调用方法**: `wx.cloud.callFunction({ name: 'addBirdData', data: { birds: [...] }})`
 
+### 9. getBirdEncyclopedia
+- **功能**: 代理百度百科开放接口获取鸟种词条
+- **用途**: 详情弹层动态获取鸟种百科内容（客户端 `wx.request` 受合法域名白名单约束无法直连百科接口，出站请求统一走云函数）；返回精简 JSON，图片外链已并入 `w_480` 缩放
+- **调用方法**: `wx.cloud.callFunction({ name: 'getBirdEncyclopedia', data: { name: '白鹭' }})`
+- **备注**: 出站请求百度百科接口，依赖云函数环境的外网访问能力；接口超时 5 秒，失败时客户端自动降级为复制百科链接
+
 ## 部署步骤
 
 ### 方法一：逐个部署
