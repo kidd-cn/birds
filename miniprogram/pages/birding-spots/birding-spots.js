@@ -162,7 +162,7 @@ Page({
   },
 
   /**
-   * 点击特色鸟种标签：有观鸟记录则记下鸟种 id 前往地图，无记录给出提示
+   * 点击特色鸟种标签：有观鸟记录则记下鸟种名前往地图，无记录给出提示
    */
   tapSpeciesChip(e) {
     const index = e.currentTarget.dataset.index;
@@ -177,14 +177,17 @@ Page({
       return;
     }
 
-    wx.setStorageSync('pendingBirdId', chip.recordId);
-    this.goToMap();
+    this.goToMap(chip.name);
   },
 
   /**
    * 前往观鸟地图
+   * speciesName（可选）：特色鸟种 chip 跳转时传入的鸟种名；仅当坐标校验
+   * 通过后才写入 pendingBirdSpecies（紧邻 redirectTo），坐标缺失路径不写，
+   * 避免无效观鸟点把 key 泄漏到下一次启动。WXML 的 bindtap 会把事件对象
+   * 作为首参传入，故这里必须用 typeof 校验字符串而非真值判断。
    */
-  goToMap() {
+  goToMap(speciesName) {
     const spot = this.data.selectedSpot;
     if (spot && spot.coordinates) {
       const { latitude, longitude } = spot.coordinates;
@@ -194,6 +197,10 @@ Page({
       };
 
       wx.setStorageSync('selectedSpot', spotPayload);
+
+      if (typeof speciesName === 'string' && speciesName) {
+        wx.setStorageSync('pendingBirdSpecies', speciesName);
+      }
 
       wx.redirectTo({
         url: `../index/index?latitude=${latitude}&longitude=${longitude}&spotName=${encodeURIComponent(spot.name)}`

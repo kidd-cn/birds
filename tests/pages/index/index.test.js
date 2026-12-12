@@ -82,22 +82,22 @@ it('大图预览：本地图开内置弹层，外链图走 wx.previewImage', () 
   expect(wx.previewImage).toHaveBeenCalledWith({ urls: ['https://example.com/a.jpg'], current: 'https://example.com/a.jpg' });
 });
 
-it('首页一次性消费 pendingBirdId：命中 birdData 即弹出对应详情并清除 key', () => {
-  // birding-spots 页特色鸟种 chip 跳转时写入的大白鹭（深圳湾公园记录 id=2）
-  wx.__storage.set('pendingBirdId', 2);
+it('首页一次性消费 pendingBirdSpecies：命中 birdData 即弹出对应详情并清除 key', () => {
+  // birding-spots 页特色鸟种 chip 跳转时写入的鸟种名（深圳湾公园有记录：大白鹭 id=2）
+  wx.__storage.set('pendingBirdSpecies', '大白鹭');
   page.onLoad({ latitude: '22.52', longitude: '113.993', spotName: encodeURIComponent('深圳湾公园') });
   expect(page.data.showDetail).toBe(true);
-  expect(page.data.currentBird.id).toBe(2);
+  expect(page.data.currentBird.species).toBe('大白鹭');
   expect(page.data.currentBird.commonName).toBe('大白鹭');
-  expect(wx.__storage.has('pendingBirdId')).toBe(false);
+  expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);
 });
 
-it('pendingBirdId=999 无匹配记录：不弹层、仍清除 key、不抛错', () => {
-  wx.__storage.set('pendingBirdId', 999);
+it('pendingBirdSpecies 为不存在的鸟种：不弹层、仍清除 key、不抛错', () => {
+  wx.__storage.set('pendingBirdSpecies', '不存在的鸟');
   expect(() => page.onLoad({})).not.toThrow();
   expect(page.data.showDetail).toBe(false);
   expect(page.data.currentBird).toEqual({});
-  expect(wx.__storage.has('pendingBirdId')).toBe(false);
+  expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);
 });
 
 it('onImageError 回退默认图，已是默认图时不再 setData', () => {

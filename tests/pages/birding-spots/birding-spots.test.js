@@ -12,10 +12,12 @@ it('加载统一的 6 个观鸟点，且每个点的详情都匹配到至少 1 �
   });
 });
 
-it('选中东湖公园后点前往地图，写入 selectedSpot 并 redirectTo 地图页', () => {
+it('选中东湖公园后点前往地图，写入 selectedSpot 并 redirectTo 地图页（不写 pendingBirdSpecies）', () => {
   page.selectSpot({ currentTarget: { dataset: { index: 5 } } });
-  page.goToMap();
+  // WXML bindtap 会把点击事件对象作为 goToMap 首参传入，必须被忽略不写入 key
+  page.goToMap({ type: 'tap', currentTarget: {} });
   expect(wx.__storage.get('selectedSpot')).toEqual({ name: '东湖公园', coordinates: { latitude: 22.559, longitude: 114.148 } });
+  expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);
   expect(wx.redirectTo).toHaveBeenCalledWith({
     url: `../index/index?latitude=22.559&longitude=114.148&spotName=${encodeURIComponent('东湖公园')}`
   });
@@ -50,22 +52,23 @@ it('special_species 缺失的观鸟点：chips 为空数组、计数为 0，不�
   expect(details.specialSpeciesCount).toBe(0);
 });
 
-it('点击有记录的特色鸟种 chip：写入 pendingBirdId=5 并前往地图', () => {
+it('点击有记录的特色鸟种 chip：写入 pendingBirdSpecies=夜鹭 并前往地图，不写旧 id 契约 key', () => {
   const xianhuIndex = page.data.birdingSpots.findIndex(spot => spot.name === '仙湖植物园');
   page.viewSpotDetail({ currentTarget: { dataset: { index: xianhuIndex } } });
   const chipIndex = page.data.selectedSpot.specialSpeciesChips.findIndex(chip => chip.name === '夜鹭');
   page.tapSpeciesChip({ currentTarget: { dataset: { index: chipIndex } } });
-  expect(wx.__storage.get('pendingBirdId')).toBe(5);
+  expect(wx.__storage.get('pendingBirdSpecies')).toBe('夜鹭');
+  expect(wx.__storage.has('pendingBirdId')).toBe(false);
   expect(wx.redirectTo).toHaveBeenCalled();
 });
 
-it('点击无记录的特色鸟种 chip：提示暂无记录，不写 pendingBirdId，不跳转', () => {
+it('点击无记录的特色鸟种 chip：提示暂无记录，不写 pendingBirdSpecies，不跳转', () => {
   const xianhuIndex = page.data.birdingSpots.findIndex(spot => spot.name === '仙湖植物园');
   page.viewSpotDetail({ currentTarget: { dataset: { index: xianhuIndex } } });
   const chipIndex = page.data.selectedSpot.specialSpeciesChips.findIndex(chip => chip.name === '白鹭');
   page.tapSpeciesChip({ currentTarget: { dataset: { index: chipIndex } } });
   expect(wx.showToast).toHaveBeenCalledWith({ title: '暂无观鸟记录，去现场遇见它', icon: 'none' });
-  expect(wx.__storage.has('pendingBirdId')).toBe(false);
+  expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);
   expect(wx.redirectTo).not.toHaveBeenCalled();
 });
 

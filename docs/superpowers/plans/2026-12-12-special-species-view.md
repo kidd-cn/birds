@@ -14,7 +14,7 @@
 
 - 不使用 WebP；不新增任何图片资源。
 - 不改云函数（`special_species` 已三处同步，页面读本地单源 `utils/birdingSpots.js`）。
-- Storage key 新增 `pendingBirdId`（读取后必须 `wx.removeStorageSync` 清除，一次性消费）。
+- ~~Storage key 新增 `pendingBirdId`（读取后必须 `wx.removeStorageSync` 清除，一次性消费）。~~ → 已修订为 `pendingBirdSpecies`（鸟种名契约），见文末「修订记录」。
 - 鸟种记录匹配规则：`realBirdObservations` 中 `r.species === 名称` 且 `matchesSpot(r.locationName, spot)`。
 - 产品代码不得为测试机制改变形状（不得引入 globalThis 共享状态等，已裁决 3 次）。
 - 测试模块加载顺序：先 `capturePage`/`captureComponent` 再 `require` 页面模块（resetModules 时序教训）。
@@ -38,7 +38,7 @@
 
 **Interfaces:**
 - Consumes: `getAllSpots()`、`matchesSpot(locationName, spot)`（`utils/birdingSpots`）、`realBirdObservations`（`utils/birdData`，字段 `id`/`species`/`locationName`）
-- Produces: `selectedSpot.specialSpeciesChips: [{name: string, hasRecord: boolean, recordId: number|null}]`；`selectedSpot.specialSpeciesCount: number`；`specialSpeciesOf(spotIndex) → chips`（Task 2 的跳转依赖 `recordId`）
+- Produces: `selectedSpot.specialSpeciesChips: [{name: string, hasRecord: boolean, recordId: number|null}]`；`selectedSpot.specialSpeciesCount: number`；~~`specialSpeciesOf(spotIndex) → chips`（Task 2 的跳转依赖 `recordId`）~~（该接口从未实现，属计划过度规约；跳转改按鸟种名，`recordId` 仅作展示信息，见文末「修订记录」）
 
 - [ ] **Step 1: 写失败测试**（`tests/pages/birding-spots/birding-spots.test.js` 追加用例）
 
@@ -98,3 +98,10 @@ WXML：观鸟点卡片 `spot-details` 末尾加 `<view class="detail-item"><text
 - [ ] **Step 4: 跑测试确认通过**：`npx jest tests/pages/index --no-coverage`（PASS），再 `npm test` 全绿
 
 - [ ] **Step 5: 提交**：`git commit -m "feat(index): 观鸟点页特色鸟种 chip 可跳转地图并弹出对应鸟种详情"`
+
+---
+
+## 修订记录
+
+- **2026-12-12（终审修复）**：chip → 首页跳转契约由 storage `pendingBirdId`（数字记录 `id`）改为 `pendingBirdSpecies`（鸟种名，`bird.species` 严格相等匹配）。原因：云端记录只有 `_id` 无数字 `id`，`cloudEnabled` 开启后 id 契约永不命中。同时 `goToMap(speciesName)` 仅在坐标校验通过后写入 key（紧邻 `redirectTo`），修复无效观鸟点路径的 storage 泄漏；WXML `bindtap` 会把事件对象作首参传入，故 `goToMap` 内按 `typeof === 'string'` 校验。一次性消费（先清除再匹配）语义不变。
+- `specialSpeciesOf(spotIndex)` 计划接口未实现（计划过度规约，已废弃）；`specialSpeciesChips` 形状 `{name, hasRecord, recordId}` 保持不变，`recordId` 仅作展示信息，导航不再使用。

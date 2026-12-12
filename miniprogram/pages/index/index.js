@@ -316,17 +316,19 @@ Page({
   },
 
   /**
-   * 一次性消费 birding-spots 页特色鸟种 chip 写入的 pendingBirdId：
-   * 按 id 在 birdData 中匹配，命中即按 onMarkerTap 同路径弹出详情；
-   * 无论命中与否都清除 key，陈旧/非法 id 仅清除不报错，后续
+   * 一次性消费 birding-spots 页特色鸟种 chip 写入的 pendingBirdSpecies：
+   * 按鸟种名在 birdData 中严格相等匹配（云端记录只有 _id 无数字 id，
+   * id 契约在 cloudEnabled 下永不命中；同一观鸟点的 birdData 内鸟种名
+   * 唯一，按名匹配无歧义），命中即按 onMarkerTap 同路径弹出详情；
+   * 无论命中与否都清除 key，陈旧/非法名称仅清除不报错，后续
    * onShow 重新加载也不会再次弹出。
    */
   consumePendingBirdDetail() {
-    const pendingId = wx.getStorageSync('pendingBirdId');
-    if (pendingId === '' || pendingId === null || pendingId === undefined) return;
+    const pendingSpecies = wx.getStorageSync('pendingBirdSpecies');
+    if (pendingSpecies === '' || pendingSpecies === null || pendingSpecies === undefined) return;
 
-    wx.removeStorageSync('pendingBirdId');
-    const selectedBird = this.data.birdData.find(bird => bird.id === pendingId);
+    wx.removeStorageSync('pendingBirdSpecies');
+    const selectedBird = this.data.birdData.find(bird => bird.species === pendingSpecies);
     if (selectedBird) {
       this.setData({
         showDetail: true,
