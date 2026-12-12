@@ -2,7 +2,7 @@
 .container {
   padding: 20px;
   min-height: 100vh;
-  background-color: #f9f9f9;
+  background-color: var(--bg-card-alt);
 }
 
 .header {
@@ -38,10 +38,10 @@
 }
 
 .question-container {
-  background: white;
+  background: var(--gradient-primary);
   border-radius: 10px;
   padding: 20px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: var(--shadow-card);
 }
 
 .question-text {
@@ -58,32 +58,32 @@
 }
 
 .option-button {
-  background-color: #e8eaf6;
-  border: 1px solid #c5cae9;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
   border-radius: 5px;
   padding: 12px;
   margin: 5px 0;
-  color: #303f9f;
+  color: var(--text-primary);
   font-size: 16px;
 }
 
 .option-button.correct {
-  background-color: #e8f5e9;
-  border-color: #4caf50;
-  color: #2e7d32;
+  background-color: var(--icon-bg);
+  border-color: var(--success);
+  color: var(--success);
 }
 
 .option-button.incorrect {
   background-color: #ffebee;
-  border-color: #f44336;
-  color: #c62828;
+  border-color: var(--error);
+  color: var(--error);
 }
 
 .feedback {
   text-align: center;
   margin-top: 15px;
   padding: 10px;
-  background-color: #f5f5f5;
+  background-color: var(--bg-card-alt);
   border-radius: 5px;
 }
 
@@ -93,10 +93,10 @@
 }
 
 .completion-message {
-  background: white;
+  background: var(--gradient-primary);
   border-radius: 10px;
   padding: 30px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: var(--shadow-card);
   margin-bottom: 30px;
 }
 
@@ -104,21 +104,22 @@
   display: block;
   font-size: 28px;
   font-weight: bold;
-  color: var(--text-primary);
+  color: #fff;
   margin-bottom: 15px;
 }
 
 .final-score {
   display: block;
   font-size: 20px;
-  color: var(--text-primary);
+  font-weight: bold;
+  color: #fff;
   margin-bottom: 15px;
 }
 
 .performance {
   display: block;
   font-size: 16px;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.85);
   line-height: 1.5;
 }
 
@@ -138,11 +139,11 @@
 }
 
 .restart {
-  background-color: #2196F3;
+  background-color: var(--primary-green);
   color: white;
 }
 
 .exit {
-  background-color: #9E9E9E;
+  background-color: var(--text-muted);
   color: white;
 }

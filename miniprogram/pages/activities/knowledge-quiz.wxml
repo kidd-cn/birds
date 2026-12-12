@@ -6,7 +6,7 @@
   </view>
 
   <view class="progress-container">
-    <progress percent="{{quizCompleted ? 100 : (currentQuestion / questions.length) * 100}}" stroke-width="6" activeColor="#2196F3"/>
+    <progress percent="{{quizCompleted ? 100 : (currentQuestion / questions.length) * 100}}" stroke-width="6" activeColor="#2e8b57"/>
     <text class="progress-text">{{quizCompleted ? questions.length : currentQuestion + 1}} / {{questions.length}}</text>
   </view>
 
