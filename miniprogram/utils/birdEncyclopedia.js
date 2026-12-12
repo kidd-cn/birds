@@ -11,8 +11,37 @@ const { SHENZHEN_BIRDING_SPOTS } = require('./birdingSpots');
 const ALIAS = { 白鹭: '小白鹭' };
 const CITYWIDE = '全市公园绿地';
 
-// 生境类型（数据侧 habitats 字段的合法枚举，也是区域下拉的第二段选项）
+// 生境类型（数据侧 habitats 字段的合法枚举，也是区域下拉的生境段选项）
 const HABITATS = ['湿地海岸', '红树林', '水库湖泊', '山地林区', '城市公园绿地'];
+
+// 深圳主要山体 / 大型公园 / 水库：按生境类型归类（不编造逐点出现记录，
+// 只承诺「该生境类型的鸟在此类地点可遇」）
+const PLACE_GROUPS = [
+  {
+    label: '山体',
+    habitat: '山地林区',
+    places: ['梧桐山', '凤凰山', '塘朗山', '七娘山', '羊台山', '马峦山']
+  },
+  {
+    label: '大型公园',
+    habitat: '城市公园绿地',
+    places: ['莲花山公园', '笔架山公园', '中心公园', '洪湖公园', '香蜜公园', '人才公园', '荔枝公园', '中山公园', '大沙河生态长廊']
+  },
+  {
+    label: '水库',
+    habitat: '水库湖泊',
+    places: ['深圳水库', '西丽水库', '铁岗水库', '石岩水库']
+  }
+];
+
+// 地点名 → 生境类型
+const PLACE_HABITAT = {};
+PLACE_GROUPS.forEach((g) => g.places.forEach((p) => { PLACE_HABITAT[p] = g.habitat; }));
+
+/** 区域名归一：具体地点映射为其生境类型；观鸟点名与生境名原样返回 */
+function resolveRegion(region) {
+  return PLACE_HABITAT[region] || region;
+}
 
 function normalizeName(name) {
   return ALIAS[name] || name;
@@ -50,12 +79,16 @@ function regionsOf(name, regionMap) {
  * @param {{residency?: string, region?: string}} criteria '全部' 或缺省表示不限
  */
 function filterBirds(birds, { residency = '全部', region = '全部' } = {}) {
+  const resolved = resolveRegion(region);
   return birds.filter((bird) =>
     (residency === '全部' || bird.residency === residency) &&
     (region === '全部' ||
       (bird.regions || []).includes(region) ||
-      (bird.habitats || []).includes(region))
+      (bird.habitats || []).includes(resolved))
   );
 }
 
-module.exports = { buildSpeciesRegions, regionsOf, filterBirds, ALIAS, CITYWIDE, HABITATS };
+module.exports = {
+  buildSpeciesRegions, regionsOf, filterBirds,
+  ALIAS, CITYWIDE, HABITATS, PLACE_GROUPS, resolveRegion
+};

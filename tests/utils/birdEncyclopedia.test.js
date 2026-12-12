@@ -34,3 +34,15 @@ it('区域筛选支持生境维度（山/绿地/水库/湿地）', () => {
   // 观鸟点维度不受影响
   expect(filterBirds(birds, { region: '深圳湾公园' }).every(b => b.regions.includes('深圳湾公园'))).toBe(true);
 });
+
+it('具体山体/大型公园/水库按生境归类匹配', () => {
+  const map = buildSpeciesRegions();
+  const birds = SIBIAO_BIRDS.map(b => ({ ...b, regions: regionsOf(b.name, map) }));
+  const wutong = filterBirds(birds, { region: '梧桐山' });
+  expect(wutong.length).toBeGreaterThan(0);
+  expect(wutong.every(b => b.habitats.includes('山地林区'))).toBe(true);
+  const lianhua = filterBirds(birds, { region: '莲花山公园' });
+  expect(lianhua.every(b => b.habitats.includes('城市公园绿地'))).toBe(true);
+  const szReservoir = filterBirds(birds, { region: '深圳水库' });
+  expect(szReservoir.some(b => b.name === '小䴙䴘')).toBe(true);
+});
