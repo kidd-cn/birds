@@ -243,7 +243,7 @@ Page({
   toggleBirdSound() {
     const bird = this.data.currentBird;
     if (!bird || !bird.sound || !bird.sound.url) return;
-    const playing = birdAudio.toggle(bird.species, bird.sound.url);
+    const playing = birdAudio.toggle(bird.species, bird.sound.url, bird.sound.startTime);
     this.setData({ isSoundPlaying: playing });
   },
 

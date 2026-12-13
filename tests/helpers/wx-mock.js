@@ -90,6 +90,7 @@ function createWxMock(overrides = {}) {
     createInnerAudioContext: jest.fn(() => {
       const audio = {
         src: '',
+        startTime: 0,
         paused: true,
         play: jest.fn(() => { audio.paused = false; }),
         pause: jest.fn(() => { audio.paused = true; }),

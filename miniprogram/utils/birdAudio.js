@@ -29,9 +29,10 @@ function setStateListener(fn) {
 
 /**
  * 播放/停止切换。
+ * @param {number} [startTime] 从第几秒开始播（长录音跳过开头环境声；默认 0）
  * @returns {boolean} 切换后是否处于播放态
  */
-function toggle(key, url) {
+function toggle(key, url, startTime) {
   const audio = getCtx();
   if (playingKey === key) {
     audio.stop();
@@ -39,6 +40,7 @@ function toggle(key, url) {
     return false;
   }
   audio.stop();
+  audio.startTime = typeof startTime === 'number' ? startTime : 0;
   audio.src = url;
   audio.play();
   playingKey = key;

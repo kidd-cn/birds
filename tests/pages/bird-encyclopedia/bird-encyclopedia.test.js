@@ -161,6 +161,15 @@ it('点鹗：以别名「鱼鹰」查百科，展示名仍为鹗', () => {
   expect(page.data.currentBird.fromBaike).toBe(true);
 });
 
+it('大全页：黑脸琵鹭从核验录音的叫声处开始播放', () => {
+  page.onLoad({});
+  page.onBirdTap({ currentTarget: { dataset: { name: '黑脸琵鹭' } } });
+  expect(page.data.currentBird.sound.source).toBe('xeno-canto');
+  page.toggleBirdSound();
+  const audio = wx.createInnerAudioContext.mock.results[0].value;
+  expect(audio.startTime).toBe(26.8);
+});
+
 it('大全页叫声：点画眉播放 Commons 链接，关闭停止', () => {
   page.onLoad({});
   page.onBirdTap({ currentTarget: { dataset: { name: '画眉' } } });

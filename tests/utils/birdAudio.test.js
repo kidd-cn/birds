@@ -32,6 +32,15 @@ it('切换另一只鸟会先停旧的再播新的', () => {
   expect(birdAudio.isPlaying('画眉')).toBe(false);
 });
 
+it('传入 startTime 时从指定位置开始；切换无 startTime 的鸟重置为 0', () => {
+  const birdAudio = require('../../miniprogram/utils/birdAudio');
+  birdAudio.toggle('黑脸琵鹭', 'https://xeno-canto.org/134758/download', 26.8);
+  audio = getAudioMock();
+  expect(audio.startTime).toBe(26.8);
+  birdAudio.toggle('画眉', 'https://example.com/a.mp3');
+  expect(audio.startTime).toBe(0);
+});
+
 it('播放结束回调通知状态归零', () => {
   const birdAudio = require('../../miniprogram/utils/birdAudio');
   const states = [];
