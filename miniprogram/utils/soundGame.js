@@ -29,16 +29,26 @@ function findSpeciesImage(name) {
   return record ? normalizeBirdImageUrl(record.imageUrl) : '';
 }
 
-/** 全量题池：每条 { id, species, commonName, scientificName, sound, imageUrl } */
-function buildQuestionPool() {
+/**
+ * 全量鸟种池（116 种）：识别挑战与听声辨鸟共用。
+ * 每条 { id, species, commonName, scientificName, imageUrl }；imageUrl
+ * 有本地实拍图则为实拍路径，无则空串（渲染层占位/百科补图），绝不冒用别种照片。
+ */
+function buildSpeciesPool() {
   return SIBIAO_BIRDS.map((bird) => ({
     id: bird.name,
     species: bird.name,
     commonName: bird.name,
     scientificName: bird.scientificName,
-    sound: BIRD_SOUNDS[bird.name],
     imageUrl: findSpeciesImage(bird.name)
-  })).filter(q => q.sound && q.sound.url);
+  }));
+}
+
+/** 听声辨鸟题池：鸟种池 + 叫声（查不到叫声的种不出题，宁缺毋滥） */
+function buildQuestionPool() {
+  return buildSpeciesPool()
+    .map(q => ({ ...q, sound: BIRD_SOUNDS[q.species] }))
+    .filter(q => q.sound && q.sound.url);
 }
 
 /** 一局抽 count 题：洗牌后取前 count 条 */
@@ -55,4 +65,4 @@ function buildOptions(pool, question) {
   }));
 }
 
-module.exports = { buildQuestionPool, drawRound, buildOptions, shuffle };
+module.exports = { buildQuestionPool, buildSpeciesPool, drawRound, buildOptions, shuffle };
