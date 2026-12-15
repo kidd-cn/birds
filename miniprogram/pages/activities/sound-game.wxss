@@ -156,6 +156,14 @@
   opacity: 0.7;
 }
 
+.photo-source-hint {
+  display: block;
+  text-align: center;
+  font-size: 20rpx;
+  color: var(--text-muted);
+  margin: 0 0 10rpx;
+}
+
 .reveal-name {
   display: block;
   font-size: 20px;

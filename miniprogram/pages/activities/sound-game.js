@@ -5,6 +5,7 @@
 const pointsSystem = require('../../utils/points-system');
 const { buildQuestionPool, drawRound, buildOptions } = require('../../utils/soundGame');
 const birdAudio = require('../../utils/birdAudio');
+const { isCloudEnabled } = require('../../utils/config');
 const { formatLocalDate } = require('../../utils/date-utils');
 
 // 揭示期时长：照片+名+学名的阅读节奏（真机反馈 1500ms 太短，加长一倍；
@@ -153,6 +154,11 @@ Page({
       completedProgress
     });
 
+    // 无实拍图：与地图页/大全页同一链路从百度百科补图（仅云开时；占位块兜底）
+    if (!correctBird.imageUrl) {
+      this.enrichImageFromBaike(correctBird.species);
+    }
+
     // 揭示约 3s（照片 + 名字 + 学名）后自动推进；揭示区点按可提前
     this._nextTimer = setTimeout(() => {
       this._nextTimer = null;
@@ -251,5 +257,28 @@ Page({
         'currentBird.hasDistinctPhoto': false
       });
     }
+  },
+
+  /**
+   * 无实拍图揭示：调百科补图片（含来源标注），与地图页 enrichImageFromBaike 同款。
+   * 仅当揭示仍停留该鸟种时填充，防止用户已推进到下一题后串图。
+   */
+  enrichImageFromBaike(name) {
+    if (!(isCloudEnabled() && wx.cloud && wx.cloud.callFunction)) return;
+    wx.cloud.callFunction({
+      name: 'getBirdEncyclopedia',
+      data: { name },
+      success: (res) => {
+        const result = res && res.result;
+        const bird = this.data.currentBird;
+        if (result && result.found && result.imageUrl && bird && bird.species === name) {
+          this.setData({
+            'currentBird.imageUrl': result.imageUrl,
+            'currentBird.imageFromBaike': true
+          });
+        }
+      },
+      fail: () => {}
+    });
   }
 });

@@ -139,3 +139,59 @@ it('页面栈只有本页时（分享卡冷启动）「返回」reLaunch 到活�
   page.exitGame();
   expect(wx.navigateBack).toHaveBeenCalled();
 });
+
+// ---- 揭示图百度百科补图（与地图页/大全页同一链路，2026-12-16 真机反馈）----
+
+/** 固定当前题为无实拍图鸟种并作答 */
+const answerNoPhotoQuestion = () => {
+  const noPhoto = page._pool.find(q => !q.imageUrl);
+  const others = page._pool.filter(q => q !== noPhoto);
+  page.setData({ gameBirds: [noPhoto, ...others] });
+  page.data.currentQuestion = 0;
+  page.nextQuestion();
+  const opt = page.data.options.find(o => o.species === noPhoto.species);
+  page.selectAnswer({ currentTarget: { dataset: { id: opt.optionId } } });
+  return noPhoto;
+};
+
+it('无实拍图鸟种作答：云开时走 getBirdEncyclopedia 百科补图并标注来源', () => {
+  const config = require('../../../miniprogram/utils/config');
+  config.CONFIG.cloudEnabled = true; config.CONFIG.cloudEnvId = 'env-1';
+  wx.cloud.callFunction.mockImplementation((opts) => {
+    if (opts && opts.name === 'getBirdEncyclopedia' && opts.success) {
+      opts.success({ result: { found: true, imageUrl: 'https://example.com/baike.jpg', title: '普通鸬鹚' } });
+    }
+  });
+  const noPhoto = answerNoPhotoQuestion();
+  expect(wx.cloud.callFunction).toHaveBeenCalledWith(expect.objectContaining({
+    name: 'getBirdEncyclopedia', data: { name: noPhoto.species }
+  }));
+  expect(page.data.currentBird.imageUrl).toBe('https://example.com/baike.jpg');
+  expect(page.data.currentBird.imageFromBaike).toBe(true);
+});
+
+it('云关闭时无实拍图作答不调云（占位块兜底）', () => {
+  const config = require('../../../miniprogram/utils/config');
+  config.CONFIG.cloudEnabled = false; config.CONFIG.cloudEnvId = '';
+  wx.cloud.callFunction.mockClear();
+  answerNoPhotoQuestion();
+  expect(wx.cloud.callFunction).not.toHaveBeenCalled();
+});
+
+it('揭示已推进后百科结果才返回：不回填旧题（防串图）', () => {
+  const config = require('../../../miniprogram/utils/config');
+  config.CONFIG.cloudEnabled = true; config.CONFIG.cloudEnvId = 'env-1';
+  let pending = null;
+  wx.cloud.callFunction.mockImplementation((opts) => { pending = opts; });
+  answerNoPhotoQuestion();
+  page.onRevealTap();   // 立即推进到下一题
+  pending.success({ result: { found: true, imageUrl: 'https://example.com/late.jpg' } });
+  expect(page.data.currentBird.imageUrl).not.toBe('https://example.com/late.jpg');
+});
+
+it('揭示区渲染「图片来自百度百科」来源标注（wxml 门控）', () => {
+  const fs = require('fs'), path = require('path');
+  const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/activities/sound-game.wxml'), 'utf8');
+  expect(wxml).toContain('photo-source-hint');
+  expect(wxml).toContain('imageFromBaike');
+});

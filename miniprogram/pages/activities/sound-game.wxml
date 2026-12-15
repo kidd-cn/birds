@@ -49,8 +49,9 @@
         />
         <view wx:else class="reveal-image reveal-placeholder">
           <text class="reveal-placeholder-icon">🐦</text>
-          <text class="reveal-placeholder-text">暂无实拍图</text>
+          <text class="reveal-placeholder-text">正在获取图片…</text>
         </view>
+        <text class="photo-source-hint" wx:if="{{currentBird.imageFromBaike}}">图片来自百度百科</text>
         <text class="reveal-name">{{currentBird.species}}</text>
         <text class="reveal-scientific">{{currentBird.scientificName}}</text>
         <text class="reveal-hint">点按任意处继续</text>
