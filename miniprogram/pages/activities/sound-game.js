@@ -8,9 +8,9 @@ const birdAudio = require('../../utils/birdAudio');
 const { isCloudEnabled } = require('../../utils/config');
 const { formatLocalDate } = require('../../utils/date-utils');
 
-// 揭示期时长：照片+名+学名的阅读节奏（真机反馈 1500ms 太短，加长一倍；
+// 揭示期时长：照片+名+学名的阅读节奏（真机反馈逐次加长，现为 20 秒；
 // 揭示区点按可立即跳下一题，节奏控制权留给用户）
-const REVEAL_MS = 3000;
+const REVEAL_MS = 20000;
 
 Page({
   data: {
