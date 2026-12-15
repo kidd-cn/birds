@@ -22,6 +22,7 @@ const ECO_POLYGON_POINTS = [
 ];
 const { matchesSpot, findSpotByName } = require('../../utils/birdingSpots');
 const { realBirdObservations } = require('../../utils/birdData');
+const { SIBIAO_BIRDS } = require('../../utils/shenzhenBirds');
 const { DEFAULT_BIRD_IMAGE, normalizeBirdImageUrl } = require('../../utils/image-utils');
 
 Page({
@@ -33,7 +34,6 @@ Page({
     latitude: 22.547000,   // 深圳中心纬度
     scale: 12,
     markers: [],
-    nearbySpot: null,
     spotLayerOn: false,
     spotMarkers: [],
     spotCard: null,
@@ -68,6 +68,12 @@ Page({
     if (selectedSpot) {
       wx.setStorageSync('selectedSpot', selectedSpot);
       this.applyMapCenterFromSpot(selectedSpot);
+    }
+
+    // 分享卡深链：白名单校验通过后走既有 pendingBirdSpecies 通道（装载完成后弹详情）
+    const sharedSpecies = this.resolveSharedSpecies(options);
+    if (sharedSpecies) {
+      wx.setStorageSync('pendingBirdSpecies', sharedSpecies);
     }
 
     this.loadBirdData()
@@ -243,7 +249,7 @@ Page({
   toggleBirdSound() {
     const bird = this.data.currentBird;
     if (!bird || !bird.sound || !bird.sound.url) return;
-    const playing = birdAudio.toggle(bird.species, bird.sound.url);
+    const playing = birdAudio.toggle(bird.species, bird.sound.url, bird.sound.startTime);
     this.setData({ isSoundPlaying: playing });
   },
 
@@ -303,23 +309,19 @@ Page({
   },
 
   /**
-   * 季节筛选：基于未筛选底表重算（避免 夏→全部 卡在子集）。
-   * 点位视图筛至空档：toast 提示并保持「全部」（防演示空地图事故）。
+   * 季节筛选：只改档位，渲染统一走 updateMapMarkers（唯一筛选点，见下）。
+   * 点位视图筛至空档：toast 提示并保持原档（防演示空地图事故）。
    */
   onSeasonFilter(e) {
     const filter = (e.currentTarget && e.currentTarget.dataset.filter) || e.filter || '全部';
-    // 从「全部」切出时快照底表；其余档位基于底表计算
-    if (this.data.seasonFilter === '全部' || !this._seasonBase) {
-      this._seasonBase = this.data.birdData;
-    }
     const base = this._seasonBase || this.data.birdData;
     const filtered = base.filter(b => matchSeason(b.season, filter));
     if (filtered.length === 0) {
       wx.showToast({ title: '该观鸟点暂无此季节记录', icon: 'none' });
       return;
     }
-    this.setData({ seasonFilter: filter, birdData: filtered });
-    this.updateMapMarkers(filtered);
+    this.setData({ seasonFilter: filter });
+    this.updateMapMarkers(base);
   },
 
   /**
@@ -690,7 +692,16 @@ Page({
   },
 
   updateMapMarkers(birdData, options = {}) {
-    const markers = this.buildBirdMarkers(birdData);
+    // 唯一筛选点：任何装载路径（云/本地/onSeasonFilter）都先重置底表，
+    // 再按当前季节档渲染——筛选激活时刷新不会让标记全量回显；
+    // 刷新后筛至空档则保持全量渲染（防演示空地图，档位不变）
+    this._seasonBase = birdData;
+    let effective = birdData;
+    if (this.data.seasonFilter !== '全部') {
+      const filtered = birdData.filter(b => matchSeason(b.season, this.data.seasonFilter));
+      if (filtered.length > 0) effective = filtered;
+    }
+    const markers = this.buildBirdMarkers(effective);
     const selectedSpot = wx.getStorageSync('selectedSpot');
     // 包围盒 + 安全边距：单条记录时矩形会退化为一个点，真机上 include-points
     // 对退化矩形表现不稳定（异常缩放/忽略标记），加 ±0.008°（约 1km）边距保证标记居中可见
@@ -720,7 +731,7 @@ Page({
 
     this.setData({
       markers: composedMarkers,
-      birdData,
+      birdData: effective,
       mapIncludePoints,
       ...(options.extra || {})
     });
@@ -871,7 +882,6 @@ Page({
         latitude: DEFAULT_MAP_CENTER.latitude,
         scale: DEFAULT_MAP_CENTER.scale,
         mapIncludePoints: [],
-        nearbySpot: null,
         spotCard: null
       });
     }
@@ -899,13 +909,48 @@ Page({
   },
 
   /**
-   * 用户点击右上角分享
+   * 分享卡深链参数解析：species 白名单校验（严格命中鸟种名单、长度 ≤ 12），
+   * 畸形编码/非法值一律拒绝——参数只用于种名匹配，不进任何拼接路径
+   */
+  resolveSharedSpecies(options = {}) {
+    if (!options.species) return '';
+    let decoded;
+    try {
+      decoded = decodeURIComponent(options.species);
+    } catch (error) {
+      return '';
+    }
+    if (decoded.length > 12) return '';
+    return SIBIAO_BIRDS.some(bird => bird.name === decoded) ? decoded : '';
+  },
+
+  /**
+   * 动态分享卡：详情弹层开着时分享「发现鸟」+ 鸟图 + species 深链；
+   * 否则保持默认文案
    */
   onShareAppMessage() {
-    // 分享时返回的内容
+    const bird = this.data.currentBird;
+    if (this.data.showDetail && bird && bird.species) {
+      return {
+        title: `我在${bird.locationName || '深圳'}发现了${bird.commonName || bird.species}`,
+        path: `/pages/index/index?species=${encodeURIComponent(bird.species)}`,
+        imageUrl: bird.imageUrl || undefined
+      };
+    }
     return {
       title: '深圳鸟类分布图',
       path: '/pages/index/index'
+    };
+  },
+
+  /** 朋友圈分享：query 与好友分享卡同参（深链到同一详情） */
+  onShareTimeline() {
+    const bird = this.data.currentBird;
+    return {
+      title: '深圳鸟类分布图',
+      query: (this.data.showDetail && bird && bird.species)
+        ? `species=${encodeURIComponent(bird.species)}`
+        : ''
     };
   },
 

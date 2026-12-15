@@ -1,0 +1,333 @@
+/* pages/activities/sound-game.wxss —— 版式沿用识鸟游戏，仅新增喇叭按钮与揭示区 */
+.container {
+  padding: 20px;
+  min-height: 100vh;
+  background-color: var(--bg-card-alt);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.title {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.score {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.progress-container {
+  margin-bottom: 20px;
+}
+
+.progress-text {
+  display: block;
+  text-align: center;
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.question-container {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.sound-controls {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sound-toggle-btn {
+  min-width: 320rpx;
+  padding: 16rpx 40rpx;
+  border-radius: 999rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: white;
+  background: var(--gradient-primary);
+  box-shadow: var(--shadow-button);
+  border: none;
+}
+
+.sound-toggle-btn.playing {
+  background-color: #a36100;
+  box-shadow: var(--shadow-button-neutral);
+}
+
+.sound-toggle-btn::after {
+  border: none;
+}
+
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-button {
+  background-color: #e3f2fd;
+  border: 1px solid #bbdefb;
+  border-radius: var(--radius-small);
+  padding: 12px;
+  margin: 5px 0;
+  color: var(--info);
+  font-size: 16px;
+}
+
+.option-button.correct {
+  background-color: var(--icon-bg);
+  border-color: var(--success);
+  color: var(--primary-green);
+}
+
+.option-button.incorrect {
+  background-color: #ffebee;
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.feedback {
+  text-align: center;
+  margin-top: 15px;
+  padding: 10px;
+  background-color: var(--bg-card-alt);
+  border-radius: var(--radius-small);
+}
+
+.correct-answer-text {
+  display: block;
+  font-weight: bold;
+  color: var(--success);
+  margin-top: 8px;
+}
+
+.reveal-container {
+  text-align: center;
+  margin-top: 15px;
+  padding: 15px;
+  background-color: var(--bg-card-alt);
+  border-radius: var(--radius-small);
+}
+
+.reveal-image {
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-card);
+}
+
+.reveal-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-card);
+  border: 1px dashed var(--border-light);
+  box-sizing: border-box;
+}
+
+.reveal-placeholder-icon {
+  font-size: 60px;
+  opacity: 0.6;
+}
+
+.reveal-placeholder-text {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.reveal-hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.photo-source-hint {
+  display: block;
+  text-align: center;
+  font-size: 20rpx;
+  color: var(--text-muted);
+  margin: 0 0 10rpx;
+}
+
+.reveal-name {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-top: 10px;
+}
+
+.reveal-scientific {
+  display: block;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+
+.completion-screen {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.completion-message {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 30px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 30px;
+}
+
+.completion-title {
+  display: block;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 15px;
+}
+
+.final-score {
+  display: block;
+  font-size: 20px;
+  color: var(--text-primary);
+  margin-bottom: 15px;
+}
+
+.performance {
+  display: block;
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.detailed-results {
+  margin: 20px 0;
+  padding: 15px;
+  background-color: white;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.results-subtitle {
+  display: block;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.result-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--bg-card-alt);
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.question-number {
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.result-status {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.result-status.correct {
+  color: var(--success);
+}
+
+.result-status.incorrect {
+  color: var(--error);
+}
+
+.result-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.your-answer, .correct-answer {
+  font-size: 14px;
+  padding: 2px 0;
+}
+
+.your-answer {
+  color: var(--text-secondary);
+}
+
+.correct-answer {
+  color: var(--success);
+  font-weight: 500;
+}
+
+.buttons-container {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.action-button {
+  flex: 1;
+  max-width: 150px;
+  padding: 12px;
+  border-radius: var(--radius-small);
+  font-size: 16px;
+  border: none;
+}
+
+.action-button:active {
+  opacity: 0.85;
+  transform: translateY(4rpx);
+  box-shadow: var(--shadow-button-press);
+}
+
+.restart {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: var(--shadow-button);
+}
+
+.exit {
+  background-color: var(--text-secondary);
+  color: white;
+  box-shadow: var(--shadow-button-neutral);
+}
+
+.exit:active {
+  opacity: 0.85;
+  transform: translateY(3rpx);
+  box-shadow: var(--shadow-button-neutral-press);
+}
+
+.share {
+  background-color: var(--icon-bg);
+  color: var(--primary-green);
+  box-shadow: var(--shadow-button-neutral);
+}

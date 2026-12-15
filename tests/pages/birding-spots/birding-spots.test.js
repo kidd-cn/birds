@@ -90,3 +90,27 @@ it('旧详情模态框已移除，WXML 无「未 provide」错字', () => {
   expect(js).not.toContain('showDetailModal');
   expect(js).not.toContain('closeDetailModal');
 });
+
+// ---- 动态分享与 spot 深链（2026-12-16）----
+
+it('选中观鸟点时分享「{点名}观鸟指南」带 spot 深链；未选中保持原文案', () => {
+  page.onShareAppMessage();
+  const before = page.onShareAppMessage();
+  expect(before.title).toBe('深圳观鸟点推荐');
+  expect(before.path).toBe('/pages/birding-spots/birding-spots');
+  page.selectSpot({ currentTarget: { dataset: { index: 0 } } });
+  const share = page.onShareAppMessage();
+  expect(share.title).toBe('深圳湾公园观鸟指南');
+  expect(share.path).toBe(`/pages/birding-spots/birding-spots?spot=${encodeURIComponent('深圳湾公园')}`);
+});
+
+it('深链 spot 白名单命中时直接选中该点', () => {
+  page.onLoad({ spot: encodeURIComponent('深圳湾公园') });
+  expect(page.data.selectedSpot.name).toBe('深圳湾公园');
+  expect(typeof page.data.selectedSpot.rating).toBe('number');
+});
+
+it('深链 spot 白名单外不选中', () => {
+  page.onLoad({ spot: encodeURIComponent('不存在的公园') });
+  expect(page.data.selectedSpot).toBe(null);
+});

@@ -392,6 +392,29 @@
   transform: translateY(3rpx);
 }
 
+/* 详情弹层分享按钮：与鸟鸣按钮同风格的中性入口 */
+.detail-share-btn {
+  display: block;
+  margin: 16rpx 24rpx 0;
+  background-color: var(--icon-bg);
+  color: var(--primary-green);
+  border-radius: 50rpx;
+  padding: 12rpx 40rpx;
+  font-size: 26rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: var(--shadow-button-neutral);
+}
+
+.detail-share-btn::after {
+  border: none;
+}
+
+.detail-share-btn:active {
+  opacity: 0.85;
+  transform: translateY(3rpx);
+}
+
 .bird-sound-credit {
   display: block;
   font-size: 20rpx;

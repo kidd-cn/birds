@@ -13,7 +13,12 @@
   <block wx:if="{{gameStarted && !gameCompleted}}">
     <view class="question-container" wx:if="{{currentBird}}">
       <view class="bird-image-container">
-        <image src="{{currentBird.imageUrl || '/images/default-bird.jpg'}}" mode="aspectFit" class="bird-image" binderror="onImageError" bindload="onImageLoad"/>
+        <image wx:if="{{currentBird.imageUrl}}" src="{{currentBird.imageUrl}}" mode="aspectFit" class="bird-image" binderror="onImageError" bindload="onImageLoad"/>
+        <view wx:else class="bird-image image-placeholder">
+          <text class="image-placeholder-icon">🐦</text>
+          <text class="image-placeholder-text">正在获取图片…</text>
+        </view>
+        <text class="photo-source-hint" wx:if="{{currentBird.imageFromBaike}}">图片来自百度百科</text>
       </view>
 
       <view class="options-container">
@@ -29,9 +34,10 @@
         </button>
       </view>
 
-      <view class="feedback" wx:if="{{showResult}}">
+      <view class="feedback" wx:if="{{showResult}}" bindtap="onRevealTap">
         <text>{{feedback}}</text>
         <text class="correct-answer-text" wx:if="{{!gameCompleted}}">正确答案: {{correctAnswer}}</text>
+        <text class="reveal-hint">点按任意处继续</text>
       </view>
     </view>
   </block>

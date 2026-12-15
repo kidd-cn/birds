@@ -161,6 +161,15 @@ it('点鹗：以别名「鱼鹰」查百科，展示名仍为鹗', () => {
   expect(page.data.currentBird.fromBaike).toBe(true);
 });
 
+it('大全页：黑脸琵鹭从核验录音的叫声处开始播放', () => {
+  page.onLoad({});
+  page.onBirdTap({ currentTarget: { dataset: { name: '黑脸琵鹭' } } });
+  expect(page.data.currentBird.sound.source).toBe('xeno-canto');
+  page.toggleBirdSound();
+  const audio = wx.createInnerAudioContext.mock.results[0].value;
+  expect(audio.startTime).toBe(26.8);
+});
+
 it('大全页叫声：点画眉播放 Commons 链接，关闭停止', () => {
   page.onLoad({});
   page.onBirdTap({ currentTarget: { dataset: { name: '画眉' } } });
@@ -172,4 +181,49 @@ it('大全页叫声：点画眉播放 Commons 链接，关闭停止', () => {
   expect(page.data.isSoundPlaying).toBe(true);
   page.closeDetail();
   expect(audio.stop).toHaveBeenCalled();
+});
+
+// ---- 分享卡与 species 深链（2026-12-16）----
+
+it('深链 species 命中本地记录时直接弹出该鸟详情', () => {
+  page.onLoad({ species: '黑脸琵鹭' });
+  expect(page.data.showDetail).toBe(true);
+  expect(page.data.currentBird.species).toBe('黑脸琵鹭');
+});
+
+it('深链 species 白名单外不弹层', () => {
+  page.onLoad({ species: '不存在的鸟名字' });
+  expect(page.data.showDetail).toBe(false);
+});
+
+it('深链 species 无本地记录的名单内鸟种：云关时降级复制百科链接', () => {
+  page.onLoad({ species: '普通鸬鹚' });
+  expect(wx.setClipboardData).toHaveBeenCalled();
+  expect(page.data.showDetail).toBe(false);
+});
+
+it('详情态分享为鸟种卡（名+学名）带深链；默认态为大全省广', () => {
+  page.onLoad({});
+  page.onBirdTap({ currentTarget: { dataset: { name: '黑脸琵鹭' } } });
+  const share = page.onShareAppMessage();
+  expect(share.title).toBe('黑脸琵鹭 · Platalea minor');
+  expect(share.path).toBe(`/pages/bird-encyclopedia/bird-encyclopedia?species=${encodeURIComponent('黑脸琵鹭')}`);
+  page.closeDetail();
+  const fallback = page.onShareAppMessage();
+  expect(fallback.title).toBe('深圳鸟类大全 · 116 种');
+  expect(fallback.path).toBe('/pages/bird-encyclopedia/bird-encyclopedia');
+});
+
+it('onShareTimeline：详情态 query 带 species，默认态为空', () => {
+  page.onLoad({});
+  page.onBirdTap({ currentTarget: { dataset: { name: '黑脸琵鹭' } } });
+  expect(page.onShareTimeline().query).toBe(`species=${encodeURIComponent('黑脸琵鹭')}`);
+  page.closeDetail();
+  expect(page.onShareTimeline().query).toBe('');
+});
+
+it('详情弹层有 open-type=share 分享按钮入口', () => {
+  const fs = require('fs'), path = require('path');
+  const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/bird-encyclopedia/bird-encyclopedia.wxml'), 'utf8');
+  expect(wxml).toContain('open-type="share"');
 });

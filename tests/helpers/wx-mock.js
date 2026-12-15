@@ -67,6 +67,8 @@ function createWxMock(overrides = {}) {
     showLoading: jest.fn(),
     hideLoading: jest.fn(),
     navigateTo: jest.fn(),
+    reLaunch: jest.fn(),
+    getCurrentPages: jest.fn(() => [{}, {}]),
     redirectTo: jest.fn(),
     navigateBack: jest.fn(),
     setNavigationBarTitle: jest.fn(),
@@ -90,6 +92,7 @@ function createWxMock(overrides = {}) {
     createInnerAudioContext: jest.fn(() => {
       const audio = {
         src: '',
+        startTime: 0,
         paused: true,
         play: jest.fn(() => { audio.paused = false; }),
         pause: jest.fn(() => { audio.paused = true; }),
@@ -97,8 +100,10 @@ function createWxMock(overrides = {}) {
         destroy: jest.fn(),
         _ended: null,
         onEnded: jest.fn((cb) => { audio._ended = cb; }),
-        onError: jest.fn(),
-        _fireEnded: () => { if (audio._ended) audio._ended(); }
+        _error: null,
+        onError: jest.fn((cb) => { audio._error = cb; }),
+        _fireEnded: () => { if (audio._ended) audio._ended(); },
+        _fireError: () => { if (audio._error) audio._error({ errMsg: 'play:fail' }); }
       };
       return audio;
     }),

@@ -6,6 +6,7 @@
 let ctx = null;
 let playingKey = '';
 let onStateChange = null;
+let onErrorListener = null;
 
 function getCtx() {
   if (!ctx) {
@@ -18,6 +19,7 @@ function getCtx() {
     ctx.onError(() => {
       playingKey = '';
       if (onStateChange) onStateChange(false);
+      if (onErrorListener) onErrorListener();
     });
   }
   return ctx;
@@ -27,11 +29,22 @@ function setStateListener(fn) {
   onStateChange = fn;
 }
 
+/** 播放出错通知（无参回调；页面可据此 toast 提示重播） */
+function setErrorListener(fn) {
+  onErrorListener = fn;
+}
+
+/** 清除错误监听（页面卸载时调用，避免跨页残留 toast） */
+function clearErrorListener() {
+  onErrorListener = null;
+}
+
 /**
  * 播放/停止切换。
+ * @param {number} [startTime] 从第几秒开始播（长录音跳过开头环境声；默认 0）
  * @returns {boolean} 切换后是否处于播放态
  */
-function toggle(key, url) {
+function toggle(key, url, startTime) {
   const audio = getCtx();
   if (playingKey === key) {
     audio.stop();
@@ -39,6 +52,7 @@ function toggle(key, url) {
     return false;
   }
   audio.stop();
+  audio.startTime = typeof startTime === 'number' ? startTime : 0;
   audio.src = url;
   audio.play();
   playingKey = key;
@@ -60,6 +74,7 @@ function _reset() {
   ctx = null;
   playingKey = '';
   onStateChange = null;
+  onErrorListener = null;
 }
 
-module.exports = { toggle, stop, isPlaying, setStateListener, _reset };
+module.exports = { toggle, stop, isPlaying, setStateListener, setErrorListener, clearErrorListener, _reset };

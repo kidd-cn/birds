@@ -1,8 +1,11 @@
 // pages/activities/identification-game.js
 const pointsSystem = require('../../utils/points-system');
-const { getIdentifiableBirds } = require('../../utils/birdData');
-const { DEFAULT_BIRD_IMAGE } = require('../../utils/image-utils');
+const { buildSpeciesPool, drawRound } = require('../../utils/soundGame');
+const { isCloudEnabled } = require('../../utils/config');
 const { formatLocalDate } = require('../../utils/date-utils');
+
+// 揭示期时长：与听声辨鸟对齐的 20 秒；揭示区点按可立即跳下一题
+const REVEAL_MS = 20000;
 
 Page({
   data: {
@@ -29,8 +32,9 @@ Page({
   },
 
   initGame() {
-    // 单一数据源：仅使用有独立实拍图且可辨识的去重鸟类记录
-    const allBirds = getIdentifiableBirds();
+    // 单一数据源：116 种全集（不再限于本地实拍记录）；
+    // 无实拍图的种出题时经 getBirdEncyclopedia 从百度百科补图
+    const allBirds = buildSpeciesPool();
 
     // 确保至少有4个鸟类用于游戏
     if (allBirds.length < 4) {
@@ -104,6 +108,34 @@ Page({
       selectedAnswerId: '',
       showResult: false,
       completedProgress: progress
+    });
+
+    // 无实拍图：与地图页/听声辨鸟同一链路从百度百科补图（仅云开时）
+    if (!currentBird.imageUrl) {
+      this.enrichImageFromBaike(currentBird.species);
+    }
+  },
+
+  /**
+   * 无实拍图题面：调百科补图片（含来源标注）。
+   * 仅当题面仍停留该鸟种时填充，防止推进到下一题后串图。
+   */
+  enrichImageFromBaike(name) {
+    if (!(isCloudEnabled() && wx.cloud && wx.cloud.callFunction)) return;
+    wx.cloud.callFunction({
+      name: 'getBirdEncyclopedia',
+      data: { name },
+      success: (res) => {
+        const result = res && res.result;
+        const bird = this.data.currentBird;
+        if (result && result.found && result.imageUrl && bird && bird.species === name) {
+          this.setData({
+            'currentBird.imageUrl': result.imageUrl,
+            'currentBird.imageFromBaike': true
+          });
+        }
+      },
+      fail: () => {}
     });
   },
 
@@ -194,7 +226,23 @@ Page({
         });
         this.nextQuestion();
       }
-    }, 1500);
+    }, REVEAL_MS);
+  },
+
+  /** 揭示区点按：立即跳下一题（清掉未触发的自动推进，不双跳） */
+  onRevealTap() {
+    if (!this.data.showResult || !this._nextTimer) return;
+    clearTimeout(this._nextTimer);
+    this._nextTimer = null;
+    this._answering = false;
+
+    const nextQuestionIndex = this.data.currentQuestion + 1;
+    if (nextQuestionIndex >= this.data.gameBirds.length) {
+      this.endGame();
+    } else {
+      this.setData({ currentQuestion: nextQuestionIndex });
+      this.nextQuestion();
+    }
   },
 
   endGame() {
@@ -204,6 +252,24 @@ Page({
     this.setData({
       gameCompleted: true
     });
+  },
+
+  /**
+   * 动态分享卡：完赛态分享战绩（「识鸟挑战答对 X/4」全对加「全对！」），
+   * 接收方落到活动中心；未完赛分享游戏入口
+   */
+  onShareAppMessage() {
+    if (this.data.gameCompleted) {
+      const allCorrect = this.data.score === this.data.gameBirds.length;
+      return {
+        title: `识鸟挑战答对 ${this.data.score}/${this.data.gameBirds.length}${allCorrect ? '，全对！' : ''}`,
+        path: '/pages/activities/activity-center'
+      };
+    }
+    return {
+      title: '识鸟挑战 · 看图认鸟',
+      path: '/pages/activities/identification-game'
+    };
   },
 
   // 清掉尚未触发的推进定时器，避免重开/离开后残留回调改页面状态
@@ -233,9 +299,12 @@ Page({
 
   onImageError(e) {
     console.error('Image failed to load:', e);
-    // 图片加载失败时回退默认图；已经是默认图则不再重复 setData
-    if (this.data.currentBird && this.data.currentBird.imageUrl !== DEFAULT_BIRD_IMAGE) {
-      this.setData({ 'currentBird.imageUrl': DEFAULT_BIRD_IMAGE });
+    // 图片加载失败：清空走占位块（不拿任何鸟种照片冒充，避免张冠李戴）
+    if (this.data.currentBird && this.data.currentBird.imageUrl) {
+      this.setData({
+        'currentBird.imageUrl': '',
+        'currentBird.hasDistinctPhoto': false
+      });
     }
   }
 });

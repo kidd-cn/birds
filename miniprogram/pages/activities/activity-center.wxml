@@ -14,6 +14,15 @@
       <view class="arrow">›</view>
     </view>
 
+    <view class="activity-item" bindtap="goToSoundGame">
+      <view class="activity-icon">🔊</view>
+      <view class="activity-content">
+        <text class="activity-title">听声辨鸟</text>
+        <text class="activity-desc">听叫声猜鸟种</text>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+
     <view class="activity-item" bindtap="goToKnowledgeQuiz">
       <view class="activity-icon">🧠</view>
       <view class="activity-content">
