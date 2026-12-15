@@ -34,17 +34,17 @@ it('题库扩展为 116 种全集：不限本地实拍记录，无实拍图为�
   });
 });
 
-it('1500ms 延迟内连点两次只记一题分数、只推进一题', () => {
+it('揭示期窗口内连点两次只记一题分数、只推进一题', () => {
   const c = correctOpt();
   pick(c); pick(c);
   expect(page.data.score).toBe(1);
   expect(page.data.questionResults.length).toBe(1);
-  jest.advanceTimersByTime(1500);
+  jest.advanceTimersByTime(20000);
   expect(page.data.currentQuestion).toBe(1);
 });
 
 it('答完 4 题结算，完赛积分 key 使用本地日期', () => {
-  for (let i = 0; i < 4; i++) { pick(correctOpt()); jest.advanceTimersByTime(1500); }
+  for (let i = 0; i < 4; i++) { pick(correctOpt()); jest.advanceTimersByTime(20000); }
   expect(page.data.gameCompleted).toBe(true);
   expect(page.data.score).toBe(4);
   expect(wx.__storage.get('points-system').earnedKeys).toHaveProperty('game-finish:identification:2026-12-09');
@@ -53,7 +53,7 @@ it('答完 4 题结算，完赛积分 key 使用本地日期', () => {
 it('restartGame 清掉未触发的定时器，并重新随机抽题', () => {
   pick(wrongOpt());   // 挂起 1500ms 定时器
   page.restartGame();
-  jest.advanceTimersByTime(2000);
+  jest.advanceTimersByTime(21000);
   expect(page.data.currentQuestion).toBe(0);
   const firstRun = page.data.gameBirds.map(b => b.id).join(',');
   let changed = false;
@@ -64,7 +64,7 @@ it('restartGame 清掉未触发的定时器，并重新随机抽题', () => {
 it('onUnload 清理未触发的定时器，离开后不再改页面状态', () => {
   pick(correctOpt());
   page.onUnload();
-  jest.advanceTimersByTime(2000);
+  jest.advanceTimersByTime(21000);
   expect(page.data.currentQuestion).toBe(0);
 });
 
@@ -121,7 +121,7 @@ it('推进到下一题后百科结果才返回：不回填旧题（防串图）'
   wx.cloud.callFunction.mockImplementation((opts) => { pending = opts; });
   gotoNoPhotoQuestion();
   pick(correctOpt());                      // 作答后才有 1500ms 推进定时器
-  jest.advanceTimersByTime(1500);          // 推进到下一题（有图种，不触发二次补图）
+  jest.advanceTimersByTime(20000);          // 推进到下一题（有图种，不触发二次补图）
   pending.success({ result: { found: true, imageUrl: 'https://example.com/late.jpg' } });
   expect(page.data.currentBird.imageUrl).not.toBe('https://example.com/late.jpg');
 });
@@ -145,9 +145,20 @@ it('完赛态分享战绩卡落到活动中心；未完赛分享游戏入口', (
   page.onShareAppMessage();
   const before = page.onShareAppMessage();
   expect(before.path).toBe('/pages/activities/identification-game');
-  for (let i = 0; i < 4; i++) { pick(correctOpt()); jest.advanceTimersByTime(1500); }
+  for (let i = 0; i < 4; i++) { pick(correctOpt()); jest.advanceTimersByTime(20000); }
   const share = page.onShareAppMessage();
   expect(share.title).toContain('答对 4/4');
   expect(share.title).toContain('全对');
   expect(share.path).toBe('/pages/activities/activity-center');
+});
+
+it('揭示期为 20 秒：3 秒不推进、20 秒到点推进；点按可提前', () => {
+  pick(correctOpt());
+  jest.advanceTimersByTime(3000);
+  expect(page.data.currentQuestion).toBe(0);        // 旧时长 1500ms 已不再适用
+  jest.advanceTimersByTime(17000);
+  expect(page.data.currentQuestion).toBe(1);        // 20 秒到点
+  pick(correctOpt());
+  page.onRevealTap();
+  expect(page.data.currentQuestion).toBe(2);        // 点按提前仍可用
 });

@@ -34,9 +34,10 @@
         </button>
       </view>
 
-      <view class="feedback" wx:if="{{showResult}}">
+      <view class="feedback" wx:if="{{showResult}}" bindtap="onRevealTap">
         <text>{{feedback}}</text>
         <text class="correct-answer-text" wx:if="{{!gameCompleted}}">正确答案: {{correctAnswer}}</text>
+        <text class="reveal-hint">点按任意处继续</text>
       </view>
     </view>
   </block>

@@ -4,6 +4,9 @@ const { buildSpeciesPool, drawRound } = require('../../utils/soundGame');
 const { isCloudEnabled } = require('../../utils/config');
 const { formatLocalDate } = require('../../utils/date-utils');
 
+// 揭示期时长：与听声辨鸟对齐的 20 秒；揭示区点按可立即跳下一题
+const REVEAL_MS = 20000;
+
 Page({
   data: {
     gameBirds: [],
@@ -223,7 +226,23 @@ Page({
         });
         this.nextQuestion();
       }
-    }, 1500);
+    }, REVEAL_MS);
+  },
+
+  /** 揭示区点按：立即跳下一题（清掉未触发的自动推进，不双跳） */
+  onRevealTap() {
+    if (!this.data.showResult || !this._nextTimer) return;
+    clearTimeout(this._nextTimer);
+    this._nextTimer = null;
+    this._answering = false;
+
+    const nextQuestionIndex = this.data.currentQuestion + 1;
+    if (nextQuestionIndex >= this.data.gameBirds.length) {
+      this.endGame();
+    } else {
+      this.setData({ currentQuestion: nextQuestionIndex });
+      this.nextQuestion();
+    }
   },
 
   endGame() {

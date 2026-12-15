@@ -272,3 +272,11 @@
   color: var(--text-muted);
   margin: 8rpx 0 0;
 }
+
+.reveal-hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
