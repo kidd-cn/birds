@@ -98,8 +98,10 @@ function createWxMock(overrides = {}) {
         destroy: jest.fn(),
         _ended: null,
         onEnded: jest.fn((cb) => { audio._ended = cb; }),
-        onError: jest.fn(),
-        _fireEnded: () => { if (audio._ended) audio._ended(); }
+        _error: null,
+        onError: jest.fn((cb) => { audio._error = cb; }),
+        _fireEnded: () => { if (audio._ended) audio._ended(); },
+        _fireError: () => { if (audio._error) audio._error({ errMsg: 'play:fail' }); }
       };
       return audio;
     }),

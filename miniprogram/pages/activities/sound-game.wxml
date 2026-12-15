@@ -1,0 +1,85 @@
+<!-- pages/activities/sound-game.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">听声辨鸟</text>
+    <text class="score">得分: {{score}}/{{gameBirds.length}}</text>
+  </view>
+
+  <view class="progress-container">
+    <progress percent="{{completedProgress}}" stroke-width="6" activeColor="#2e8b57"/>
+    <text class="progress-text">{{currentQuestion + 1}} / {{gameBirds.length}}</text>
+  </view>
+
+  <block wx:if="{{gameStarted && !gameCompleted}}">
+    <view class="question-container" wx:if="{{currentBird}}">
+      <!-- 喇叭按钮：自动播过一遍，可停止/重播 -->
+      <view class="sound-controls">
+        <button class="sound-toggle-btn {{isSoundPlaying ? 'playing' : ''}}" bindtap="toggleSound">
+          {{isSoundPlaying ? '⏸ 停止' : '▶ 重播叫声'}}
+        </button>
+      </view>
+
+      <view class="options-container">
+        <button
+          wx:for="{{options}}"
+          wx:key="optionId"
+          class="option-button {{showResult && item.species === correctAnswer ? 'correct' : ''}} {{showResult && item.optionId === selectedAnswerId && item.species !== correctAnswer ? 'incorrect' : ''}}"
+          data-id="{{item.optionId}}"
+          bindtap="selectAnswer"
+          disabled="{{showResult}}"
+        >
+          {{item.species}}
+        </button>
+      </view>
+
+      <view class="feedback" wx:if="{{showResult}}">
+        <text>{{feedback}}</text>
+        <text class="correct-answer-text">正确答案: {{correctAnswer}}（{{currentBird.scientificName}}）</text>
+      </view>
+
+      <!-- 作答后揭示：正确鸟的照片 + 中文名 + 学名 -->
+      <view class="reveal-container" wx:if="{{showResult}}">
+        <image
+          src="{{currentBird.imageUrl || '/images/default-bird.jpg'}}"
+          mode="aspectFit"
+          class="reveal-image"
+          binderror="onImageError"
+          bindload="onImageLoad"
+        />
+        <text class="reveal-name">{{currentBird.species}}</text>
+        <text class="reveal-scientific">{{currentBird.scientificName}}</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="completion-screen" wx:if="{{gameCompleted}}">
+    <view class="completion-message">
+      <text class="completion-title">听声挑战完成！</text>
+      <text class="final-score">最终得分: {{score}}/{{gameBirds.length}}</text>
+      <text class="performance">
+        {{score / gameBirds.length >= 0.8 ? '耳朵灵！听声就能认鸟！' :
+          score / gameBirds.length >= 0.6 ? '不错！多听几遍就熟了！' :
+          '加油！去图鉴里听听它们的叫声吧'}}
+      </text>
+    </view>
+
+    <view class="detailed-results">
+      <text class="results-subtitle">答题详情:</text>
+      <view class="result-item" wx:for="{{questionResults}}" wx:key="questionNum">
+        <view class="result-header">
+          <text class="question-number">第{{item.questionNum}}题:</text>
+          <text class="result-status {{item.isCorrect ? 'correct' : 'incorrect'}}">{{item.isCorrect ? '✓' : '✗'}}</text>
+        </view>
+        <view class="result-content">
+          <text class="your-answer">正确答案: {{item.correctBird}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="buttons-container">
+      <button class="action-button restart" bindtap="restartGame">再来一局</button>
+      <button class="action-button exit" bindtap="exitGame">返回</button>
+      <button class="action-button share" open-type="share">分享战绩</button>
+    </view>
+  </view>
+</view>

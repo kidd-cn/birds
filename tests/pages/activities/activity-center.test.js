@@ -13,3 +13,11 @@ it('包含头像商店与我的成就两项，成就直达 achievements', () => 
   expect(wxml).toContain('我的成就');
   expect(wxml).toContain('goToAchievements');
 });
+
+it('听声辨鸟卡直达 sound-game 页', () => {
+  page.goToSoundGame();
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: './sound-game' });
+  const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/activities/activity-center.wxml'), 'utf8');
+  expect(wxml).toContain('听声辨鸟');
+  expect(wxml).toContain('goToSoundGame');
+});

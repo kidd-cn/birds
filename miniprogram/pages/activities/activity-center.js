@@ -24,6 +24,15 @@ Page({
   },
 
   /**
+   * 跳转到听声辨鸟页面
+   */
+  goToSoundGame() {
+    wx.navigateTo({
+      url: './sound-game'
+    });
+  },
+
+  /**
    * 跳转到知识问答页面
    */
   goToKnowledgeQuiz() {

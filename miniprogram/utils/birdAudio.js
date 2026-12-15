@@ -6,6 +6,7 @@
 let ctx = null;
 let playingKey = '';
 let onStateChange = null;
+let onErrorListener = null;
 
 function getCtx() {
   if (!ctx) {
@@ -18,6 +19,7 @@ function getCtx() {
     ctx.onError(() => {
       playingKey = '';
       if (onStateChange) onStateChange(false);
+      if (onErrorListener) onErrorListener();
     });
   }
   return ctx;
@@ -25,6 +27,11 @@ function getCtx() {
 
 function setStateListener(fn) {
   onStateChange = fn;
+}
+
+/** 播放出错通知（无参回调；页面可据此 toast 提示重播） */
+function setErrorListener(fn) {
+  onErrorListener = fn;
 }
 
 /**
@@ -62,6 +69,7 @@ function _reset() {
   ctx = null;
   playingKey = '';
   onStateChange = null;
+  onErrorListener = null;
 }
 
-module.exports = { toggle, stop, isPlaying, setStateListener, _reset };
+module.exports = { toggle, stop, isPlaying, setStateListener, setErrorListener, _reset };

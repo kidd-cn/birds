@@ -60,3 +60,16 @@ it('stop 主动停止', () => {
   expect(audio.stop).toHaveBeenCalled();
   expect(birdAudio.isPlaying('画眉')).toBe(false);
 });
+
+it('播放出错时复位状态并通知 error 监听器', () => {
+  const birdAudio = require('../../miniprogram/utils/birdAudio');
+  const onState = jest.fn(), onError = jest.fn();
+  birdAudio.setStateListener(onState);
+  birdAudio.setErrorListener(onError);
+  birdAudio.toggle('黑脸琵鹭', 'https://xeno-canto.org/134758/download', 26.8);
+  audio = getAudioMock();
+  audio._fireError();
+  expect(onState).toHaveBeenLastCalledWith(false);
+  expect(onError).toHaveBeenCalledTimes(1);
+  expect(birdAudio.isPlaying('黑脸琵鹭')).toBe(false);
+});
