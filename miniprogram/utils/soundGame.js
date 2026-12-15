@@ -2,12 +2,13 @@
  * 听声辨鸟题库。
  * 数据源：深圳鸟类大全（116 种）∩ BIRD_SOUNDS（116/116 全有），
  * 图片取该种「有独立实拍图」的本地记录（过 normalizeBirdImageUrl 的
- * 鸿蒙 WebP 守卫），无实拍图回退默认图——宁可听声认图，不冒用别种照片。
+ * 鸿蒙 WebP 守卫）；无实拍图保持空串（渲染层走占位块）——与地图页
+ * 同一纪律：不拿任何鸟种照片冒充答案，避免张冠李戴。
  */
 const { SIBIAO_BIRDS } = require('./shenzhenBirds');
 const { BIRD_SOUNDS } = require('./birdSounds');
 const { realBirdObservations } = require('./birdData');
-const { normalizeBirdImageUrl, DEFAULT_BIRD_IMAGE } = require('./image-utils');
+const { normalizeBirdImageUrl } = require('./image-utils');
 
 /** Fisher-Yates 洗牌：均匀分布（与 identification-game 同法，按设计裁决各自持有小实现） */
 function shuffle(list) {
@@ -23,7 +24,9 @@ function findSpeciesImage(name) {
   const record = realBirdObservations.find(
     bird => (bird.species === name || bird.commonName === name) && bird.hasDistinctPhoto !== false
   );
-  return record ? normalizeBirdImageUrl(record.imageUrl) : DEFAULT_BIRD_IMAGE;
+  // 无实拍图返回空串（渲染层占位块），绝不回退 default-bird.jpg——那是一张
+  // 真实鸟种的照片，配上别的鸟名就是张冠李戴（真机反馈 2026-12-16）
+  return record ? normalizeBirdImageUrl(record.imageUrl) : '';
 }
 
 /** 全量题池：每条 { id, species, commonName, scientificName, sound, imageUrl } */

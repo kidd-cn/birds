@@ -34,6 +34,11 @@ function setErrorListener(fn) {
   onErrorListener = fn;
 }
 
+/** 清除错误监听（页面卸载时调用，避免跨页残留 toast） */
+function clearErrorListener() {
+  onErrorListener = null;
+}
+
 /**
  * 播放/停止切换。
  * @param {number} [startTime] 从第几秒开始播（长录音跳过开头环境声；默认 0）
@@ -72,4 +77,4 @@ function _reset() {
   onErrorListener = null;
 }
 
-module.exports = { toggle, stop, isPlaying, setStateListener, setErrorListener, _reset };
+module.exports = { toggle, stop, isPlaying, setStateListener, setErrorListener, clearErrorListener, _reset };

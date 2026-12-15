@@ -37,17 +37,23 @@
         <text class="correct-answer-text">正确答案: {{correctAnswer}}（{{currentBird.scientificName}}）</text>
       </view>
 
-      <!-- 作答后揭示：正确鸟的照片 + 中文名 + 学名 -->
-      <view class="reveal-container" wx:if="{{showResult}}">
+      <!-- 作答后揭示：正确鸟的照片 + 中文名 + 学名（无实拍图走占位块，不冒用别种照片；点按可立即跳下一题） -->
+      <view class="reveal-container" wx:if="{{showResult}}" bindtap="onRevealTap">
         <image
-          src="{{currentBird.imageUrl || '/images/default-bird.jpg'}}"
+          wx:if="{{currentBird.imageUrl}}"
+          src="{{currentBird.imageUrl}}"
           mode="aspectFit"
           class="reveal-image"
           binderror="onImageError"
           bindload="onImageLoad"
         />
+        <view wx:else class="reveal-image reveal-placeholder">
+          <text class="reveal-placeholder-icon">🐦</text>
+          <text class="reveal-placeholder-text">暂无实拍图</text>
+        </view>
         <text class="reveal-name">{{currentBird.species}}</text>
         <text class="reveal-scientific">{{currentBird.scientificName}}</text>
+        <text class="reveal-hint">点按任意处继续</text>
       </view>
     </view>
   </block>

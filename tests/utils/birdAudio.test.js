@@ -73,3 +73,13 @@ it('播放出错时复位状态并通知 error 监听器', () => {
   expect(onError).toHaveBeenCalledTimes(1);
   expect(birdAudio.isPlaying('黑脸琵鹭')).toBe(false);
 });
+
+it('clearErrorListener 后播放出错不再通知', () => {
+  const birdAudio = require('../../miniprogram/utils/birdAudio');
+  const onError = jest.fn();
+  birdAudio.setErrorListener(onError);
+  birdAudio.clearErrorListener();
+  birdAudio.toggle('画眉', 'https://example.com/a.mp3');
+  getAudioMock()._fireError();
+  expect(onError).not.toHaveBeenCalled();
+});

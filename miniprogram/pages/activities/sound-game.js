@@ -5,8 +5,11 @@
 const pointsSystem = require('../../utils/points-system');
 const { buildQuestionPool, drawRound, buildOptions } = require('../../utils/soundGame');
 const birdAudio = require('../../utils/birdAudio');
-const { DEFAULT_BIRD_IMAGE } = require('../../utils/image-utils');
 const { formatLocalDate } = require('../../utils/date-utils');
+
+// 揭示期时长：照片+名+学名的阅读节奏（真机反馈 1500ms 太短，加长一倍；
+// 揭示区点按可立即跳下一题，节奏控制权留给用户）
+const REVEAL_MS = 3000;
 
 Page({
   data: {
@@ -99,6 +102,14 @@ Page({
     this.setData({ isSoundPlaying: playing });
   },
 
+  /** 揭示区点按：立即跳下一题（清掉未触发的自动推进，不双跳） */
+  onRevealTap() {
+    if (!this.data.showResult || !this._nextTimer) return;
+    clearTimeout(this._nextTimer);
+    this._nextTimer = null;
+    this.advanceAfterReveal();
+  },
+
   selectAnswer(e) {
     // 防连点：一题已作答且尚未推进时，忽略后续点击
     if (this._answering || this.data.showResult) return;
@@ -142,11 +153,11 @@ Page({
       completedProgress
     });
 
-    // 揭示约 1.5s（照片 + 名字 + 学名）后自动推进
+    // 揭示约 3s（照片 + 名字 + 学名）后自动推进；揭示区点按可提前
     this._nextTimer = setTimeout(() => {
       this._nextTimer = null;
       this.advanceAfterReveal();
-    }, 1500);
+    }, REVEAL_MS);
   },
 
   endGame() {
@@ -170,7 +181,12 @@ Page({
   },
 
   exitGame() {
-    wx.navigateBack();
+    // 分享卡可冷启动直达本页（页面栈仅一层），navigateBack 会静默失败——兜底回活动中心
+    if (wx.getCurrentPages && wx.getCurrentPages().length > 1) {
+      wx.navigateBack();
+    } else {
+      wx.reLaunch({ url: '/pages/activities/activity-center' });
+    }
   },
 
   onHide() {
@@ -207,6 +223,8 @@ Page({
   onUnload() {
     this.clearNextTimer();
     birdAudio.stop();
+    // 清掉本页注册的错误监听，避免离开后跨页弹「叫声加载失败」toast
+    birdAudio.clearErrorListener();
   },
 
   onShareAppMessage() {
@@ -226,9 +244,12 @@ Page({
   onImageLoad() {},
 
   onImageError() {
-    // 揭示图加载失败回退默认图；已是默认图则不再重复 setData
-    if (this.data.currentBird && this.data.currentBird.imageUrl !== DEFAULT_BIRD_IMAGE) {
-      this.setData({ 'currentBird.imageUrl': DEFAULT_BIRD_IMAGE });
+    // 揭示图加载失败：清空走占位块（不拿任何鸟种照片冒充，避免张冠李戴）
+    if (this.data.currentBird && this.data.currentBird.imageUrl) {
+      this.setData({
+        'currentBird.imageUrl': '',
+        'currentBird.hasDistinctPhoto': false
+      });
     }
   }
 });

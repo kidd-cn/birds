@@ -46,9 +46,10 @@ it('作答即停声；答对加分并揭示正确鸟照片', () => {
   expect(page.data.score).toBe(1);
   expect(page.data.showResult).toBe(true);
   expect(page.data.currentBird.imageUrl).not.toMatch(/webp/i);
-  expect(page.data.currentBird.imageUrl).toBeTruthy();
+  // 无实拍图为空串（占位块）；有则必须是该鸟自己的照片，绝不冒用别种
+  expect(page.data.currentBird.imageUrl === '' || page.data.currentBird.imageUrl !== '/images/default-bird.jpg').toBe(true);
   expect(wx.__storage.get('points-system').earnedKeys).toHaveProperty(`game-q:sound:${currentQuestion().id}`);
-  jest.advanceTimersByTime(1500);
+  jest.advanceTimersByTime(3000);
   expect(page.data.currentQuestion).toBe(1);
 });
 
@@ -59,7 +60,7 @@ it('1500ms 推进窗口内连点只记一题', () => {
 });
 
 it('答完 4 题结算，完赛积分 key 使用本地日期', () => {
-  for (let i = 0; i < 4; i++) { pick(correctOpt()); jest.advanceTimersByTime(1500); }
+  for (let i = 0; i < 4; i++) { pick(correctOpt()); jest.advanceTimersByTime(3000); }
   expect(page.data.gameCompleted).toBe(true);
   expect(page.data.score).toBe(4);
   expect(wx.__storage.get('points-system').earnedKeys).toHaveProperty('game-finish:sound:2026-12-16');
@@ -69,7 +70,7 @@ it('onHide 停声并挂起推进，onShow 回来立即续上不卡死', () => {
   pick(correctOpt());
   page.onHide();
   expect(audio.stop).toHaveBeenCalled();
-  jest.advanceTimersByTime(2000);
+  jest.advanceTimersByTime(3500);
   expect(page.data.currentQuestion).toBe(0);   // 藏匿期间定时器不跑
   page.onShow();
   expect(page.data.currentQuestion).toBe(1);   // 回来立即推进，不丢题
@@ -79,21 +80,21 @@ it('onUnload 停声且清理定时器', () => {
   pick(correctOpt());
   page.onUnload();
   expect(audio.stop).toHaveBeenCalled();
-  jest.advanceTimersByTime(2000);
+  jest.advanceTimersByTime(3500);
   expect(page.data.currentQuestion).toBe(0);
 });
 
 it('restartGame 重开并重新自动播放', () => {
   pick(wrongOpt());
   page.restartGame();
-  jest.advanceTimersByTime(2000);
+  jest.advanceTimersByTime(3500);
   expect(page.data.currentQuestion).toBe(0);
   expect(page.data.score).toBe(0);
   expect(freshAudio().play).toHaveBeenCalled();
 });
 
 it('完赛分享 payload：全对 4/4 带「全对」且落到活动中心', () => {
-  for (let i = 0; i < 4; i++) { pick(correctOpt()); jest.advanceTimersByTime(1500); }
+  for (let i = 0; i < 4; i++) { pick(correctOpt()); jest.advanceTimersByTime(3000); }
   const share = page.onShareAppMessage();
   expect(share.title).toContain('4/4');
   expect(share.title).toContain('全对');
@@ -110,4 +111,31 @@ it('播放失败时 toast 提示重播且状态复位', () => {
   audio._fireError();
   expect(wx.showToast).toHaveBeenCalledWith(expect.objectContaining({ icon: 'none' }));
   expect(page.data.isSoundPlaying).toBe(false);
+});
+
+it('揭示期点按可立即推进，未揭示时点按无效', () => {
+  page.onRevealTap();
+  expect(page.data.currentQuestion).toBe(0);   // 未作答时点按无效
+  pick(correctOpt());
+  expect(page.data.showResult).toBe(true);
+  page.onRevealTap();
+  expect(page.data.currentQuestion).toBe(1);   // 揭示期点按立即推进
+  jest.advanceTimersByTime(5000);
+  expect(page.data.currentQuestion).toBe(1);   // 原定时器已清，不双跳
+});
+
+it('onUnload 清掉 error 监听：离开后播放失败不再弹本页 toast', () => {
+  wx.showToast.mockClear();
+  page.onUnload();
+  freshAudio()._fireError();
+  expect(wx.showToast).not.toHaveBeenCalled();
+});
+
+it('页面栈只有本页时（分享卡冷启动）「返回」reLaunch 到活动中心', () => {
+  global.wx.getCurrentPages = jest.fn(() => [{}]);
+  page.exitGame();
+  expect(wx.reLaunch).toHaveBeenCalledWith({ url: '/pages/activities/activity-center' });
+  global.wx.getCurrentPages = jest.fn(() => [{}, {}]);
+  page.exitGame();
+  expect(wx.navigateBack).toHaveBeenCalled();
 });

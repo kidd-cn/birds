@@ -95,7 +95,6 @@ it('旧详情模态框已移除，WXML 无「未 provide」错字', () => {
 
 it('选中观鸟点时分享「{点名}观鸟指南」带 spot 深链；未选中保持原文案', () => {
   page.onShareAppMessage();
-  expect(wx.__storage).toBeDefined;
   const before = page.onShareAppMessage();
   expect(before.title).toBe('深圳观鸟点推荐');
   expect(before.path).toBe('/pages/birding-spots/birding-spots');

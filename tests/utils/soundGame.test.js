@@ -14,11 +14,15 @@ it('题池 116 条，与鸟种全集一一对应，字段完整', () => {
   });
 });
 
-it('imageUrl 无 WebP；每条至少为默认图兜底', () => {
+it('imageUrl 无 WebP；无实拍图回退空串走占位块（不冒用别种照片，张冠李戴守卫）', () => {
   buildQuestionPool().forEach(q => {
     expect(q.imageUrl).not.toMatch(/webp/i);
-    expect(q.imageUrl).toBeTruthy();
   });
+  // 有本地实拍图的种揭示其真实照片
+  expect(buildQuestionPool().find(q => q.species === '大白鹭').imageUrl).toBe('/images/alba.jpg');
+  // 无本地记录的种保持空串（渲染层占位），绝不落到 default-bird.jpg 冒名
+  expect(buildQuestionPool().find(q => q.species === '普通鸬鹚').imageUrl).toBe('');
+  expect(buildQuestionPool().every(q => q.imageUrl !== '/images/default-bird.jpg')).toBe(true);
 });
 
 it('drawRound 抽 count 条不重复且与池内条目全等', () => {
