@@ -34,7 +34,6 @@ Page({
     latitude: 22.547000,   // 深圳中心纬度
     scale: 12,
     markers: [],
-    nearbySpot: null,
     spotLayerOn: false,
     spotMarkers: [],
     spotCard: null,
@@ -310,23 +309,19 @@ Page({
   },
 
   /**
-   * 季节筛选：基于未筛选底表重算（避免 夏→全部 卡在子集）。
-   * 点位视图筛至空档：toast 提示并保持「全部」（防演示空地图事故）。
+   * 季节筛选：只改档位，渲染统一走 updateMapMarkers（唯一筛选点，见下）。
+   * 点位视图筛至空档：toast 提示并保持原档（防演示空地图事故）。
    */
   onSeasonFilter(e) {
     const filter = (e.currentTarget && e.currentTarget.dataset.filter) || e.filter || '全部';
-    // 从「全部」切出时快照底表；其余档位基于底表计算
-    if (this.data.seasonFilter === '全部' || !this._seasonBase) {
-      this._seasonBase = this.data.birdData;
-    }
     const base = this._seasonBase || this.data.birdData;
     const filtered = base.filter(b => matchSeason(b.season, filter));
     if (filtered.length === 0) {
       wx.showToast({ title: '该观鸟点暂无此季节记录', icon: 'none' });
       return;
     }
-    this.setData({ seasonFilter: filter, birdData: filtered });
-    this.updateMapMarkers(filtered);
+    this.setData({ seasonFilter: filter });
+    this.updateMapMarkers(base);
   },
 
   /**
@@ -697,7 +692,16 @@ Page({
   },
 
   updateMapMarkers(birdData, options = {}) {
-    const markers = this.buildBirdMarkers(birdData);
+    // 唯一筛选点：任何装载路径（云/本地/onSeasonFilter）都先重置底表，
+    // 再按当前季节档渲染——筛选激活时刷新不会让标记全量回显；
+    // 刷新后筛至空档则保持全量渲染（防演示空地图，档位不变）
+    this._seasonBase = birdData;
+    let effective = birdData;
+    if (this.data.seasonFilter !== '全部') {
+      const filtered = birdData.filter(b => matchSeason(b.season, this.data.seasonFilter));
+      if (filtered.length > 0) effective = filtered;
+    }
+    const markers = this.buildBirdMarkers(effective);
     const selectedSpot = wx.getStorageSync('selectedSpot');
     // 包围盒 + 安全边距：单条记录时矩形会退化为一个点，真机上 include-points
     // 对退化矩形表现不稳定（异常缩放/忽略标记），加 ±0.008°（约 1km）边距保证标记居中可见
@@ -727,7 +731,7 @@ Page({
 
     this.setData({
       markers: composedMarkers,
-      birdData,
+      birdData: effective,
       mapIncludePoints,
       ...(options.extra || {})
     });
@@ -878,7 +882,6 @@ Page({
         latitude: DEFAULT_MAP_CENTER.latitude,
         scale: DEFAULT_MAP_CENTER.scale,
         mapIncludePoints: [],
-        nearbySpot: null,
         spotCard: null
       });
     }

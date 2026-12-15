@@ -167,7 +167,7 @@ page {
   align-items: center;
   justify-content: space-between;
   /* 卡片式按钮：稍高静止高程 + 按下下沉（立体体系与全 app 按钮一致） */
-  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, 0.8), 0 10rpx 0 #b5ccbf, 0 18rpx 32rpx rgba(23, 86, 53, 0.28);
+  box-shadow: var(--shadow-button-green);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 

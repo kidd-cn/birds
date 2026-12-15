@@ -29,3 +29,10 @@ it('miniprogram 下所有 WXML 标签开闭配对', () => {
     expect({ file, errors: findUnbalancedTags(fs.readFileSync(file, 'utf8')) }).toEqual({ file, errors: [] });
   });
 });
+
+it('wx:key 不再用 index：仅 myObservations（append-only 无稳定 id）保留', () => {
+  const offenders = listWxml(path.join(REPO_ROOT, 'miniprogram'))
+    .filter(file => !file.endsWith('pages/index/index.wxml'))
+    .filter(file => fs.readFileSync(file, 'utf8').includes('wx:key="index"'));
+  expect(offenders).toEqual([]);
+});

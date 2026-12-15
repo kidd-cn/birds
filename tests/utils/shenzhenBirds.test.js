@@ -73,3 +73,10 @@ it('居留型终审修正：池鹭留鸟，林鹬/红颈滨鹬/翘嘴鹬冬候�
   expect(pick('红颈滨鹬')).toBe('冬候鸟');
   expect(pick('翘嘴鹬')).toBe('冬候鸟');
 });
+
+// 2026-12-16 学名审计锚点：采纳 IOC/懂鸟的新分类（依据见审计 commit）
+it('学名锚点：黑喉噪鹛 Pterorhinus chinensis、牛背鹭 Ardea coromanda', () => {
+  const { SIBIAO_BIRDS } = require('../../miniprogram/utils/shenzhenBirds');
+  expect(SIBIAO_BIRDS.find(b => b.name === '黑喉噪鹛').scientificName).toBe('Pterorhinus chinensis');
+  expect(SIBIAO_BIRDS.find(b => b.name === '牛背鹭').scientificName).toBe('Ardea coromanda');
+});

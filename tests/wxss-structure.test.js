@@ -19,3 +19,12 @@ it('.primary-btn:active 只含按压属性', () => {
   expect(active).not.toContain('max-width');
   expect(active).not.toContain('text-align');
 });
+
+it('键帽阴影色变体走 token：navigation/check-in 无硬编码，:root 有定义', () => {
+  const read = (p) => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
+  const app = read('miniprogram/app.wxss');
+  expect(app).toContain('--shadow-button-green:');
+  expect(app).toContain('--shadow-button-amber:');
+  expect(read('miniprogram/pages/navigation/navigation.wxss')).not.toContain('0 10rpx 0 #b5ccbf');
+  expect(read('miniprogram/pages/activities/check-in.wxss')).not.toContain('0 10rpx 0 #a36100');
+});

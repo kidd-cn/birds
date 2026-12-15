@@ -1,6 +1,6 @@
 <!-- miniprogram/components/star-rating/star-rating.wxml -->
 <view class="star-rating-container">
-  <view class="star-wrapper" wx:for="{{starArray}}" wx:key="index" catch:tap="onStarTap" data-index="{{index}}">
+  <view class="star-wrapper" wx:for="{{starArray}}" wx:key="*this" catch:tap="onStarTap" data-index="{{index}}">
     <text class="star {{index < currentRating ? 'filled' : 'empty'}} {{interactive ? 'interactive' : ''}}" style="font-size: {{size}}rpx; margin-right: {{spacing}}rpx;">
       {{starIcon}}
     </text>

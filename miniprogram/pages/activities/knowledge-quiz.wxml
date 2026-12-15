@@ -19,7 +19,7 @@
       <view class="options-container">
         <button
           wx:for="{{currentQuestionData.options}}"
-          wx:key="index"
+          wx:key="*this"
           class="option-button {{showResult && item === correctAnswer ? 'correct' : ''}} {{showResult && item === userAnswer && item !== correctAnswer ? 'incorrect' : ''}}"
           data-answer="{{item}}"
           bindtap="selectAnswer"

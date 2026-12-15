@@ -92,6 +92,7 @@
     <view class="my-obs-section">
       <text class="my-obs-header" bindtap="onToggleMyObs">我的观察（{{myObservations.length}}）{{myObsListOpen ? '▾' : '▸'}}</text>
       <view class="my-obs-list" wx:if="{{myObsListOpen}}">
+        <!-- myObservations 无稳定 id 且 append-only 不重排，index 键无实际风险（唯一保留处） -->
         <view class="my-obs-item" wx:for="{{myObservations}}" wx:key="index">
           <text class="my-obs-species">{{item.species}}</text>
           <text class="my-obs-meta">{{item.spotName}} · {{item.date}}</text>
