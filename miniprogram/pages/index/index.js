@@ -22,6 +22,7 @@ const ECO_POLYGON_POINTS = [
 ];
 const { matchesSpot, findSpotByName } = require('../../utils/birdingSpots');
 const { realBirdObservations } = require('../../utils/birdData');
+const { SIBIAO_BIRDS } = require('../../utils/shenzhenBirds');
 const { DEFAULT_BIRD_IMAGE, normalizeBirdImageUrl } = require('../../utils/image-utils');
 
 Page({
@@ -68,6 +69,12 @@ Page({
     if (selectedSpot) {
       wx.setStorageSync('selectedSpot', selectedSpot);
       this.applyMapCenterFromSpot(selectedSpot);
+    }
+
+    // 分享卡深链：白名单校验通过后走既有 pendingBirdSpecies 通道（装载完成后弹详情）
+    const sharedSpecies = this.resolveSharedSpecies(options);
+    if (sharedSpecies) {
+      wx.setStorageSync('pendingBirdSpecies', sharedSpecies);
     }
 
     this.loadBirdData()
@@ -899,13 +906,48 @@ Page({
   },
 
   /**
-   * 用户点击右上角分享
+   * 分享卡深链参数解析：species 白名单校验（严格命中鸟种名单、长度 ≤ 12），
+   * 畸形编码/非法值一律拒绝——参数只用于种名匹配，不进任何拼接路径
+   */
+  resolveSharedSpecies(options = {}) {
+    if (!options.species) return '';
+    let decoded;
+    try {
+      decoded = decodeURIComponent(options.species);
+    } catch (error) {
+      return '';
+    }
+    if (decoded.length > 12) return '';
+    return SIBIAO_BIRDS.some(bird => bird.name === decoded) ? decoded : '';
+  },
+
+  /**
+   * 动态分享卡：详情弹层开着时分享「发现鸟」+ 鸟图 + species 深链；
+   * 否则保持默认文案
    */
   onShareAppMessage() {
-    // 分享时返回的内容
+    const bird = this.data.currentBird;
+    if (this.data.showDetail && bird && bird.species) {
+      return {
+        title: `我在${bird.locationName || '深圳'}发现了${bird.commonName || bird.species}`,
+        path: `/pages/index/index?species=${encodeURIComponent(bird.species)}`,
+        imageUrl: bird.imageUrl || undefined
+      };
+    }
     return {
       title: '深圳鸟类分布图',
       path: '/pages/index/index'
+    };
+  },
+
+  /** 朋友圈分享：query 与好友分享卡同参（深链到同一详情） */
+  onShareTimeline() {
+    const bird = this.data.currentBird;
+    return {
+      title: '深圳鸟类分布图',
+      query: (this.data.showDetail && bird && bird.species)
+        ? `species=${encodeURIComponent(bird.species)}`
+        : ''
     };
   },
 

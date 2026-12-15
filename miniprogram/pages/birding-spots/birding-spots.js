@@ -1,5 +1,5 @@
 // pages/birding-spots/birding-spots.js
-const { getAllSpots, matchesSpot } = require('../../utils/birdingSpots');
+const { getAllSpots, matchesSpot, SHENZHEN_BIRDING_SPOTS } = require('../../utils/birdingSpots');
 const { realBirdObservations } = require('../../utils/birdData');
 
 Page({
@@ -30,6 +30,22 @@ Page({
         specialSpeciesCount: (spot.special_species || []).length
       }))
     });
+
+    // 分享卡深链：spot 白名单校验后按 selectSpot 同形态直接选中该点
+    if (options && options.spot) {
+      let name = '';
+      try {
+        name = decodeURIComponent(options.spot);
+      } catch (error) {
+        name = '';
+      }
+      const spot = SHENZHEN_BIRDING_SPOTS.find(s => s.name === name);
+      if (spot) {
+        this.setData({
+          selectedSpot: { ...spot, rating: typeof spot.rating === 'number' ? spot.rating : parseInt(spot.rating) || 0 }
+        });
+      }
+    }
   },
 
   /**
@@ -272,9 +288,17 @@ Page({
   },
 
   /**
-   * 用户点击右上角分享
+   * 动态分享卡：选中观鸟点时分享「{点名}观鸟指南」+ spot 深链；
+   * 未选中保持默认文案
    */
   onShareAppMessage() {
+    const spot = this.data.selectedSpot;
+    if (spot && spot.name) {
+      return {
+        title: `${spot.name}观鸟指南`,
+        path: `/pages/birding-spots/birding-spots?spot=${encodeURIComponent(spot.name)}`
+      };
+    }
     return {
       title: '深圳观鸟点推荐',
       path: '/pages/birding-spots/birding-spots'

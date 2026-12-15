@@ -528,3 +528,51 @@ it('详情叫声：无链接的鸟不渲染播放区（wxml 门控）', () => {
   expect(wxml).toContain('wx:if="{{currentBird.sound}}"');
   expect(wxml).toContain('sound.source');
 });
+
+// ---- 动态分享与 species 深链（2026-12-16）----
+
+it('深链 species 命中白名单时落地自动弹出该鸟详情', () => {
+  page.onLoad({ species: encodeURIComponent('黑脸琵鹭') });
+  expect(page.data.showDetail).toBe(true);
+  expect(page.data.currentBird.species).toBe('黑脸琵鹭');
+  expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);   // 一次性消费已清除
+});
+
+it('深链 species 白名单外不弹层、不触发百科降级', () => {
+  page.onLoad({ species: encodeURIComponent('不存在的鸟名字') });
+  expect(page.data.showDetail).toBe(false);
+  expect(wx.setClipboardData).not.toHaveBeenCalled();
+});
+
+it('深链 species 畸形百分号编码不抛错', () => {
+  expect(() => page.onLoad({ species: '%E0%A4%A' })).not.toThrow();
+  expect(page.data.showDetail).toBe(false);
+});
+
+it('详情态分享为「发现鸟」卡并带 species 深链；默认态保持原文案', () => {
+  page.onLoad({});
+  const bird = page.data.birdData.find(b => b.species === '黑脸琵鹭');
+  page.openBirdDetail(bird);
+  const share = page.onShareAppMessage();
+  expect(share.title).toBe('我在福田红树林生态公园发现了黑脸琵鹭');
+  expect(share.path).toBe(`/pages/index/index?species=${encodeURIComponent('黑脸琵鹭')}`);
+  expect(share.imageUrl).toBe(bird.imageUrl);
+  page.closeDetail();
+  const fallback = page.onShareAppMessage();
+  expect(fallback.title).toBe('深圳鸟类分布图');
+  expect(fallback.path).toBe('/pages/index/index');
+});
+
+it('onShareTimeline：详情态 query 带 species，默认态为空', () => {
+  page.onLoad({});
+  const bird = page.data.birdData.find(b => b.species === '黑脸琵鹭');
+  page.openBirdDetail(bird);
+  expect(page.onShareTimeline().query).toBe(`species=${encodeURIComponent('黑脸琵鹭')}`);
+  page.closeDetail();
+  expect(page.onShareTimeline().query).toBe('');
+});
+
+it('详情弹层有 open-type=share 分享按钮入口', () => {
+  const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/index/index.wxml'), 'utf8');
+  expect(wxml).toContain('open-type="share"');
+});

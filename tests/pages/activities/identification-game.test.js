@@ -74,3 +74,14 @@ it('completeBirdData.js 已删除且源码无残留引用', () => {
 });
 
 afterAll(() => { if (ORIGINAL_TZ === undefined) delete process.env.TZ; else process.env.TZ = ORIGINAL_TZ; });
+
+it('完赛态分享战绩卡落到活动中心；未完赛分享游戏入口', () => {
+  page.onShareAppMessage();
+  const before = page.onShareAppMessage();
+  expect(before.path).toBe('/pages/activities/identification-game');
+  for (let i = 0; i < 4; i++) { pick(correctOpt()); jest.advanceTimersByTime(1500); }
+  const share = page.onShareAppMessage();
+  expect(share.title).toContain('答对 4/4');
+  expect(share.title).toContain('全对');
+  expect(share.path).toBe('/pages/activities/activity-center');
+});

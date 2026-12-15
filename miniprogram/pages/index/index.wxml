@@ -150,6 +150,9 @@
         <text class="bird-sound-credit">声音：{{currentBird.sound.artist}} · {{currentBird.sound.license}} · {{currentBird.sound.source}}</text>
       </view>
 
+      <!-- 分享入口可见化：与右上角菜单同一份动态分享卡 -->
+      <button class="detail-share-btn" open-type="share">分享给朋友</button>
+
       <!-- 附加信息（元数据同款版式）。百科词条按本地格式呈现可用字段：
            地点标「特色鸟种」出处、栖息环境取所选点；时间/观察者无数据行隐藏 -->
       <view class="bird-additional-info" wx:if="{{!currentBird.fromBaike || currentBird.locationName}}">

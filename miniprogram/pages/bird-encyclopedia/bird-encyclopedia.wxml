@@ -73,6 +73,9 @@
         <text class="bird-sound-credit">声音：{{currentBird.sound.artist}} · {{currentBird.sound.license}} · {{currentBird.sound.source}}</text>
       </view>
 
+      <!-- 分享入口可见化：与右上角菜单同一份鸟种分享卡 -->
+      <button class="detail-share-btn" open-type="share">分享给朋友</button>
+
       <!-- 元信息行按字段门控：百科卡无上下文字段则整行隐藏 -->
       <view class="bird-additional-info" wx:if="{{!currentBird.fromBaike || currentBird.locationName}}">
         <view class="info-item" wx:if="{{currentBird.locationName}}">

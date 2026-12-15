@@ -206,6 +206,24 @@ Page({
     });
   },
 
+  /**
+   * 动态分享卡：完赛态分享战绩（「识鸟挑战答对 X/4」全对加「全对！」），
+   * 接收方落到活动中心；未完赛分享游戏入口
+   */
+  onShareAppMessage() {
+    if (this.data.gameCompleted) {
+      const allCorrect = this.data.score === this.data.gameBirds.length;
+      return {
+        title: `识鸟挑战答对 ${this.data.score}/${this.data.gameBirds.length}${allCorrect ? '，全对！' : ''}`,
+        path: '/pages/activities/activity-center'
+      };
+    }
+    return {
+      title: '识鸟挑战 · 看图认鸟',
+      path: '/pages/activities/identification-game'
+    };
+  },
+
   // 清掉尚未触发的推进定时器，避免重开/离开后残留回调改页面状态
   clearNextTimer() {
     if (this._nextTimer) {

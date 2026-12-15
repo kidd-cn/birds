@@ -26,7 +26,7 @@ Page({
     currentBird: {}
   },
 
-  onLoad() {
+  onLoad(options) {
     birdAudio.setStateListener((playing) => this.setData({ isSoundPlaying: playing }));
     const regionMap = buildSpeciesRegions();
     const classMap = { 留鸟: 'badge-resident', 冬候鸟: 'badge-winter', 夏候鸟: 'badge-summer', 旅鸟: 'badge-passage' };
@@ -51,6 +51,58 @@ Page({
       .concat(PLACE_GROUPS.map((g) => ({ label: g.label, items: g.places })))
       .concat([{ label: '生境类型', items: HABITATS }]);
     this.setData({ birds, filtered: birds, count: birds.length, regionGroups });
+
+    // 分享卡深链：白名单校验后走与列表点按同一详情链路
+    const sharedSpecies = this.resolveSharedSpecies(options);
+    if (sharedSpecies) {
+      this.openSpeciesDetail(sharedSpecies);
+    }
+  },
+
+  /**
+   * 分享卡深链参数解析：species 白名单校验（严格命中鸟种名单、长度 ≤ 12），
+   * 畸形编码/非法值一律拒绝——与地图页同一份校验口径
+   */
+  resolveSharedSpecies(options = {}) {
+    if (!options.species) return '';
+    let decoded;
+    try {
+      decoded = decodeURIComponent(options.species);
+    } catch (error) {
+      return '';
+    }
+    if (decoded.length > 12) return '';
+    return SIBIAO_BIRDS.some(bird => bird.name === decoded) ? decoded : '';
+  },
+
+  /**
+   * 动态分享卡：详情卡打开时分享鸟种卡（名 + 学名）+ species 深链；
+   * 否则为大全省广卡
+   */
+  onShareAppMessage() {
+    const bird = this.data.currentBird;
+    if (this.data.showDetail && bird && (bird.species || bird.name)) {
+      const name = bird.species || bird.name;
+      return {
+        title: bird.scientificName ? `${name} · ${bird.scientificName}` : name,
+        path: `/pages/bird-encyclopedia/bird-encyclopedia?species=${encodeURIComponent(name)}`,
+        imageUrl: bird.imageUrl || undefined
+      };
+    }
+    return {
+      title: '深圳鸟类大全 · 116 种',
+      path: '/pages/bird-encyclopedia/bird-encyclopedia'
+    };
+  },
+
+  /** 朋友圈分享：query 与好友分享卡同参 */
+  onShareTimeline() {
+    const bird = this.data.currentBird;
+    const name = this.data.showDetail && bird ? (bird.species || bird.name) : '';
+    return {
+      title: '深圳鸟类大全 · 116 种',
+      query: name ? `species=${encodeURIComponent(name)}` : ''
+    };
   },
 
   /** 下拉选择器：先类型后区域，开合互斥（选类型时收区域，反之亦然） */
@@ -99,6 +151,14 @@ Page({
   onBirdTap(e) {
     const name = e.currentTarget.dataset.name;
     if (!name) return;
+    this.openSpeciesDetail(name);
+  },
+
+  /**
+   * 打开一个鸟种详情：本地记录命中 → 记录详情；未命中 → 百科合成；
+   * 云不可用 → 复制链接降级。列表点按与分享深链共用此入口。
+   */
+  openSpeciesDetail(name) {
     const local = realBirdObservations.find((bird) => bird.species === name || bird.commonName === name);
     if (local) {
       this.openBirdDetail(local);
