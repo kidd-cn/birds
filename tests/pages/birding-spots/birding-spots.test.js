@@ -114,3 +114,9 @@ it('深链 spot 白名单外不选中', () => {
   page.onLoad({ spot: encodeURIComponent('不存在的公园') });
   expect(page.data.selectedSpot).toBe(null);
 });
+
+it('真机反馈:首页/深链带 spot 进入 = 「查看详情」后的形态(详情面板打开)', () => {
+  page.onLoad({ spot: '深圳湾公园' });
+  expect(page.data.selectedSpot.name).toBe('深圳湾公园');
+  expect(page.data.showParkDetails).toBe(true);
+});
