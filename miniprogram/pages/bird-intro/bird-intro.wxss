@@ -1,0 +1,45 @@
+.container {
+  padding: 0 0 40rpx;
+  background: var(--gradient-page);
+  min-height: 100vh;
+}
+
+/* 开篇导语卡 */
+.intro-card {
+  background: var(--bg-card);
+  margin: 20rpx;
+  border-radius: var(--radius-card);
+  padding: 30rpx;
+  box-shadow: var(--shadow-card);
+}
+
+.intro-lede {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  line-height: 1.8;
+}
+
+/* 内容分节 */
+.section {
+  background: var(--bg-card);
+  margin: 0 20rpx 20rpx;
+  border-radius: var(--radius-card);
+  padding: 30rpx;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--primary-green);
+  margin-bottom: 16rpx;
+}
+
+.section-p {
+  font-size: 27rpx;
+  color: var(--text-primary);
+  line-height: 1.8;
+  margin-bottom: 14rpx;
+}
