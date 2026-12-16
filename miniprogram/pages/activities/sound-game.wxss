@@ -218,7 +218,7 @@
 .detailed-results {
   margin: 20px 0;
   padding: 15px;
-  background-color: white;
+  background-color: var(--bg-card);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }

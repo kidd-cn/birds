@@ -184,6 +184,7 @@
   gap: 20rpx;
 }
 
+/* 局部装饰色:徽章墙金底,刻意保留不走 token */
 .badge-item {
   width: 30%;
   background: linear-gradient(135deg, #fff8e1, #fff3cd);
@@ -274,6 +275,7 @@
   transition: all 0.3s ease;
 }
 
+/* 局部装饰色:称号达成绿渐变,刻意保留 */
 .rank-item.active {
   background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
 }
