@@ -2,8 +2,8 @@
   display: flex;
   align-items: center;
   padding: 24rpx;
-  background: #fff;
-  border-radius: 16rpx;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
   margin-bottom: 16rpx;
 }
 
