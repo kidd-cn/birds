@@ -103,17 +103,17 @@ it('真机反馈:速览区 flex 撑满剩余高度(地图用显式高度——�
   expect(wxss).not.toMatch(/\.mini-map\s*\{[^}]*flex:\s*1/);
 });
 
-it('真机反馈:地图是活的——显式高度可见、可缩放平移、点标记进观鸟点概览页', () => {
+it('真机反馈:地图是活的——显式高度可见、可缩放平移、点标记跳对应观鸟点', () => {
   page.onLoad();
   const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxml'), 'utf8');
   expect(wxml).toContain('enable-zoom="{{true}}"');
   expect(wxml).toContain('enable-scroll="{{true}}"');
-  expect(wxml).toContain('bindmarkertap="goSpots"');
+  expect(wxml).toContain('bindmarkertap="onMarkerTap"');
   const wxss = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxss'), 'utf8');
   expect(wxss).toMatch(/\.mini-map\s*\{[^}]*height:\s*\d+rpx/);   // 原生组件必须显式高度,flex 推导会渲染 0
-  // 点标记 → 观鸟点概览页(用户拍板:不自动选中单点)
+  // 点标记 → 带 spot 参数直达该观鸟点详情
   page.onMarkerTap({ detail: { markerId: 2 } });
-  expect(wx.navigateTo).toHaveBeenCalledWith({ url: '/pages/birding-spots/birding-spots' });
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: `/pages/birding-spots/birding-spots?spot=${encodeURIComponent(BIRDING_SPOTS[1].name)}` });
 });
 
 it('真机反馈:默认视野显示全部观鸟点(中心=六点质心,scale 放宽)', () => {
@@ -128,13 +128,10 @@ it('真机反馈:默认视野显示全部观鸟点(中心=六点质心,scale 放
   expect(wxml).toMatch(/scale="1[01]"/);
 });
 
-it('真机反馈:速览区观鸟点行进观鸟点概览页(用户拍板:不自动选中单点)', () => {
+it('真机反馈:速览区观鸟点行直达该点详情(与地图标记同一链路)', () => {
   page.onLoad();
-  const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxml'), 'utf8');
-  expect(wxml).toContain('bindtap="goSpots"');
-  expect(wxml).not.toContain('onSpotTap');
   page.onSpotTap({ currentTarget: { dataset: { name: BIRDING_SPOTS[0].name } } });
   page.onSpotTap({ currentTarget: { dataset: { name: BIRDING_SPOTS[1].name } } });
-  expect(wx.navigateTo).toHaveBeenCalledWith({ url: '/pages/birding-spots/birding-spots' });
-  expect(wx.navigateTo).toHaveBeenCalledTimes(2);
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: `/pages/birding-spots/birding-spots?spot=${encodeURIComponent(BIRDING_SPOTS[0].name)}` });
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: `/pages/birding-spots/birding-spots?spot=${encodeURIComponent(BIRDING_SPOTS[1].name)}` });
 });
