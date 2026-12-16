@@ -16,7 +16,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '深圳湾公园',
     aliases: [],
     location: '深圳市南山区望海路1408号',
-    coordinates: { latitude: 22.524500, longitude: 113.988100 },
+    coordinates: { latitude: 22.518986, longitude: 113.963039 },
     radius: 1.5,
     area: '128.74公顷',
     openingHours: '6:00-23:00',
