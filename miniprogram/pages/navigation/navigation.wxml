@@ -43,11 +43,12 @@
          latitude="22.52"
          longitude="113.99"
          markers="{{spotMarkers}}"
-         enable-zoom="{{false}}"
-         enable-scroll="{{false}}"
+         enable-zoom="{{true}}"
+         enable-scroll="{{true}}"
          enable-rotate="{{false}}"
          show-location="{{false}}"
-         enable-poi="{{true}}"></map>
+         enable-poi="{{true}}"
+         bindmarkertap="onMarkerTap"></map>
     <view class="spot-row" wx:for="{{spotPreview}}" wx:key="name" bindtap="goSpots">
       <view class="spot-texts">
         <text class="spot-name">{{item.name}}</text>

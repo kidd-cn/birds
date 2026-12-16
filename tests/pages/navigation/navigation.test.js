@@ -95,9 +95,23 @@ it('真机反馈:速览区用真地图缩略图(原生 map + 6 点标记),不再
   expect(wxml).not.toContain('map-pin');   // CSS 假针脚移除
 });
 
-it('真机反馈:地图缩略图撑满首页剩余高度,底部不留白(flex 填充)', () => {
+it('真机反馈:速览区 flex 撑满剩余高度(地图用显式高度——原生组件不吃 flex 推导)', () => {
   const wxss = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxss'), 'utf8');
   expect(wxss).toMatch(/\.container\s*\{[^}]*display:\s*flex[^}]*flex-direction:\s*column/);
   expect(wxss).toMatch(/\.spot-section\s*\{[^}]*flex:\s*1/);
-  expect(wxss).toMatch(/\.mini-map\s*\{[^}]*flex:\s*1/);
+  expect(wxss).toMatch(/\.mini-map\s*\{[^}]*height:\s*\d+rpx/);
+  expect(wxss).not.toMatch(/\.mini-map\s*\{[^}]*flex:\s*1/);
+});
+
+it('真机反馈:地图是活的——显式高度可见、可缩放平移、点标记跳对应观鸟点', () => {
+  page.onLoad();
+  const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxml'), 'utf8');
+  expect(wxml).toContain('enable-zoom="{{true}}"');
+  expect(wxml).toContain('enable-scroll="{{true}}"');
+  expect(wxml).toContain('bindmarkertap="onMarkerTap"');
+  const wxss = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxss'), 'utf8');
+  expect(wxss).toMatch(/\.mini-map\s*\{[^}]*height:\s*\d+rpx/);   // 原生组件必须显式高度,flex 推导会渲染 0
+  // 点标记 → 带 spot 参数直达该观鸟点详情
+  page.onMarkerTap({ detail: { markerId: 2 } });
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: `/pages/birding-spots/birding-spots?spot=${encodeURIComponent(BIRDING_SPOTS[1].name)}` });
 });

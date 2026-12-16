@@ -126,7 +126,7 @@
   margin-top: 2rpx;
 }
 
-/* 观鸟点速览(flex:1 吃掉剩余高度,地图随之撑满,页面底部不留白) */
+/* 观鸟点速览 */
 .spot-section {
   padding: 0 20rpx;
   flex: 1;
@@ -136,8 +136,8 @@
 
 .mini-map {
   width: 100%;
-  flex: 1;
-  min-height: 128rpx;
+  /* 原生组件不吃 flex 推导高度,必须显式 rpx(否则渲染 0 = 地图消失) */
+  height: 520rpx;
   border-radius: var(--radius-card);
 }
 

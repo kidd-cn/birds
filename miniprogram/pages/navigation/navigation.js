@@ -85,5 +85,14 @@ Page({
   goIdentification() { wx.navigateTo({ url: '/pages/activities/identification-game' }); },
   goCheckIn() { wx.navigateTo({ url: '/pages/activities/check-in' }); },
   goQuiz() { wx.navigateTo({ url: '/pages/activities/knowledge-quiz' }); },
-  goSpots() { wx.navigateTo({ url: '/pages/birding-spots/birding-spots' }); }
+  goSpots() { wx.navigateTo({ url: '/pages/birding-spots/birding-spots' }); },
+
+  /** 点地图标记:直达该观鸟点详情 */
+  onMarkerTap(e) {
+    const markerId = e && e.detail && e.detail.markerId;
+    const list = birdingSpots.SHENZHEN_BIRDING_SPOTS;
+    const spot = list.find((s, i) => i + 1 === markerId);
+    if (!spot) return;
+    wx.navigateTo({ url: `/pages/birding-spots/birding-spots?spot=${encodeURIComponent(spot.name)}` });
+  }
 });
