@@ -11,8 +11,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 24rpx 30rpx;
-  background: #fff;
-  border-radius: 16rpx;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
   margin-bottom: 20rpx;
 }
 
@@ -36,7 +36,7 @@
 .progress-indicator {
   background: var(--primary-green);
   padding: 10rpx 24rpx;
-  border-radius: 30rpx;
+  border-radius: var(--radius-card);
 }
 
 .progress-text {
@@ -56,14 +56,14 @@
 }
 
 .question-card {
-  background: #fff;
-  border-radius: 24rpx;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
   padding: 30rpx;
 }
 
 .guide-box {
   background: var(--icon-bg);
-  border-radius: 16rpx;
+  border-radius: var(--radius-card);
   padding: 24rpx;
   margin-bottom: 24rpx;
 }
@@ -77,7 +77,7 @@
 .question-image {
   width: 100%;
   height: 350rpx;
-  border-radius: 16rpx;
+  border-radius: var(--radius-card);
   margin-bottom: 24rpx;
 }
 
@@ -105,12 +105,12 @@
 }
 
 .complete-card {
-  background: #fff;
-  border-radius: 32rpx;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
   padding: 50rpx 40rpx;
   text-align: center;
   width: 100%;
-  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-modal);
 }
 
 .success-icon-wrapper {
@@ -122,7 +122,7 @@
   align-items: center;
   justify-content: center;
   margin: 0 auto 30rpx;
-  box-shadow: 0 8rpx 24rpx rgba(76, 175, 80, 0.3);
+  box-shadow: var(--shadow-active);
 }
 
 .success-icon {
@@ -269,9 +269,9 @@
 }
 
 .action-btn.achievements {
-  background: linear-gradient(135deg, #ffc107, #ff9800);
+  background: var(--gradient-amber);
   color: #fff;
-  box-shadow: 0 4rpx 16rpx rgba(255, 152, 0, 0.3);
+  box-shadow: var(--shadow-button-amber);
 }
 
 .action-btn.achievements .btn-icon {

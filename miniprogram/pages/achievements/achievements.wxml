@@ -10,17 +10,6 @@
     <text class="shop-arrow">›</text>
   </view>
 
-  <!-- 顶部Banner -->
-  <view class="top-banner">
-    <view class="banner-content">
-      <text class="banner-title">🏆 我的成就</text>
-      <text class="banner-subtitle">观鸟学堂学习成果</text>
-    </view>
-    <view class="banner-decoration">
-      <text class="banner-icon">🎓</text>
-    </view>
-  </view>
-
   <!-- 称号卡片 -->
   <view class="title-card">
     <view class="title-badge-large">
@@ -58,13 +47,6 @@
           <text class="stat-max">/{{totalBadges}}</text>
         </view>
         <text class="stat-label">获得徽章</text>
-      </view>
-      <view class="stat-item">
-        <view class="stat-ring">
-          <text class="stat-value">{{schoolCorrectTotal}}</text>
-          <text class="stat-max">题</text>
-        </view>
-        <text class="stat-label">学堂答对</text>
       </view>
     </view>
 

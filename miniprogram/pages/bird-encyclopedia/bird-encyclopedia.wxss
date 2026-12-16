@@ -84,7 +84,7 @@
 .residency-badge {
   font-size: 20rpx;
   padding: 4rpx 14rpx;
-  border-radius: 16rpx;
+  border-radius: var(--radius-small);
   background: var(--icon-bg);
   color: #175635;
   font-weight: bold;
@@ -197,7 +197,7 @@
   object-fit: cover;
   display: block;
   margin: 0 auto;
-  border-radius: 10rpx;
+  border-radius: var(--radius-card);
 }
 
 .image-preview-overlay {

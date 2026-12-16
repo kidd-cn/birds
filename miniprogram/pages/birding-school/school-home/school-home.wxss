@@ -26,10 +26,10 @@
 .progress-badge {
   margin-top: 20rpx;
   display: inline-block;
-  background: #fff;
+  background: var(--bg-card);
   padding: 12rpx 30rpx;
-  border-radius: 30rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .progress-text {
@@ -53,7 +53,7 @@
   background: var(--gradient-primary);
   color: #fff;
   padding: 8rpx 24rpx;
-  border-radius: 24rpx;
+  border-radius: var(--radius-card);
   font-size: 24rpx;
   margin: 16rpx 24rpx;
 }

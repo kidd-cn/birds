@@ -27,10 +27,11 @@ page {
   --shadow-card: 0 4rpx 12rpx rgba(46, 139, 87, 0.1);
   --shadow-modal: 0 8rpx 32rpx rgba(0, 0, 0, 0.15);
 
-  /* 圆角 */
-  --radius-card: 15rpx;
+  /* 圆角（2026-12-17 对齐实践：卡片档 15→20rpx；新增胶囊档） */
+  --radius-card: 20rpx;
   --radius-small: 8rpx;
   --radius-large: 20rpx;
+  --radius-pill: 50rpx;
 
   /* 功能色 */
   --success: #27ae60;             /* 成功状态 */
@@ -41,14 +42,25 @@ page {
   /* 渐变与图标底色（2026-12-12 精修新增） */
   --gradient-primary: linear-gradient(135deg, #2e8b57, #3cb371);
   --icon-bg: #e8f5e9;
+  /* 页面渐变底（2026-12-17 自各页手写字面量搬迁归一） */
+  --gradient-page: linear-gradient(180deg, #e8f5e9 0%, #f0f8f4 100%);
+  /* 琥珀渐变（奖励感按钮专用：签到/成就海报/成就入口） */
+  --gradient-amber: linear-gradient(135deg, #ffc107, #ff9800);
   /* 键帽式立体 v4：深色侧棱强化明暗对比——立体的本质是棱与面的色差 */
   --shadow-button: inset 0 3rpx 0 rgba(255, 255, 255, 0.5), inset 0 -4rpx 6rpx rgba(0, 0, 0, 0.15), 0 10rpx 0 #175635, 0 18rpx 30rpx rgba(23, 86, 53, 0.35);
   --shadow-button-press: inset 0 2rpx 0 rgba(255, 255, 255, 0.4), 0 3rpx 0 #175635, 0 5rpx 10rpx rgba(23, 86, 53, 0.3);
   --shadow-button-neutral: inset 0 2rpx 0 rgba(255, 255, 255, 0.3), 0 6rpx 0 #4d585a, 0 12rpx 18rpx rgba(0, 0, 0, 0.25);
   --shadow-button-neutral-press: 0 2rpx 0 #4d585a, 0 3rpx 6rpx rgba(0, 0, 0, 0.22);
-  /* 色变体键帽（浅绿/琥珀），取值自 navigation/check-in 原硬编码搬迁 */
+  /* 色变体键帽（浅绿/琥珀/蓝），取值自 navigation/check-in/quiz 组件原硬编码搬迁 */
   --shadow-button-green: inset 0 2rpx 0 rgba(255, 255, 255, 0.8), 0 10rpx 0 #b5ccbf, 0 18rpx 32rpx rgba(23, 86, 53, 0.28);
+  --shadow-button-green-press: 0 3rpx 0 #b5ccbf, 0 6rpx 12rpx rgba(23, 86, 53, 0.25);
   --shadow-button-amber: inset 0 3rpx 0 rgba(255, 255, 255, 0.4), inset 0 -4rpx 6rpx rgba(0, 0, 0, 0.12), 0 10rpx 0 #a36100, 0 18rpx 30rpx rgba(166, 109, 0, 0.35);
+  --shadow-button-amber-press: 0 3rpx 0 #a36100, 0 5rpx 10rpx rgba(166, 109, 0, 0.3);
+  /* 蓝键帽：答题确认语义色（quiz-fill/quiz-sort 搬迁），勿改绿——与选项对错反馈混淆 */
+  --shadow-button-blue: inset 0 3rpx 0 rgba(255, 255, 255, 0.4), inset 0 -4rpx 6rpx rgba(0, 0, 0, 0.12), 0 10rpx 0 #1a5c8a, 0 18rpx 30rpx rgba(26, 92, 138, 0.35);
+  --shadow-button-blue-press: 0 3rpx 0 #1a5c8a, 0 5rpx 10rpx rgba(26, 92, 138, 0.3);
+  /* 选中态绿光晕（观鸟点选中卡等），取值自 birding-spots 原硬编码搬迁 */
+  --shadow-active: 0 4rpx 16rpx rgba(46, 139, 87, 0.3);
 
   background-color: var(--bg-page);
   color: var(--text-primary);
@@ -138,7 +150,7 @@ page {
   padding: 20rpx;
   background: var(--gradient-primary);
   color: white;
-  border-radius: 10rpx;
+  border-radius: var(--radius-small);
   text-align: center;
   box-shadow: var(--shadow-button);
 }

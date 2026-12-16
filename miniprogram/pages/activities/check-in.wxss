@@ -62,7 +62,7 @@
 .checkin-button {
   width: 100%;
   padding: 15px;
-  border-radius: 25px;
+  border-radius: var(--radius-pill);
   border: none;
   font-size: 18px;
   font-weight: bold;
@@ -149,7 +149,7 @@
 .achievements:active {
   opacity: 0.85;
   transform: translateY(4rpx);
-  box-shadow: 0 3rpx 0 #a36100, 0 5rpx 10rpx rgba(166, 109, 0, 0.3);
+  box-shadow: var(--shadow-button-amber-press);
 }
 
 .exit {
