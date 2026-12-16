@@ -40,8 +40,9 @@
   </view>
   <view class="spot-section">
     <map class="mini-map"
-         latitude="22.52"
-         longitude="113.99"
+         latitude="{{mapCenter.latitude}}"
+         longitude="{{mapCenter.longitude}}"
+         scale="11"
          markers="{{spotMarkers}}"
          enable-zoom="{{true}}"
          enable-scroll="{{true}}"

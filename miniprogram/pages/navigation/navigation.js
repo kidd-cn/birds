@@ -21,6 +21,7 @@ Page({
   data: {
     headerPadTop: 44,   // px,沉浸头避让状态栏(取值 statusBarHeight,缺省兜底)
     greeting: '',
+    mapCenter: { latitude: 22.52, longitude: 113.99 },   // 兜底,onLoad 后取六点质心
     spotPreview: [],    // 前 2 点:{name, habitat, specialCount, specialName}
     spotMarkers: [],    // 真地图缩略图标记(6 点)
     spotTotal: 0
@@ -53,6 +54,11 @@ Page({
   loadSpotPreview() {
     const list = birdingSpots.SHENZHEN_BIRDING_SPOTS;
     this.setData({
+      // 默认视野:六点质心 + 放宽 scale,保证开屏即见全部观鸟点
+      mapCenter: {
+        latitude: list.reduce((a, s) => a + s.coordinates.latitude, 0) / list.length,
+        longitude: list.reduce((a, s) => a + s.coordinates.longitude, 0) / list.length
+      },
       spotPreview: list.slice(0, 2).map((s) => ({
         name: s.name,
         habitat: s.habitat || '',

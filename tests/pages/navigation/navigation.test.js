@@ -115,3 +115,15 @@ it('真机反馈:地图是活的——显式高度可见、可缩放平移、点
   page.onMarkerTap({ detail: { markerId: 2 } });
   expect(wx.navigateTo).toHaveBeenCalledWith({ url: `/pages/birding-spots/birding-spots?spot=${encodeURIComponent(BIRDING_SPOTS[1].name)}` });
 });
+
+it('真机反馈:默认视野显示全部观鸟点(中心=六点质心,scale 放宽)', () => {
+  page.onLoad();
+  const lat = BIRDING_SPOTS.reduce((a, s) => a + s.coordinates.latitude, 0) / BIRDING_SPOTS.length;
+  const lng = BIRDING_SPOTS.reduce((a, s) => a + s.coordinates.longitude, 0) / BIRDING_SPOTS.length;
+  expect(page.data.mapCenter.latitude).toBeCloseTo(lat, 5);
+  expect(page.data.mapCenter.longitude).toBeCloseTo(lng, 5);
+  const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxml'), 'utf8');
+  expect(wxml).toContain('latitude="{{mapCenter.latitude}}"');
+  expect(wxml).toContain('longitude="{{mapCenter.longitude}}"');
+  expect(wxml).toMatch(/scale="1[01]"/);
+});
