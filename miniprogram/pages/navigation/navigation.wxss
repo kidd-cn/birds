@@ -207,3 +207,8 @@
   line-height: 1.6;
   margin-top: 8rpx;
 }
+
+/* 可点瓷砖:第一格(实际记录鸟种数 → 图鉴) */
+.stat-tile-link {
+  border: 1rpx solid var(--primary-green);
+}

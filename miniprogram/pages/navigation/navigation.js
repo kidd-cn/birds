@@ -1,5 +1,6 @@
 // pages/navigation/navigation.js — 首页 tab:D 数据工作台
 const birdingSpots = require('../../utils/birdingSpots');
+const { realBirdObservations } = require('../../utils/birdData');
 
 // 时令问候:按月文案(12 档)
 const MONTH_GREETINGS = {
@@ -21,6 +22,7 @@ Page({
   data: {
     headerPadTop: 44,   // px,沉浸头避让状态栏(取值 statusBarHeight,缺省兜底)
     greeting: '',
+    recordedSpeciesCount: 0,   // 实际记录鸟种数(观鸟记录去重)
     mapCenter: { latitude: 22.52, longitude: 113.99 },   // 兜底,onLoad 后取六点质心
     spotPreview: [],    // 前 2 点:{name, habitat, specialCount, specialName}
     spotMarkers: [],    // 真地图缩略图标记(6 点)
@@ -54,6 +56,8 @@ Page({
   loadSpotPreview() {
     const list = birdingSpots.SHENZHEN_BIRDING_SPOTS;
     this.setData({
+      // 统计瓷砖第一格:实际记录鸟种数(观鸟记录去重),点按进图鉴
+      recordedSpeciesCount: new Set(realBirdObservations.map((b) => b.species || b.commonName)).size,
       // 默认视野:六点质心 + 放宽 scale,保证开屏即见全部观鸟点
       mapCenter: {
         latitude: list.reduce((a, s) => a + s.coordinates.latitude, 0) / list.length,
@@ -87,6 +91,8 @@ Page({
     });
   },
 
+  /** 统计瓷砖:实际记录鸟种数 → 图鉴 tab(tab 页必须 switchTab) */
+  goGuide() { wx.switchTab({ url: '/pages/bird-encyclopedia/bird-encyclopedia' }); },
   goSoundGame() { wx.navigateTo({ url: '/pages/activities/sound-game' }); },
   goIdentification() { wx.navigateTo({ url: '/pages/activities/identification-game' }); },
   goCheckIn() { wx.navigateTo({ url: '/pages/activities/check-in' }); },

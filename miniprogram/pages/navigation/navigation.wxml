@@ -5,9 +5,9 @@
     <text class="head-title">深圳观鸟记</text>
   </view>
 
-  <!-- 统计瓷砖(数据沿用「关于深圳鸟类」口径) -->
+  <!-- 统计瓷砖(第一格=实际记录鸟种数,点按进图鉴;其余沿用「关于深圳鸟类」口径) -->
   <view class="stat-tiles">
-    <view class="stat-tile"><text class="stat-v">180+</text><text class="stat-k">观测鸟种</text></view>
+    <view class="stat-tile stat-tile-link" bindtap="goGuide"><text class="stat-v">{{recordedSpeciesCount}}</text><text class="stat-k">观测鸟种 ›</text></view>
     <view class="stat-tile"><text class="stat-v">6</text><text class="stat-k">重点区域</text></view>
     <view class="stat-tile"><text class="stat-v">50万+</text><text class="stat-k">年停留候鸟</text></view>
   </view>
