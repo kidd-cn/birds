@@ -22,6 +22,7 @@ Page({
     headerPadTop: 44,   // px,沉浸头避让状态栏(取值 statusBarHeight,缺省兜底)
     greeting: '',
     spotPreview: [],    // 前 2 点:{name, habitat, specialCount, specialName}
+    spotMarkers: [],    // 真地图缩略图标记(6 点)
     spotTotal: 0
   },
 
@@ -58,7 +59,25 @@ Page({
         specialCount: (s.special_species || []).length,
         specialName: (s.special_species || [])[0] || ''
       })),
-      spotTotal: list.length
+      spotTotal: list.length,
+      // 真地图缩略图:原生 map + label 首字标记(与 index buildSpotMarkers 同款,无图标资源)
+      spotMarkers: list.map((s, i) => ({
+        id: i + 1,
+        latitude: s.coordinates.latitude,
+        longitude: s.coordinates.longitude,
+        width: 18,
+        height: 18,
+        label: {
+          content: s.name.charAt(0),
+          color: '#ffffff',
+          fontSize: 12,
+          bgColor: '#175635',
+          borderColor: '#ffffff',
+          borderWidth: 1,
+          borderRadius: 5,
+          padding: 4
+        }
+      }))
     });
   },
 

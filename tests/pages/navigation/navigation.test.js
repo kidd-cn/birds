@@ -80,3 +80,17 @@ it('终审:getWindowInfo 不可用时兜底 44 不抛错', () => {
 it('终审:首页不再保留死方法 goMap(地图入口已移交图鉴 tab)', () => {
   expect(page.goMap).toBeUndefined();
 });
+
+it('真机反馈:速览区用真地图缩略图(原生 map + 6 点标记),不再用 CSS 假图', () => {
+  page.onLoad();
+  expect(page.data.spotMarkers.length).toBe(BIRDING_SPOTS.length);
+  page.data.spotMarkers.forEach((m, i) => {
+    expect(m.latitude).toBe(BIRDING_SPOTS[i].coordinates.latitude);
+    expect(m.longitude).toBe(BIRDING_SPOTS[i].coordinates.longitude);
+    expect(m.label.content).toBe(BIRDING_SPOTS[i].name.charAt(0));
+  });
+  const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxml'), 'utf8');
+  expect(wxml).toContain('<map');
+  expect(wxml).toContain('markers="{{spotMarkers}}"');
+  expect(wxml).not.toContain('map-pin');   // CSS 假针脚移除
+});
