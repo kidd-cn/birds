@@ -78,6 +78,32 @@ it('保存被拒授权时弹窗并引导 openSetting', () => {
   expect(wx.openSetting).toHaveBeenCalled();
 });
 
+// ---- 布局优化结构守卫（2026-12-16 设计稿）----
+
+const readAchievementsFile = (ext) =>
+  fs.readFileSync(path.join(REPO, `miniprogram/pages/achievements/achievements.${ext}`), 'utf8');
+
+it('布局守卫：删除与导航栏重复的顶部横幅，wxss 不留 banner 僵尸样式', () => {
+  expect(readAchievementsFile('wxml')).not.toContain('top-banner');
+  expect(readAchievementsFile('wxss')).not.toMatch(/banner/i);
+});
+
+it('布局守卫：头像卡对齐全页栅格（左右 20rpx、圆角 20rpx、自带上边距）', () => {
+  expect(readAchievementsFile('wxss')).toMatch(/\.avatar-section\s*\{[^}]*margin:\s*20rpx/);
+  expect(readAchievementsFile('wxss')).toMatch(/\.avatar-section\s*\{[^}]*border-radius:\s*20rpx/);
+});
+
+it('布局守卫：学习进度只保留关卡/徽章两环，学堂答对仅在称号卡出现一次', () => {
+  const wxml = readAchievementsFile('wxml');
+  expect((wxml.match(/class="stat-ring"/g) || []).length).toBe(2);
+  expect((wxml.match(/schoolCorrectTotal/g) || []).length).toBe(1);
+});
+
+it('布局守卫：两个按钮统一栅格（shop-btn 补左右 20rpx，poster-btn 边距不动）', () => {
+  expect(readAchievementsFile('wxss')).toMatch(/\.shop-btn\s*\{[^}]*margin:\s*24rpx 20rpx/);
+  expect(readAchievementsFile('wxss')).toMatch(/\.poster-btn\s*\{[^}]*margin:\s*30rpx 20rpx 20rpx/);
+});
+
 it('口径分离：学堂答对数与积分分开展示', () => {
   const schoolData = loadModule('miniprogram/utils/school-data');
   schoolData.completeLevel('eq-1', 3);
