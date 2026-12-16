@@ -13,7 +13,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "深圳湾公园",
     aliases: [],
-    coordinates: { latitude: 22.520000, longitude: 113.993000 },
+    coordinates: { latitude: 22.524500, longitude: 113.988100 },
     radius: 1.5, // 1.5km范围
     habitat: "滨海湿地",
     special_species: ["黑脸琵鹭", "大白鹭", "苍鹭", "普通鸬鹚", "反嘴鹬", "红嘴鸥", "琵嘴鸭", "赤颈鸭", "针尾鸭", "绿翅鸭", "黑翅长脚鹬", "凤头䴙䴘"]
@@ -21,7 +21,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "福田红树林生态公园",
     aliases: [],
-    coordinates: { latitude: 22.518500, longitude: 114.003000 },
+    coordinates: { latitude: 22.509273, longitude: 114.039644 },
     radius: 1.2, // 1.2km范围
     habitat: "红树林湿地",
     special_species: ["黑脸琵鹭", "黄胸鹀", "白肩雕", "反嘴鹬", "弯嘴滨鹬", "黑尾塍鹬", "黑翅长脚鹬", "红嘴鸥", "普通鸬鹚", "大白鹭", "小白鹭", "苍鹭"]
@@ -29,7 +29,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "华侨城国家湿地公园",
     aliases: ["华侨城湿地公园"],
-    coordinates: { latitude: 22.527000, longitude: 113.983000 },
+    coordinates: { latitude: 22.526312, longitude: 113.981088 },
     radius: 1.0, // 1km范围
     habitat: "淡水湿地",
     special_species: ["黑脸琵鹭", "苍鹭", "普通鸬鹚", "凤头潜鸭", "针尾鸭", "绿翅鸭", "琵嘴鸭", "红嘴鸥", "反嘴鹬", "凤头䴙䴘", "蓝翡翠", "黑翅长脚鹬"]
@@ -37,7 +37,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "内伶仃福田国家级自然保护区",
     aliases: ["福田红树林自然保护区", "内伶仃福田自然保护区"],
-    coordinates: { latitude: 22.525000, longitude: 114.005000 },
+    coordinates: { latitude: 22.516700, longitude: 114.005000 },
     radius: 2.0, // 2km范围
     habitat: "红树林生态系统",
     special_species: ["黑脸琵鹭", "黑嘴鸥", "卷羽鹈鹕", "白肩雕", "东方白鹳", "普通鸬鹚", "反嘴鹬", "黑翅长脚鹬", "红嘴鸥", "绿翅鸭", "赤腹鹰", "蛇雕"]
@@ -45,7 +45,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "仙湖植物园",
     aliases: [],
-    coordinates: { latitude: 22.586000, longitude: 114.175000 },
+    coordinates: { latitude: 22.571100, longitude: 114.164200 },
     radius: 1.8, // 1.8km范围
     habitat: "山林湿地",
     special_species: ["夜鹭", "白鹭", "池鹭", "赤红山椒鸟", "朱背啄花鸟", "叉尾太阳鸟", "普通翠鸟", "白胸翡翠", "黑鸢", "红嘴蓝鹊", "暗绿绣眼鸟", "红耳鹎"]
@@ -53,7 +53,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "东湖公园",
     aliases: ["深圳东湖公园"],
-    coordinates: { latitude: 22.559000, longitude: 114.148000 },
+    coordinates: { latitude: 22.565600, longitude: 114.149600 },
     radius: 1.5, // 1.5km范围
     habitat: "城市湖泊湿地",
     special_species: ["夜鹭", "池鹭", "小白鹭", "大白鹭", "普通翠鸟", "白胸翡翠", "小䴙䴘", "白胸苦恶鸟", "黑鸢", "红耳鹎", "暗绿绣眼鸟", "红嘴蓝鹊"]

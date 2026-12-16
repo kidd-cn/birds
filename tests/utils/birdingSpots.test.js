@@ -90,3 +90,21 @@ it('getAllSpots 返回副本，修改不影响源数据', () => {
   spots.getAllSpots()[0].name = '被改掉的名称';
   expect(spots.SHENZHEN_BIRDING_SPOTS[0].name).toBe('深圳湾公园');
 });
+
+// ---- 2026-12-17 真机反馈:六点坐标核实修正(高德/维基/文献,GCJ-02)----
+
+it('坐标锚点:六点坐标与权威来源一致', () => {
+  const { SHENZHEN_BIRDING_SPOTS } = loadModule('miniprogram/utils/birdingSpots');
+  const expected = {
+    '深圳湾公园': [22.5245, 113.9881],                       // 维基百科
+    '福田红树林生态公园': [22.509273, 114.039644],           // 高德(新洲路福荣路口)
+    '华侨城国家湿地公园': [22.526312, 113.981088],           // 高德(白石路欢乐海岸)
+    '内伶仃福田国家级自然保护区': [22.5167, 114.0050],       // 文献:北纬22°31′,红树林路1号
+    '仙湖植物园': [22.5711, 114.1642],                       // 维基百科
+    '东湖公园': [22.5656, 114.1496]                          // Earthol/高德
+  };
+  SHENZHEN_BIRDING_SPOTS.forEach((spot) => {
+    const [lat, lng] = expected[spot.name];
+    expect([spot.coordinates.latitude, spot.coordinates.longitude]).toEqual([lat, lng]);
+  });
+});
