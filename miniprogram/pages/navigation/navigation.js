@@ -93,19 +93,7 @@ Page({
   goQuiz() { wx.navigateTo({ url: '/pages/activities/knowledge-quiz' }); },
   goSpots() { wx.navigateTo({ url: '/pages/birding-spots/birding-spots' }); },
 
-  /** 点地图标记:直达该观鸟点详情 */
-  onMarkerTap(e) {
-    const markerId = e && e.detail && e.detail.markerId;
-    const list = birdingSpots.SHENZHEN_BIRDING_SPOTS;
-    const spot = list.find((s, i) => i + 1 === markerId);
-    if (!spot) return;
-    wx.navigateTo({ url: `/pages/birding-spots/birding-spots?spot=${encodeURIComponent(spot.name)}` });
-  },
-
-  /** 点速览区观鸟点行:与地图标记同一详情链路 */
-  onSpotTap(e) {
-    const name = e && e.currentTarget && e.currentTarget.dataset.name;
-    if (!name) return;
-    wx.navigateTo({ url: `/pages/birding-spots/birding-spots?spot=${encodeURIComponent(name)}` });
-  }
+  /** 点地图标记 / 速览行:进观鸟点概览页(用户拍板:不自动选中单点) */
+  onMarkerTap() { this.goSpots(); },
+  onSpotTap() { this.goSpots(); }
 });

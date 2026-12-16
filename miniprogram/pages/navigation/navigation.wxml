@@ -49,8 +49,8 @@
          enable-rotate="{{false}}"
          show-location="{{false}}"
          enable-poi="{{true}}"
-         bindmarkertap="onMarkerTap"></map>
-    <view class="spot-row" wx:for="{{spotPreview}}" wx:key="name" bindtap="onSpotTap" data-name="{{item.name}}">
+         bindmarkertap="goSpots"></map>
+    <view class="spot-row" wx:for="{{spotPreview}}" wx:key="name" bindtap="goSpots">
       <view class="spot-texts">
         <text class="spot-name">{{item.name}}</text>
         <text class="spot-sub">{{item.habitat}} · 代表种 {{item.specialName}}</text>
