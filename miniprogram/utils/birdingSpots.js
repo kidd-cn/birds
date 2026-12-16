@@ -91,7 +91,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '内伶仃福田国家级自然保护区',
     aliases: ['福田红树林自然保护区', '内伶仃福田自然保护区'],
     location: '深圳市福田区红树林路1号',
-    coordinates: { latitude: 22.525000, longitude: 114.025000 },
+    coordinates: { latitude: 22.516000, longitude: 114.019000 },
     radius: 2.0,
     area: '国家级自然保护区核心区域',
     openingHours: '9:00-17:00',

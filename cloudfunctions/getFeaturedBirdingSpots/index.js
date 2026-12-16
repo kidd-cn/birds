@@ -37,7 +37,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "内伶仃福田国家级自然保护区",
     aliases: ["福田红树林自然保护区", "内伶仃福田自然保护区"],
-    coordinates: { latitude: 22.525000, longitude: 114.025000 },
+    coordinates: { latitude: 22.516000, longitude: 114.019000 },
     radius: 2.0, // 2km范围
     habitat: "红树林生态系统",
     special_species: ["黑脸琵鹭", "黑嘴鸥", "卷羽鹈鹕", "白肩雕", "东方白鹳", "普通鸬鹚", "反嘴鹬", "黑翅长脚鹬", "红嘴鸥", "绿翅鸭", "赤腹鹰", "蛇雕"]

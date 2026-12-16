@@ -102,8 +102,8 @@ const realBirdObservations = [
     scientificName: "Accipiter soloensis",
     commonName: "赤腹鹰",
     location: {
-      latitude: 22.525400,
-      longitude: 114.025400
+      latitude: 22.516400,
+      longitude: 114.019400
     },
     locationName: "内伶仃福田国家级自然保护区",
     date: "2026-05-20",
