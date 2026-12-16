@@ -25,11 +25,11 @@ const ALL = [
   'components/quiz-fill/quiz-fill.wxss',
   'components/quiz-sort/quiz-sort.wxss',
 ];
-const EXEMPT = ALL.filter(f => f !== 'app.wxss' && f !== 'pages/navigation/navigation.wxss');
+const EXEMPT = ALL.filter(f => f !== 'app.wxss' && f !== 'pages/navigation/navigation.wxss' && f !== 'pages/index/index.wxss');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '')
   .replace(/^\s*--[a-z-]+\s*:[^;]+;\s*$/gm, '');   // token 定义行是真值来源,不属用法禁令范围
-const RADIUS_OK = new Set(['8rpx', '20rpx', '50rpx', '50%']);
+const RADIUS_OK = new Set(['0', '8rpx', '20rpx', '50rpx', '50%']);   // 0 = 直角段,合法
 
 describe('wxss token 守卫', () => {
   it('豁免名单合法:无重复、均为 ALL 成员(棘轮只减不增靠评审把关,此测试防伪造文件名)', () => {
