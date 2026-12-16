@@ -45,7 +45,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "仙湖植物园",
     aliases: [],
-    coordinates: { latitude: 22.571100, longitude: 114.164200 },
+    coordinates: { latitude: 22.577514, longitude: 114.182141 },
     radius: 1.8, // 1.8km范围
     habitat: "山林湿地",
     special_species: ["夜鹭", "白鹭", "池鹭", "赤红山椒鸟", "朱背啄花鸟", "叉尾太阳鸟", "普通翠鸟", "白胸翡翠", "黑鸢", "红嘴蓝鹊", "暗绿绣眼鸟", "红耳鹎"]

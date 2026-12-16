@@ -116,7 +116,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '仙湖植物园',
     aliases: [],
     location: '深圳市罗湖区莲塘仙湖路160号',
-    coordinates: { latitude: 22.571100, longitude: 114.164200 },
+    coordinates: { latitude: 22.577514, longitude: 114.182141 },
     radius: 1.8,
     area: '668公顷',
     openingHours: '8:00-18:00',

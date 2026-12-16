@@ -119,8 +119,8 @@ const SEED_OBSERVATIONS = [
     scientificName: "Nycticorax nycticorax",
     commonName: "夜鹭",
     location: {
-      latitude: 22.571500,
-      longitude: 114.164600
+      latitude: 22.578000,
+      longitude: 114.181100
     },
     locationName: "仙湖植物园",
     date: "2026-05-20",
