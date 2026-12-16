@@ -188,5 +188,5 @@ it('立体感守卫:瓷砖/宫格走键帽 token,交互元素带按压态,头部
   expect(wxss).toMatch(/\.head\s*\{[^}]*box-shadow/);
   const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxml'), 'utf8');
   expect(wxml).toContain('hover-class="key-press"');
-  expect(wxml).toContain('stat-tile-primary');
+  expect(wxml).not.toContain('stat-tile-primary');   // 绿面主键弃用:与沉浸头同色不协调,三格统一白面键
 });

@@ -57,23 +57,6 @@
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
-/* 主键(收录鸟种,绿面白字) */
-.stat-tile-primary {
-  background: var(--gradient-primary);
-}
-
-.stat-tile-primary .stat-v {
-  color: #fff;
-}
-
-.stat-tile-primary .stat-k {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.stat-tile-primary.key-press {
-  box-shadow: var(--shadow-tile-green-press);
-}
-
 .stat-tile.key-press {
   box-shadow: var(--shadow-tile-press);
 }

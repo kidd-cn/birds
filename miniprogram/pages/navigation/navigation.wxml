@@ -7,7 +7,7 @@
 
   <!-- 统计瓷砖(前两格=数据源长度动态取值,点按进对应页;末格沿用「关于深圳鸟类」口径) -->
   <view class="stat-tiles">
-    <view class="stat-tile stat-tile-link stat-tile-primary" hover-class="key-press" hover-stay-time="80" bindtap="goGuide"><text class="stat-v">{{totalSpeciesCount}}</text><text class="stat-k">收录鸟种 ›</text></view>
+    <view class="stat-tile stat-tile-link" hover-class="key-press" hover-stay-time="80" bindtap="goGuide"><text class="stat-v">{{totalSpeciesCount}}</text><text class="stat-k">收录鸟种 ›</text></view>
     <view class="stat-tile stat-tile-link" hover-class="key-press" hover-stay-time="80" bindtap="goSpots"><text class="stat-v">{{totalSpotCount}}</text><text class="stat-k">重点区域 ›</text></view>
     <view class="stat-tile stat-tile-link" hover-class="key-press" hover-stay-time="80" bindtap="goBirdIntro"><text class="stat-v">50万+</text><text class="stat-k">年停留候鸟 ›</text></view>
   </view>
