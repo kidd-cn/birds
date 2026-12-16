@@ -127,3 +127,11 @@ it('真机反馈:默认视野显示全部观鸟点(中心=六点质心,scale 放
   expect(wxml).toContain('longitude="{{mapCenter.longitude}}"');
   expect(wxml).toMatch(/scale="1[01]"/);
 });
+
+it('真机反馈:速览区观鸟点行直达该点详情(与地图标记同一链路)', () => {
+  page.onLoad();
+  page.onSpotTap({ currentTarget: { dataset: { name: BIRDING_SPOTS[0].name } } });
+  page.onSpotTap({ currentTarget: { dataset: { name: BIRDING_SPOTS[1].name } } });
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: `/pages/birding-spots/birding-spots?spot=${encodeURIComponent(BIRDING_SPOTS[0].name)}` });
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: `/pages/birding-spots/birding-spots?spot=${encodeURIComponent(BIRDING_SPOTS[1].name)}` });
+});

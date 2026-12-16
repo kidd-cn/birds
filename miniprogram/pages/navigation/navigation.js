@@ -100,5 +100,12 @@ Page({
     const spot = list.find((s, i) => i + 1 === markerId);
     if (!spot) return;
     wx.navigateTo({ url: `/pages/birding-spots/birding-spots?spot=${encodeURIComponent(spot.name)}` });
+  },
+
+  /** 点速览区观鸟点行:与地图标记同一详情链路 */
+  onSpotTap(e) {
+    const name = e && e.currentTarget && e.currentTarget.dataset.name;
+    if (!name) return;
+    wx.navigateTo({ url: `/pages/birding-spots/birding-spots?spot=${encodeURIComponent(name)}` });
   }
 });
