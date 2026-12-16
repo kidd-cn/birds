@@ -136,16 +136,15 @@ it('真机反馈:速览区观鸟点行直达该点详情(与地图标记同一�
   expect(wx.navigateTo).toHaveBeenCalledWith({ url: `/pages/birding-spots/birding-spots?spot=${encodeURIComponent(BIRDING_SPOTS[1].name)}` });
 });
 
-it('真机反馈:统计瓷砖改实际记录鸟种数(去重),点瓷砖 switchTab 进图鉴', () => {
-  const { realBirdObservations } = loadModule('miniprogram/utils/birdData');
-  const expected = new Set(realBirdObservations.map(b => b.species || b.commonName)).size;
+it('真机反馈:统计瓷砖显示图鉴全量鸟种数(取数据源长度,名录变化自动跟随),点瓷砖 switchTab 进图鉴', () => {
+  const { SIBIAO_BIRDS } = loadModule('miniprogram/utils/shenzhenBirds');
   page.onLoad();
-  expect(page.data.recordedSpeciesCount).toBe(expected);
-  expect(expected).toBeGreaterThan(0);
+  expect(page.data.totalSpeciesCount).toBe(SIBIAO_BIRDS.length);
+  expect(SIBIAO_BIRDS.length).toBe(116);   // 现存全量;名录增减时瓷砖自动跟随,无需改码
   page.goGuide();
   expect(wx.switchTab).toHaveBeenCalledWith({ url: '/pages/bird-encyclopedia/bird-encyclopedia' });
   const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxml'), 'utf8');
   expect(wxml).toContain('bindtap="goGuide"');
-  expect(wxml).toContain('{{recordedSpeciesCount}}');
+  expect(wxml).toContain('{{totalSpeciesCount}}');
   expect(wxml).not.toContain('180+');
 });
