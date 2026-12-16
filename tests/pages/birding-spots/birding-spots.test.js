@@ -16,10 +16,10 @@ it('选中东湖公园后点前往地图，写入 selectedSpot 并 redirectTo �
   page.selectSpot({ currentTarget: { dataset: { index: 5 } } });
   // WXML bindtap 会把点击事件对象作为 goToMap 首参传入，必须被忽略不写入 key
   page.goToMap({ type: 'tap', currentTarget: {} });
-  expect(wx.__storage.get('selectedSpot')).toEqual({ name: '东湖公园', coordinates: { latitude: 22.5656, longitude: 114.1496 } });
+  expect(wx.__storage.get('selectedSpot')).toEqual({ name: '东湖公园', coordinates: { latitude: 22.562453, longitude: 114.152312 } });
   expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);
   expect(wx.redirectTo).toHaveBeenCalledWith({
-    url: `../index/index?latitude=22.5656&longitude=114.1496&spotName=${encodeURIComponent('东湖公园')}`
+    url: `../index/index?latitude=22.562453&longitude=114.152312&spotName=${encodeURIComponent('东湖公园')}`
   });
 });
 

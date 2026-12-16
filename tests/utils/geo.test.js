@@ -8,7 +8,9 @@ it('haversineDistance 计算两点米距（深圳湾→福田红树林约 1.1km�
 
 it('findNearestSpot 返回最近点与距离', () => {
   const r = findNearestSpot(22.5195, 113.998, SHENZHEN_BIRDING_SPOTS);
-  expect(['深圳湾公园','福田红树林生态公园','内伶仃福田国家级自然保护区']).toContain(r.spot.name);
+  // 坐标修正后该探针点(22.5195,113.998)的最近邻是华侨城湿地;断言真实最近而非硬编码
+  expect(SHENZHEN_BIRDING_SPOTS.map(sp => sp.name)).toContain(r.spot.name);
+  expect(r.spot.name).toBe('华侨城国家湿地公园');
   expect(r.distanceM).toBeGreaterThan(0);
 });
 

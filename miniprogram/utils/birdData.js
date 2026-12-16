@@ -102,8 +102,8 @@ const realBirdObservations = [
     scientificName: "Accipiter soloensis",
     commonName: "赤腹鹰",
     location: {
-      latitude: 22.517100,
-      longitude: 114.005400
+      latitude: 22.525400,
+      longitude: 114.025400
     },
     locationName: "内伶仃福田国家级自然保护区",
     date: "2026-05-20",
@@ -179,8 +179,8 @@ const realBirdObservations = [
     scientificName: "Ardea cinerea",
     commonName: "苍鹭",
     location: {
-      latitude: 22.566000,
-      longitude: 114.150000
+      latitude: 22.562900,
+      longitude: 114.152700
     },
     locationName: "东湖公园",
     date: "2026-05-20",

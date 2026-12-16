@@ -37,7 +37,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "内伶仃福田国家级自然保护区",
     aliases: ["福田红树林自然保护区", "内伶仃福田自然保护区"],
-    coordinates: { latitude: 22.516700, longitude: 114.005000 },
+    coordinates: { latitude: 22.525000, longitude: 114.025000 },
     radius: 2.0, // 2km范围
     habitat: "红树林生态系统",
     special_species: ["黑脸琵鹭", "黑嘴鸥", "卷羽鹈鹕", "白肩雕", "东方白鹳", "普通鸬鹚", "反嘴鹬", "黑翅长脚鹬", "红嘴鸥", "绿翅鸭", "赤腹鹰", "蛇雕"]
@@ -53,7 +53,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "东湖公园",
     aliases: ["深圳东湖公园"],
-    coordinates: { latitude: 22.565600, longitude: 114.149600 },
+    coordinates: { latitude: 22.562453, longitude: 114.152312 },
     radius: 1.5, // 1.5km范围
     habitat: "城市湖泊湿地",
     special_species: ["夜鹭", "池鹭", "小白鹭", "大白鹭", "普通翠鸟", "白胸翡翠", "小䴙䴘", "白胸苦恶鸟", "黑鸢", "红耳鹎", "暗绿绣眼鸟", "红嘴蓝鹊"]
