@@ -100,6 +100,7 @@ Page({
   goCheckIn() { wx.navigateTo({ url: '/pages/activities/check-in' }); },
   goQuiz() { wx.navigateTo({ url: '/pages/activities/knowledge-quiz' }); },
   goSpots() { wx.navigateTo({ url: '/pages/birding-spots/birding-spots' }); },
+  goBirdIntro() { wx.navigateTo({ url: '/pages/bird-intro/bird-intro' }); },
 
   /** 点地图标记:直达该观鸟点详情 */
   onMarkerTap(e) {

@@ -159,3 +159,10 @@ it('真机反馈:重点区域瓷砖同款改造——数据源长度动态取值
   expect(wxml).toContain('bindtap="goSpots"');
   expect(wxml).toContain('{{totalSpotCount}}');
 });
+
+it('概览页入口:50万+ 瓷砖 navigateTo 进深圳鸟类概览(非 tab 页)', () => {
+  page.goBirdIntro();
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: '/pages/bird-intro/bird-intro' });
+  const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxml'), 'utf8');
+  expect(wxml).toContain('bindtap="goBirdIntro"');
+});

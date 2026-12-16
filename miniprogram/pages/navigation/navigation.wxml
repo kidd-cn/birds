@@ -9,7 +9,7 @@
   <view class="stat-tiles">
     <view class="stat-tile stat-tile-link" bindtap="goGuide"><text class="stat-v">{{totalSpeciesCount}}</text><text class="stat-k">收录鸟种 ›</text></view>
     <view class="stat-tile stat-tile-link" bindtap="goSpots"><text class="stat-v">{{totalSpotCount}}</text><text class="stat-k">重点区域 ›</text></view>
-    <view class="stat-tile"><text class="stat-v">50万+</text><text class="stat-k">年停留候鸟</text></view>
+    <view class="stat-tile stat-tile-link" bindtap="goBirdIntro"><text class="stat-v">50万+</text><text class="stat-k">年停留候鸟 ›</text></view>
   </view>
 
   <!-- 快速开始 -->
