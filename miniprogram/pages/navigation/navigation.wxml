@@ -39,6 +39,7 @@
     <text class="see-all" bindtap="goSpots">全部 {{spotTotal}} 处 ›</text>
   </view>
   <view class="spot-section">
+    <view class="mini-map-wrap">
     <map class="mini-map"
          latitude="{{mapCenter.latitude}}"
          longitude="{{mapCenter.longitude}}"
@@ -50,6 +51,7 @@
          show-location="{{false}}"
          enable-poi="{{true}}"
          bindmarkertap="onMarkerTap"></map>
+    </view>
     <view class="spot-row" wx:for="{{spotPreview}}" wx:key="name" bindtap="onSpotTap" data-name="{{item.name}}">
       <view class="spot-texts">
         <text class="spot-name">{{item.name}}</text>
