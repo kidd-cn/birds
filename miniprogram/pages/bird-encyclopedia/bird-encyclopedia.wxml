@@ -1,15 +1,23 @@
 <!--pages/bird-encyclopedia/bird-encyclopedia.wxml-->
 <view class="container">
-  <!-- 筛选区：双下拉（先类型后区域） -->
+  <!-- 顶部入口 chips:观鸟地图 / 推荐观鸟点 -->
+  <view class="entry-chips">
+    <text class="entry-chip" bindtap="goMap">🗺️ 观鸟地图</text>
+    <text class="entry-chip" bindtap="goSpots">📍 推荐观鸟点</text>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-box">
+    <input class="search-input" placeholder="🔍 搜鸟种…" value="{{searchKeyword}}" bindinput="onSearchInput" confirm-type="search" />
+  </view>
+
+  <!-- 筛选:季节 chips(常开)+ 区域下拉(保留) -->
   <view class="filter-panel">
-    <view class="dropdown-row" bindtap="onToggleResidencyPicker">
-      <text class="dropdown-label">居留型</text>
-      <text class="dropdown-value">{{residencyFilter}}{{residencyPickerOpen ? ' ▾' : ' ▸'}}</text>
-    </view>
-    <view class="picker-options" wx:if="{{residencyPickerOpen}}">
-      <text class="picker-option {{residencyFilter === item ? 'active' : ''}}"
-            wx:for="{{residencyTabs}}" wx:key="*this"
-            bindtap="onPickResidency" data-residency="{{item}}">{{item}}</text>
+    <view class="season-chips">
+      <text class="season-chip {{seasonFilter === item ? 'active' : ''}}"
+            wx:for="{{seasonChips}}" wx:key="*this"
+            bindtap="onPickSeason" data-season="{{item}}">{{item}}</text>
+      <text class="result-count">共 {{count}} 种</text>
     </view>
 
     <view class="dropdown-row" bindtap="onToggleRegionPicker">
@@ -26,21 +34,21 @@
               bindtap="onPickRegion" data-region="{{item}}">{{item}}</text>
       </block>
     </view>
-
-    <text class="result-count">共 {{count}} 种</text>
   </view>
 
-  <!-- 鸟种列表 -->
+  <!-- 鸟种列表(F 紧凑名录:缩略块 + 中文名 + 学名斜体) -->
   <view class="bird-list">
     <view class="bird-row" wx:for="{{filtered}}" wx:key="name" bindtap="onBirdTap" data-name="{{item.name}}">
+      <view class="row-thumb">
+        <image wx:if="{{item.imageUrl}}" class="row-thumb-img" src="{{item.imageUrl}}" mode="aspectFill"></image>
+        <text wx:else class="row-thumb-letter">{{item.rowLetter}}</text>
+      </view>
       <view class="bird-main">
         <text class="bird-row-name">{{item.name}}</text>
         <text class="bird-row-sci">{{item.scientificName}}</text>
-      </view>
-      <view class="bird-meta">
-        <text class="residency-badge {{item.residencyClass}}">{{item.residency}}</text>
         <text class="bird-row-regions">{{item.regionText}}</text>
       </view>
+      <text class="residency-badge {{item.residencyClass}}">{{item.residency}}</text>
     </view>
     <text class="empty-hint" wx:if="{{count === 0}}">该筛选组合下暂无鸟种</text>
   </view>
@@ -104,9 +112,10 @@
     <view class="baike-source-row" wx:if="{{currentBird.fromBaike}}" bindtap="copyBaikeSource">内容来自百度百科 · 点按复制原文链接</view>
   </view>
 
-  <!-- 本地图片全屏预览弹层 -->
+  <!-- 本地图片全屏预览弹层(无实拍图不冒名,显示占位文案) -->
   <view class="image-preview-overlay" wx:if="{{showImagePreview}}" bindtap="closeImagePreview">
-    <image class="image-preview-full" src="{{currentBird.imageUrl || '/images/default-bird.jpg'}}" mode="aspectFit"></image>
+    <image wx:if="{{currentBird.imageUrl}}" class="image-preview-full" src="{{currentBird.imageUrl}}" mode="aspectFit"></image>
+    <text wx:else class="image-preview-empty">暂无实拍图 · 点击关闭</text>
     <text class="image-preview-caption">{{currentBird.commonName || currentBird.species}} · 点击关闭</text>
   </view>
 </view>

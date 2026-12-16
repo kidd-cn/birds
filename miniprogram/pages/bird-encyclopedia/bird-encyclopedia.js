@@ -12,12 +12,12 @@ const RESIDENCY_TABS = ['全部', '留鸟', '冬候鸟', '夏候鸟', '旅鸟'];
 
 Page({
   data: {
-    residencyTabs: RESIDENCY_TABS,
-    residencyFilter: '全部',
+    seasonChips: RESIDENCY_TABS,
+    seasonFilter: '全部',
+    searchKeyword: '',
     regionGroups: [],
     showImagePreview: false,
     regionFilter: '全部',
-    residencyPickerOpen: false,
     regionPickerOpen: false,
     birds: [],
     filtered: [],
@@ -41,7 +41,8 @@ Page({
         ...bird,
         regions,
         regionText: displayRegions.join(' · '),
-        residencyClass: classMap[bird.residency] || ''
+        residencyClass: classMap[bird.residency] || '',
+        rowLetter: (bird.name || ' ')[0]
       };
     });
     // 区域下拉分组：观鸟点 / 山体 / 大型公园 / 水库 / 生境类型
@@ -105,26 +106,13 @@ Page({
     };
   },
 
-  /** 下拉选择器：先类型后区域，开合互斥（选类型时收区域，反之亦然） */
-  onToggleResidencyPicker() {
-    this.setData({
-      residencyPickerOpen: !this.data.residencyPickerOpen,
-      regionPickerOpen: false
-    });
-  },
-
+  /** 季节 chips(常开)与区域下拉(保留开合) */
   onToggleRegionPicker() {
-    this.setData({
-      regionPickerOpen: !this.data.regionPickerOpen,
-      residencyPickerOpen: false
-    });
+    this.setData({ regionPickerOpen: !this.data.regionPickerOpen });
   },
 
-  onPickResidency(e) {
-    this.setData({
-      residencyFilter: e.currentTarget.dataset.residency,
-      residencyPickerOpen: false
-    });
+  onPickSeason(e) {
+    this.setData({ seasonFilter: e.currentTarget.dataset.season });
     this.applyFilter();
   },
 
@@ -136,11 +124,21 @@ Page({
     this.applyFilter();
   },
 
+  /** 搜索:中文名子串(输入即滤,与季节/区域叠加) */
+  onSearchInput(e) {
+    this.setData({ searchKeyword: (e.detail && e.detail.value || '').trim() });
+    this.applyFilter();
+  },
+
+  goMap() { wx.navigateTo({ url: '/pages/index/index' }); },
+  goSpots() { wx.navigateTo({ url: '/pages/birding-spots/birding-spots' }); },
+
   applyFilter() {
+    const kw = this.data.searchKeyword;
     const filtered = filterBirds(this.data.birds, {
-      residency: this.data.residencyFilter,
+      residency: this.data.seasonFilter,
       region: this.data.regionFilter
-    });
+    }).filter((bird) => !kw || bird.name.includes(kw));
     this.setData({ filtered, count: filtered.length });
   },
 
