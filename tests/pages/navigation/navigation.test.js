@@ -166,3 +166,9 @@ it('概览页入口:50万+ 瓷砖 navigateTo 进深圳鸟类概览(非 tab 页)'
   const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxml'), 'utf8');
   expect(wxml).toContain('bindtap="goBirdIntro"');
 });
+
+it('关于深圳鸟类卡同跳概览页', () => {
+  const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxml'), 'utf8');
+  expect(wxml).toMatch(/about-card[^>]*>/);
+  expect(wxml).toMatch(/class="about-card"[\s\S]{0,120}bindtap="goBirdIntro"|bindtap="goBirdIntro"[\s\S]{0,120}class="about-card"/);
+});

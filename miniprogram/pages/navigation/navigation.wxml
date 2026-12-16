@@ -62,8 +62,8 @@
     </view>
   </view>
 
-  <!-- 关于深圳鸟类 -->
-  <view class="about-card">
+  <!-- 关于深圳鸟类(点按进概览页) -->
+  <view class="about-card" bindtap="goBirdIntro">
     <text class="about-t">关于深圳鸟类</text>
     <text class="about-d">深圳地处东亚-澳大利西亚候鸟迁飞通道,深圳湾、红树林等湿地是重要候鸟驿站,每年吸引数十万只候鸟在此停歇。</text>
   </view>
