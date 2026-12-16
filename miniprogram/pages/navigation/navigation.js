@@ -1,157 +1,65 @@
-// pages/navigation/navigation.js
-const pointsSystem = require('../../utils/points-system');
-const avatarSystem = require('../../utils/avatar-system');
-const schoolData = require('../../utils/school-data');
+// pages/navigation/navigation.js — 首页 tab:D 数据工作台
+const birdingSpots = require('../../utils/birdingSpots');
+
+// 时令问候:按月文案(12 档)
+const MONTH_GREETINGS = {
+  1: '1 月 · 冬候鸟越冬期',
+  2: '2 月 · 冬候鸟仍聚湾区',
+  3: '3 月 · 候鸟北迁启动',
+  4: '4 月 · 过境高峰期',
+  5: '5 月 · 夏候鸟抵达',
+  6: '6 月 · 留鸟繁殖季',
+  7: '7 月 · 盛夏观林鸟',
+  8: '8 月 · 初秋先遣部队',
+  9: '9 月 · 秋迁序幕拉开',
+  10: '10 月 · 冬候鸟先头抵达',
+  11: '11 月 · 冬候鸟高峰将至',
+  12: '12 月 · 冬候鸟季 · 深圳湾正值高峰'
+};
 
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
-    currentPoints: 0,
-    rankTitle: '',
-    rankIcon: '🎓',
-    equippedAvatarName: ''
+    headerPadTop: 44,   // px,沉浸头避让状态栏(取值 statusBarHeight,缺省兜底)
+    greeting: '',
+    spotPreview: [],    // 前 2 点:{name, habitat, specialCount, specialName}
+    spotTotal: 0
   },
 
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad(options) {
-    // 订阅积分与头像变化，实时刷新首页状态条
-    this._unsub1 = pointsSystem.onChange(() => this.refreshStatusBar());
-    this._unsub2 = avatarSystem.onChange(() => this.refreshStatusBar());
+  onLoad() {
+    this.loadHeaderPad();
+    const month = new Date().getMonth() + 1;
+    this.setData({ greeting: this.greetingFor(month) });
+    this.loadSpotPreview();
   },
 
-  /**
-   * 刷新顶部用户状态条（积分 / 称号 / 已装备头像昵称）
-   */
-  refreshStatusBar() {
-    const progress = schoolData.getProgress();
-    const rank = schoolData.getRankTitle(progress.completedLevels.length);
+  /** 沉浸头避让:statusBarHeight 单位 px,拿不到时兜底 44 */
+  loadHeaderPad() {
+    const info = wx.getWindowInfo();
+    const pad = (info && info.statusBarHeight) || 44;
+    this.setData({ headerPadTop: pad });
+  },
+
+  greetingFor(month) {
+    return MONTH_GREETINGS[month] || '深圳观鸟正当时';
+  },
+
+  loadSpotPreview() {
+    const list = birdingSpots.SHENZHEN_BIRDING_SPOTS;
     this.setData({
-      currentPoints: pointsSystem.getCurrentPoints(),
-      rankTitle: rank.title,
-      rankIcon: rank.icon,
-      equippedAvatarName: avatarSystem.getEquippedAvatar().name
+      spotPreview: list.slice(0, 2).map((s) => ({
+        name: s.name,
+        habitat: s.habitat || '',
+        specialCount: (s.special_species || []).length,
+        specialName: (s.special_species || [])[0] || ''
+      })),
+      spotTotal: list.length
     });
   },
 
-  /**
-   * 前往头像商店
-   */
-  goToAvatarShop() {
-    wx.navigateTo({
-      url: '/pages/avatar-shop/avatar-shop'
-    });
-  },
-
-  /**
-   * 前往我的成就页面
-   */
-  goToAchievements() {
-    wx.navigateTo({
-      url: '/pages/achievements/achievements'
-    });
-  },
-
-  /**
-   * 前往地图页面
-   */
-  goToMap() {
-    wx.removeStorageSync('selectedSpot');
-    wx.navigateTo({
-      url: '../index/index'
-    });
-  },
-
-  /**
-   * 前往观鸟点页面
-   */
-  goToBirdingSpots() {
-    wx.navigateTo({
-      url: '../birding-spots/birding-spots'
-    });
-  },
-
-  /**
-   * 前往活动中心页面
-   */
-  goToActivityCenter() {
-    wx.navigateTo({
-      url: '../activities/activity-center'  // 导航到统一的活动中心页面
-    });
-  },
-
-  /**
-   * 前往观鸟学堂
-   */
-  goToSchool() {
-    wx.navigateTo({
-      url: '../birding-school/school-home/school-home'
-    });
-  },
-
-  /**
-   * 前往深圳鸟类大全
-   */
-  goToBirdEncyclopedia() {
-    wx.navigateTo({
-      url: '../bird-encyclopedia/bird-encyclopedia'
-    });
-  },
-
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow() {
-    this.refreshStatusBar();
-  },
-
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide() {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload() {
-    if (this._unsub1) this._unsub1();
-    if (this._unsub2) this._unsub2();
-  },
-
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh() {
-
-  },
-
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom() {
-
-  },
-
-  /**
-   * 用户点击右上角分享
-   */
-  onShareAppMessage() {
-    return {
-      title: '深圳观鸟记',
-      path: '/pages/navigation/navigation'
-    };
-  }
+  goSoundGame() { wx.navigateTo({ url: '/pages/activities/sound-game' }); },
+  goIdentification() { wx.navigateTo({ url: '/pages/activities/identification-game' }); },
+  goCheckIn() { wx.navigateTo({ url: '/pages/activities/check-in' }); },
+  goQuiz() { wx.navigateTo({ url: '/pages/activities/knowledge-quiz' }); },
+  goMap() { wx.navigateTo({ url: '/pages/index/index' }); },
+  goSpots() { wx.navigateTo({ url: '/pages/birding-spots/birding-spots' }); }
 });

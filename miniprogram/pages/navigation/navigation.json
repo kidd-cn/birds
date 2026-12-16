@@ -1,7 +1,4 @@
 {
-  "navigationBarTitleText": "深圳观鸟记",
-  "backgroundColor": "#f0f8f4",
-  "usingComponents": {
-    "avatar-display": "/components/avatar-display/avatar-display"
-  }
+  "navigationStyle": "custom",
+  "usingComponents": {}
 }
