@@ -25,7 +25,7 @@ const ALL = [
   'components/quiz-fill/quiz-fill.wxss',
   'components/quiz-sort/quiz-sort.wxss',
 ];
-const EXEMPT = ALL.filter(f => f !== 'app.wxss' && f !== 'pages/navigation/navigation.wxss' && f !== 'pages/index/index.wxss');
+const EXEMPT = ALL.filter(f => !['app.wxss', 'pages/navigation/navigation.wxss', 'pages/index/index.wxss', 'pages/bird-encyclopedia/bird-encyclopedia.wxss'].includes(f));
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '')
   .replace(/^\s*--[a-z-]+\s*:[^;]+;\s*$/gm, '');   // token 定义行是真值来源,不属用法禁令范围
