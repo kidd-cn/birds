@@ -2,6 +2,8 @@
   padding: 0 0 30rpx;
   background: var(--bg-page);
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* 沉浸头部条 */
@@ -124,14 +126,18 @@
   margin-top: 2rpx;
 }
 
-/* 观鸟点速览 */
+/* 观鸟点速览(flex:1 吃掉剩余高度,地图随之撑满,页面底部不留白) */
 .spot-section {
   padding: 0 20rpx;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .mini-map {
   width: 100%;
-  height: 128rpx;
+  flex: 1;
+  min-height: 128rpx;
   border-radius: var(--radius-card);
 }
 
