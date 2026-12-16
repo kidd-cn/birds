@@ -148,3 +148,14 @@ it('真机反馈:统计瓷砖显示图鉴全量鸟种数(取数据源长度,名�
   expect(wxml).toContain('{{totalSpeciesCount}}');
   expect(wxml).not.toContain('180+');
 });
+
+it('真机反馈:重点区域瓷砖同款改造——数据源长度动态取值,点按进观鸟点页', () => {
+  page.onLoad();
+  expect(page.data.totalSpotCount).toBe(BIRDING_SPOTS.length);
+  expect(BIRDING_SPOTS.length).toBe(6);   // 现存 6 点;增减时瓷砖自动跟随
+  page.goSpots();
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: '/pages/birding-spots/birding-spots' });
+  const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxml'), 'utf8');
+  expect(wxml).toContain('bindtap="goSpots"');
+  expect(wxml).toContain('{{totalSpotCount}}');
+});
