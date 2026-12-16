@@ -25,7 +25,7 @@ const ALL = [
   'components/quiz-fill/quiz-fill.wxss',
   'components/quiz-sort/quiz-sort.wxss',
 ];
-const EXEMPT = ALL.filter(f => !['app.wxss', 'pages/navigation/navigation.wxss', 'pages/index/index.wxss', 'pages/bird-encyclopedia/bird-encyclopedia.wxss', 'pages/birding-spots/birding-spots.wxss', 'pages/birding-school/school-home/school-home.wxss', 'pages/birding-school/topic-detail/topic-detail.wxss', 'pages/birding-school/level-detail/level-detail.wxss', 'components/level-card/level-card.wxss'].includes(f));
+const EXEMPT = ALL.filter(f => !['app.wxss', 'pages/navigation/navigation.wxss', 'pages/index/index.wxss', 'pages/bird-encyclopedia/bird-encyclopedia.wxss', 'pages/birding-spots/birding-spots.wxss', 'pages/birding-school/school-home/school-home.wxss', 'pages/birding-school/topic-detail/topic-detail.wxss', 'pages/birding-school/level-detail/level-detail.wxss', 'components/level-card/level-card.wxss', 'pages/activities/check-in.wxss', 'pages/activities/knowledge-quiz.wxss', 'pages/activities/identification-game.wxss', 'pages/activities/sound-game.wxss', 'components/quiz-choice/quiz-choice.wxss', 'components/quiz-fill/quiz-fill.wxss', 'components/quiz-sort/quiz-sort.wxss'].includes(f));
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '')
   .replace(/^\s*--[a-z-]+\s*:[^;]+;\s*$/gm, '');   // token 定义行是真值来源,不属用法禁令范围
@@ -57,5 +57,11 @@ describe('wxss token 守卫', () => {
     const css = read(f);
     expect(css).not.toMatch(/background(?:-color)?:\s*#fff\b/);
     expect(css).not.toContain('linear-gradient(180deg, #e8f5e9 0%, #f0f8f4 100%)');
+  });
+
+  it('蓝键帽语义保留:答题提交按钮不得改绿(与选项对错反馈混淆)', () => {
+    ['components/quiz-fill/quiz-fill.wxss', 'components/quiz-sort/quiz-sort.wxss'].forEach((f) => {
+      expect(read(f)).toContain('var(--shadow-button-blue)');
+    });
   });
 });

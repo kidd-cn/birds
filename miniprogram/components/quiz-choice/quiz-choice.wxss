@@ -29,7 +29,7 @@
   align-items: center;
   padding: 24rpx;
   background: var(--bg-card-alt);
-  border-radius: 16rpx;
+  border-radius: var(--radius-card);
   border: 2rpx solid transparent;
   transition: all 0.3s ease;
 }
@@ -99,7 +99,7 @@
   margin-top: 24rpx;
   padding: 24rpx;
   background: var(--bg-card-alt);
-  border-radius: 16rpx;
+  border-radius: var(--radius-card);
 }
 
 .feedback-item {
@@ -147,7 +147,7 @@
   margin-top: 24rpx;
   padding: 24rpx;
   background: #fff8e1;
-  border-radius: 16rpx;
+  border-radius: var(--radius-card);
   border-left: 8rpx solid var(--warning);
 }
 
@@ -171,7 +171,7 @@
   padding: 24rpx 48rpx;
   background: var(--gradient-primary);
   color: #fff;
-  border-radius: 40rpx;
+  border-radius: var(--radius-pill);
   font-size: 28rpx;
   font-weight: bold;
   border: none;

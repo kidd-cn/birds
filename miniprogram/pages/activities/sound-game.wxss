@@ -52,7 +52,7 @@
 .sound-toggle-btn {
   min-width: 320rpx;
   padding: 16rpx 40rpx;
-  border-radius: 999rpx;
+  border-radius: var(--radius-pill);
   font-size: 32rpx;
   font-weight: bold;
   color: white;
