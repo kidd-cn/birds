@@ -115,8 +115,12 @@ it('深链 spot 白名单外不选中', () => {
   expect(page.data.selectedSpot).toBe(null);
 });
 
-it('真机反馈:首页/深链带 spot 进入 = 「查看详情」后的形态(详情面板打开)', () => {
+it('真机反馈:首页/深链带 spot 进入 = 「查看详情」后的形态(面板开、特色鸟种 chips 与手动路径统一)', () => {
   page.onLoad({ spot: '深圳湾公园' });
   expect(page.data.selectedSpot.name).toBe('深圳湾公园');
   expect(page.data.showParkDetails).toBe(true);
+  expect(page.data.activeTab).toBe('overview');
+  // 与手动「查看详情」同一 buildParkDetails 链路:特色鸟种 chips 非空
+  expect(Array.isArray(page.data.selectedSpot.specialSpeciesChips)).toBe(true);
+  expect(page.data.selectedSpot.specialSpeciesChips.length).toBeGreaterThan(0);
 });
