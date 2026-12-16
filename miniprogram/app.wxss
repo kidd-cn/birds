@@ -61,6 +61,16 @@ page {
   --shadow-button-blue-press: 0 3rpx 0 #1a5c8a, 0 5rpx 10rpx rgba(26, 92, 138, 0.3);
   /* 选中态绿光晕（观鸟点选中卡等），取值自 birding-spots 原硬编码搬迁 */
   --shadow-active: 0 4rpx 16rpx rgba(46, 139, 87, 0.3);
+  /* 首页立体键帽（2026-12-17）：白面/绿面瓷砖与行卡，棱面色差 + 按压态 */
+  --shadow-tile: inset 0 2rpx 0 rgba(255, 255, 255, 0.9), 0 6rpx 0 #cfdcd3, 0 12rpx 22rpx rgba(23, 86, 53, 0.18);
+  --shadow-tile-green: inset 0 2rpx 0 rgba(255, 255, 255, 0.35), 0 6rpx 0 #175635, 0 12rpx 22rpx rgba(23, 86, 53, 0.3);
+  --shadow-tile-press: 0 2rpx 0 #cfdcd3, 0 4rpx 8rpx rgba(23, 86, 53, 0.15);
+  --shadow-tile-green-press: 0 2rpx 0 #175635, 0 4rpx 8rpx rgba(23, 86, 53, 0.25);
+  --shadow-row: inset 0 1rpx 0 rgba(255, 255, 255, 0.8), 0 4rpx 0 #dfe9e2, 0 8rpx 14rpx rgba(23, 86, 53, 0.1);
+  --shadow-row-press: 0 2rpx 0 #dfe9e2, 0 3rpx 6rpx rgba(23, 86, 53, 0.1);
+  --shadow-float: 0 12rpx 28rpx rgba(23, 86, 53, 0.22);
+  --shadow-head: 0 10rpx 24rpx rgba(23, 86, 53, 0.28);
+  --shadow-inset-ico: inset 0 2rpx 4rpx rgba(255, 255, 255, 0.9), inset 0 -3rpx 5rpx rgba(23, 86, 53, 0.1);
 
   background-color: var(--bg-page);
   color: var(--text-primary);

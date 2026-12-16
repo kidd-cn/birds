@@ -13,6 +13,14 @@
   padding: 44px 30rpx 30rpx;   /* padding-top 由 js 按 statusBarHeight 覆写 */
   display: flex;
   flex-direction: column;
+  box-shadow: var(--shadow-head);
+  position: relative;
+  z-index: 1;
+}
+
+/* 键帽按压态(hover-class) */
+.key-press {
+  transform: translateY(4rpx);
 }
 
 .head-greeting {
@@ -42,9 +50,31 @@
   border-radius: var(--radius-card);
   padding: 20rpx 12rpx;
   text-align: center;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-tile);
   display: flex;
   flex-direction: column;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+/* 主键(收录鸟种,绿面白字) */
+.stat-tile-primary {
+  background: var(--gradient-primary);
+}
+
+.stat-tile-primary .stat-v {
+  color: #fff;
+}
+
+.stat-tile-primary .stat-k {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.stat-tile-primary.key-press {
+  box-shadow: var(--shadow-tile-green-press);
+}
+
+.stat-tile.key-press {
+  box-shadow: var(--shadow-tile-press);
 }
 
 .stat-v {
@@ -95,7 +125,12 @@
   display: flex;
   align-items: center;
   gap: 18rpx;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-tile);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.quick-cell.key-press {
+  box-shadow: var(--shadow-tile-press);
 }
 
 .quick-ico {
@@ -108,6 +143,7 @@
   justify-content: center;
   font-size: 32rpx;
   flex: none;
+  box-shadow: var(--shadow-inset-ico);
 }
 
 .quick-texts {
@@ -141,6 +177,7 @@
   min-height: 160rpx;
   border-radius: var(--radius-card);
   overflow: hidden;
+  box-shadow: var(--shadow-float);
 }
 
 .mini-map {
@@ -155,6 +192,12 @@
   margin-top: 12rpx;
   display: flex;
   align-items: center;
+  box-shadow: var(--shadow-row);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.spot-row.key-press {
+  box-shadow: var(--shadow-row-press);
 }
 
 .spot-texts {
@@ -197,7 +240,7 @@
   border-radius: var(--radius-card);
   margin: 24rpx 20rpx 0;
   padding: 24rpx;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-row);
   display: flex;
   flex-direction: column;
 }
