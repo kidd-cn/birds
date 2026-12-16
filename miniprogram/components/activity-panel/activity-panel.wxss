@@ -24,13 +24,13 @@
 
 .panel-content {
   position: relative;
-  background-color: #fff;
-  border-radius: 16px 16px 0 0;
+  background-color: var(--bg-card);
+  border-radius: 20rpx 20rpx 0 0;
   width: 90%;
   max-width: 500px;
   max-height: 80vh;
   overflow-y: auto;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-modal);
   animation: slideUp 0.3s ease-out;
 }
 
@@ -78,7 +78,7 @@
   align-items: center;
   padding: 20px;
   border: 1px solid var(--border-light);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background-color: var(--bg-card-alt);
   transition: all 0.2s ease;
   cursor: pointer;
@@ -87,7 +87,7 @@
 .activity-item:hover {
   background-color: var(--bg-card-alt);
   transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
 }
 
 .activity-icon {
