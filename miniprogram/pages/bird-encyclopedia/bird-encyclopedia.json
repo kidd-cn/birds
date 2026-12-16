@@ -1,4 +1,5 @@
 {
-  "navigationBarTitleText": "鸟类大全",
-  "backgroundColor": "#f0f8f4"
+  "navigationBarTitleText": "图鉴",
+  "backgroundColor": "#f0f8f4",
+  "navigationBarBackgroundColor": "#1e6b45"
 }

@@ -20,26 +20,21 @@ it('onLoad 装载全量并按区域文本展开', () => {
   expect(allRegions).toContain('莲花山公园');
 });
 
-it('下拉列表：先类型后区域，开合互斥，点选即应用', () => {
+it('季节 chips + 区域下拉:点选即应用(chips 常开,区域下拉保留开合)', () => {
   page.onLoad({});
-  page.onToggleResidencyPicker();
-  expect(page.data.residencyPickerOpen).toBe(true);
-  page.onToggleRegionPicker();   // 开区域下拉应关掉类型下拉
-  expect(page.data.residencyPickerOpen).toBe(false);
+  page.onToggleRegionPicker();
   expect(page.data.regionPickerOpen).toBe(true);
   page.onPickRegion({ currentTarget: { dataset: { region: '仙湖植物园' } } });
   expect(page.data.regionFilter).toBe('仙湖植物园');
   expect(page.data.regionPickerOpen).toBe(false);
-  page.onToggleResidencyPicker();
-  page.onPickResidency({ currentTarget: { dataset: { residency: '冬候鸟' } } });
-  expect(page.data.residencyFilter).toBe('冬候鸟');
-  expect(page.data.residencyPickerOpen).toBe(false);
+  page.onPickSeason({ currentTarget: { dataset: { season: '冬候鸟' } } });
+  expect(page.data.seasonFilter).toBe('冬候鸟');
 });
 
 it('双维筛选联动：冬候鸟×深圳湾 非空且全匹配', () => {
   page.onLoad({});
   page.onPickRegion({ currentTarget: { dataset: { region: '深圳湾公园' } } });
-  page.onPickResidency({ currentTarget: { dataset: { residency: '冬候鸟' } } });
+  page.onPickSeason({ currentTarget: { dataset: { season: '冬候鸟' } } });
   expect(page.data.count).toBeGreaterThan(0);   // 钉住非空，防 every 在空数组上空转
   expect(page.data.filtered.every(b => b.residency === '冬候鸟' && b.regions.includes('深圳湾公园'))).toBe(true);
 });
@@ -47,13 +42,13 @@ it('双维筛选联动：冬候鸟×深圳湾 非空且全匹配', () => {
 it('筛选空态：夏候鸟×深圳湾为空并出提示，复位恢复全量', () => {
   page.onLoad({});
   page.onPickRegion({ currentTarget: { dataset: { region: '深圳湾公园' } } });
-  page.onPickResidency({ currentTarget: { dataset: { residency: '夏候鸟' } } });
+  page.onPickSeason({ currentTarget: { dataset: { season: '夏候鸟' } } });
   expect(page.data.count).toBe(0);   // 深圳湾无夏候鸟记录
   const fs = require('fs'), path = require('path');
   const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/bird-encyclopedia/bird-encyclopedia.wxml'), 'utf8');
   expect(wxml).toContain('该筛选组合下暂无鸟种');
   page.onPickRegion({ currentTarget: { dataset: { region: '全部' } } });
-  page.onPickResidency({ currentTarget: { dataset: { residency: '全部' } } });
+  page.onPickSeason({ currentTarget: { dataset: { season: '全部' } } });
   expect(page.data.count).toBe(page.data.birds.length);
 });
 
@@ -226,4 +221,56 @@ it('详情弹层有 open-type=share 分享按钮入口', () => {
   const fs = require('fs'), path = require('path');
   const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/bird-encyclopedia/bird-encyclopedia.wxml'), 'utf8');
   expect(wxml).toContain('open-type="share"');
+});
+
+// ---- F 紧凑名录改版(2026-12-17 设计稿)----
+
+it('搜索:中文名子串过滤,清空恢复全量,与季节/区域叠加', () => {
+  page.onLoad({});
+  page.onSearchInput({ detail: { value: '琵鹭' } });
+  expect(page.data.searchKeyword).toBe('琵鹭');
+  const names = page.data.filtered.map(b => b.name);
+  expect(names).toContain('黑脸琵鹭');
+  expect(names).not.toContain('普通鸬鹚');
+  expect(page.data.count).toBe(names.length);
+  page.onSearchInput({ detail: { value: '' } });
+  expect(page.data.count).toBe(page.data.birds.length);
+  // 与季节叠加:搜「鹬」+ 冬候鸟,结果全部为冬候鸟且名含「鹬」
+  page.onSearchInput({ detail: { value: '鹬' } });
+  page.onPickSeason({ currentTarget: { dataset: { season: '冬候鸟' } } });
+  expect(page.data.filtered.length).toBeGreaterThan(0);
+  expect(page.data.filtered.every(b => b.residency === '冬候鸟' && b.name.includes('鹬'))).toBe(true);
+});
+
+it('入口 chips:观鸟地图/推荐观鸟点 navigateTo(index 非 tab 页)', () => {
+  page.goMap();
+  page.goSpots();
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: '/pages/index/index' });
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: '/pages/birding-spots/birding-spots' });
+});
+
+it('名录行渲染守卫:无实拍图走首字色块,全文不出现 default-bird 冒名', () => {
+  page.onLoad({});
+  const fs = require('fs'), path = require('path');
+  const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/bird-encyclopedia/bird-encyclopedia.wxml'), 'utf8');
+  expect(wxml).not.toContain('default-bird');
+  // 行模板:缩略块无图分支渲染种名首字
+  expect(wxml).toContain('row-thumb-letter');
+  expect(wxml).toContain('row-thumb');
+});
+
+// ---- 终审修复(2026-12-17 审查)----
+
+it('终审:goMap 进地图前清 selectedSpot,不带入上次的点位定位', () => {
+  page.onLoad({});
+  wx.setStorageSync('selectedSpot', '深圳湾公园');
+  page.goMap();
+  expect(wx.__storage.has('selectedSpot')).toBe(false);
+});
+
+it('终审:tab 标题与导航绿对齐(图鉴 #1e6b45,与我的页一致)', () => {
+  const fs = require('fs'), path = require('path');
+  const json = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/bird-encyclopedia/bird-encyclopedia.json'), 'utf8'));
+  expect(json.navigationBarTitleText).toBe('图鉴');
+  expect(json.navigationBarBackgroundColor).toBe('#1e6b45');
 });

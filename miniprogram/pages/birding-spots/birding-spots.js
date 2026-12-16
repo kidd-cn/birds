@@ -31,7 +31,8 @@ Page({
       }))
     });
 
-    // 分享卡深链：spot 白名单校验后按 selectSpot 同形态直接选中该点
+    // 分享卡/首页深链：spot 白名单校验后选中该点,并直接进入「查看详情」后的
+    // 带标签详情面板形态(showParkDetails)
     if (options && options.spot) {
       let name = '';
       try {
@@ -41,8 +42,12 @@ Page({
       }
       const spot = SHENZHEN_BIRDING_SPOTS.find(s => s.name === name);
       if (spot) {
+        // 与手动「查看详情」同一链路:buildParkDetails 构建(含 specialSpeciesChips),
+        // 保证深链进入的详情面板与手动点击完全同形态
         this.setData({
-          selectedSpot: { ...spot, rating: typeof spot.rating === 'number' ? spot.rating : parseInt(spot.rating) || 0 }
+          selectedSpot: this.buildParkDetails(spot),
+          activeTab: 'overview',
+          showParkDetails: true
         });
       }
     }

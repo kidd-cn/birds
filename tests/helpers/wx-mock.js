@@ -68,6 +68,7 @@ function createWxMock(overrides = {}) {
     hideLoading: jest.fn(),
     navigateTo: jest.fn(),
     reLaunch: jest.fn(),
+    switchTab: jest.fn(),
     getCurrentPages: jest.fn(() => [{}, {}]),
     redirectTo: jest.fn(),
     navigateBack: jest.fn(),

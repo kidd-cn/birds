@@ -90,3 +90,21 @@ it('getAllSpots 返回副本，修改不影响源数据', () => {
   spots.getAllSpots()[0].name = '被改掉的名称';
   expect(spots.SHENZHEN_BIRDING_SPOTS[0].name).toBe('深圳湾公园');
 });
+
+// ---- 2026-12-17 真机反馈:六点坐标核实修正(高德/维基/文献,GCJ-02)----
+
+it('坐标锚点:六点坐标与权威来源一致', () => {
+  const { SHENZHEN_BIRDING_SPOTS } = loadModule('miniprogram/utils/birdingSpots');
+  const expected = {
+    '深圳湾公园': [22.518986, 113.963039],                   // 高德·北湾鹭港点(GCJ-02;维基值是 WGS-84,勿混用)
+    '福田红树林生态公园': [22.509273, 114.039644],           // 高德(新洲路福荣路口)
+    '华侨城国家湿地公园': [22.526312, 113.981088],           // 高德(白石路欢乐海岸)
+    '内伶仃福田国家级自然保护区': [22.516000, 114.019000],   // 岸线中点估计(用户拍板):西端海滨生态公园×东端新洲河口之间滩涂带
+    '仙湖植物园': [22.577514, 114.182141],                   // 高德·弘法寺点(GCJ-02;维基值是 WGS-84,勿混用)
+    '东湖公园': [22.562453, 114.152312]                      // 高德 POI 全精度(爱国路4006号)
+  };
+  SHENZHEN_BIRDING_SPOTS.forEach((spot) => {
+    const [lat, lng] = expected[spot.name];
+    expect([spot.coordinates.latitude, spot.coordinates.longitude]).toEqual([lat, lng]);
+  });
+});

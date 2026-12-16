@@ -669,3 +669,10 @@ page {
   color: var(--text-muted);
   margin-top: 8rpx;
 }
+
+/* 预览弹层无图占位(不冒名) */
+.image-preview-empty {
+  color: #fff;
+  font-size: 28rpx;
+  padding: 60rpx;
+}

@@ -16,10 +16,10 @@ it('选中东湖公园后点前往地图，写入 selectedSpot 并 redirectTo �
   page.selectSpot({ currentTarget: { dataset: { index: 5 } } });
   // WXML bindtap 会把点击事件对象作为 goToMap 首参传入，必须被忽略不写入 key
   page.goToMap({ type: 'tap', currentTarget: {} });
-  expect(wx.__storage.get('selectedSpot')).toEqual({ name: '东湖公园', coordinates: { latitude: 22.559, longitude: 114.148 } });
+  expect(wx.__storage.get('selectedSpot')).toEqual({ name: '东湖公园', coordinates: { latitude: 22.562453, longitude: 114.152312 } });
   expect(wx.__storage.has('pendingBirdSpecies')).toBe(false);
   expect(wx.redirectTo).toHaveBeenCalledWith({
-    url: `../index/index?latitude=22.559&longitude=114.148&spotName=${encodeURIComponent('东湖公园')}`
+    url: `../index/index?latitude=22.562453&longitude=114.152312&spotName=${encodeURIComponent('东湖公园')}`
   });
 });
 
@@ -113,4 +113,14 @@ it('深链 spot 白名单命中时直接选中该点', () => {
 it('深链 spot 白名单外不选中', () => {
   page.onLoad({ spot: encodeURIComponent('不存在的公园') });
   expect(page.data.selectedSpot).toBe(null);
+});
+
+it('真机反馈:首页/深链带 spot 进入 = 「查看详情」后的形态(面板开、特色鸟种 chips 与手动路径统一)', () => {
+  page.onLoad({ spot: '深圳湾公园' });
+  expect(page.data.selectedSpot.name).toBe('深圳湾公园');
+  expect(page.data.showParkDetails).toBe(true);
+  expect(page.data.activeTab).toBe('overview');
+  // 与手动「查看详情」同一 buildParkDetails 链路:特色鸟种 chips 非空
+  expect(Array.isArray(page.data.selectedSpot.specialSpeciesChips)).toBe(true);
+  expect(page.data.selectedSpot.specialSpeciesChips.length).toBeGreaterThan(0);
 });

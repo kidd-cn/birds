@@ -173,7 +173,7 @@ it('百科鸟按本地格式呈现：地点标特色鸟种出处、栖息环境�
     }
   });
   wx.__storage.set('pendingBirdSpecies', '白鹭');
-  wx.__storage.set('selectedSpot', { name: '深圳湾公园', coordinates: { latitude: 22.52, longitude: 113.993 } });
+  wx.__storage.set('selectedSpot', { name: '深圳湾公园', coordinates: { latitude: 22.518986, longitude: 113.963039 } });
   page.loadLocalBirdData();
 
   expect(page.data.currentBird.fromBaike).toBe(true);
@@ -312,7 +312,7 @@ it('找附近：拒绝授权 toast 降级不崩溃', async () => {
 it('导航：openLocation 收到所选点坐标与名称', () => {
   page.onNavigateToSpot(SHENZHEN_BIRDING_SPOTS[0]);
   expect(wx.openLocation).toHaveBeenCalledWith(expect.objectContaining({
-    latitude: 22.52, longitude: 113.993, name: '深圳湾公园' }));
+    latitude: 22.518986, longitude: 113.963039, name: '深圳湾公园' }));
 });
 
 it('观鸟点图层：开启后标记含 6 个 spot 标记且 id 与鸟类标记无交集', () => {
@@ -372,7 +372,7 @@ it('上传成功：payload 精确携带所选点名称与坐标，本地留痕',
     name: 'addRealBirdData',
     data: { observation: expect.objectContaining({
       locationName: '深圳湾公园',
-      location: { latitude: 22.52, longitude: 113.993 } }) }
+      location: { latitude: 22.518986, longitude: 113.963039 } }) }
   }));
   expect(wx.getStorageSync('myObservations')).toHaveLength(1);
 });

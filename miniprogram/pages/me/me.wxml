@@ -1,0 +1,38 @@
+<view class="container">
+  <!-- hero:头像 + 称号 + 积分 -->
+  <view class="hero">
+    <view bindtap="goAvatarShop"><avatar-display size="large" show-border="{{true}}"></avatar-display></view>
+    <view class="hero-info">
+      <text class="hero-name">{{equippedAvatarName}}</text>
+      <text class="hero-rank">{{rankIcon}} {{rankTitle}}</text>
+    </view>
+    <view class="hero-points" catchtap="goAchievements">
+      <text>🪙 {{currentPoints}}</text>
+      <text class="hero-points-label">成就 ›</text>
+    </view>
+  </view>
+
+  <!-- 聚合行 -->
+  <view class="me-card">
+    <view class="me-row" bindtap="goAchievements">
+      <view class="me-icon" style="background: var(--icon-bg)">🏆</view>
+      <view class="me-texts"><text class="me-title">我的成就</text><text class="me-desc">徽章墙 · 称号进度</text></view>
+      <text class="me-arrow">›</text>
+    </view>
+    <view class="me-row" bindtap="goActivityCenter">
+      <view class="me-icon" style="background: #f0e6e6">🎯</view>
+      <view class="me-texts"><text class="me-title">活动中心</text><text class="me-desc">签到 · 问答 · 小游戏</text></view>
+      <text class="me-arrow">›</text>
+    </view>
+    <view class="me-row" bindtap="goSchool">
+      <view class="me-icon" style="background: #efe6f0">📖</view>
+      <view class="me-texts"><text class="me-title">观鸟学堂</text><text class="me-desc">入门知识与守则</text></view>
+      <text class="me-arrow">›</text>
+    </view>
+    <view class="me-row" bindtap="goAvatarShop">
+      <view class="me-icon" style="background: var(--bg-card-alt)">🎨</view>
+      <view class="me-texts"><text class="me-title">我的头像</text><text class="me-desc">兑换商店</text></view>
+      <text class="me-arrow">›</text>
+    </view>
+  </view>
+</view>

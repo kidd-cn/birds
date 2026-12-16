@@ -7,8 +7,8 @@ const realBirdObservations = [
     scientificName: "Platalea minor",
     commonName: "黑脸琵鹭",
     location: {
-      latitude: 22.518500,
-      longitude: 114.003000
+      latitude: 22.509700,
+      longitude: 114.040100
     },
     locationName: "福田红树林生态公园",
     date: "2026-01-15",
@@ -26,8 +26,8 @@ const realBirdObservations = [
     scientificName: "Ardea alba",
     commonName: "大白鹭",
     location: {
-      latitude: 22.520000,
-      longitude: 113.993000
+      latitude: 22.519400,
+      longitude: 113.962600
     },
     locationName: "深圳湾公园",
     date: "2026-05-20",
@@ -45,8 +45,8 @@ const realBirdObservations = [
     scientificName: "Ardea cinerea",
     commonName: "苍鹭",
     location: {
-      latitude: 22.527000,
-      longitude: 113.983000
+      latitude: 22.526700,
+      longitude: 113.981500
     },
     locationName: "华侨城国家湿地公园",
     date: "2026-05-20",
@@ -64,8 +64,8 @@ const realBirdObservations = [
     scientificName: "Recurvirostra avosetta",
     commonName: "反嘴鹬",
     location: {
-      latitude: 22.520600,
-      longitude: 113.993500
+      latitude: 22.518600,
+      longitude: 113.963500
     },
     locationName: "深圳湾公园",
     date: "2026-01-15",
@@ -83,8 +83,8 @@ const realBirdObservations = [
     scientificName: "Nycticorax nycticorax",
     commonName: "夜鹭",
     location: {
-      latitude: 22.586000,
-      longitude: 114.175000
+      latitude: 22.578000,
+      longitude: 114.181100
     },
     locationName: "仙湖植物园",
     date: "2026-05-20",
@@ -102,8 +102,8 @@ const realBirdObservations = [
     scientificName: "Accipiter soloensis",
     commonName: "赤腹鹰",
     location: {
-      latitude: 22.525000,
-      longitude: 114.005000
+      latitude: 22.516400,
+      longitude: 114.019400
     },
     locationName: "内伶仃福田国家级自然保护区",
     date: "2026-05-20",
@@ -140,8 +140,8 @@ const realBirdObservations = [
     scientificName: "Emberiza aureola",
     commonName: "黄胸鹀",
     location: {
-      latitude: 22.519100,
-      longitude: 114.003600
+      latitude: 22.508900,
+      longitude: 114.039200
     },
     locationName: "福田红树林生态公园",
     date: "2026-04-10",
@@ -179,8 +179,8 @@ const realBirdObservations = [
     scientificName: "Ardea cinerea",
     commonName: "苍鹭",
     location: {
-      latitude: 22.559000,
-      longitude: 114.148000
+      latitude: 22.562900,
+      longitude: 114.152700
     },
     locationName: "东湖公园",
     date: "2026-05-20",

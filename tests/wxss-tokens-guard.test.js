@@ -18,6 +18,8 @@ const ALL = [
   'pages/activities/sound-game.wxss',
   'pages/avatar-shop/avatar-shop.wxss',
   'pages/achievements/achievements.wxss',
+  'pages/me/me.wxss',
+  'pages/bird-intro/bird-intro.wxss',
   'components/progress-map/progress-map.wxss',
   'components/activity-panel/activity-panel.wxss',
   'components/level-card/level-card.wxss',

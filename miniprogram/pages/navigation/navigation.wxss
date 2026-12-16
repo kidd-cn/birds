@@ -1,298 +1,221 @@
-page {
-  background: var(--gradient-page);
-  min-height: 100vh;
-}
-
-.page-wrapper {
-  padding: 0;
-  min-height: 100vh;
-  position: relative;
+.container {
+  padding: 0 0 30rpx;
+  background: var(--bg-page);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
 }
 
-/* 顶部装饰 */
-.top-decoration {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 400rpx;
-  pointer-events: none;
-}
-
-.decoration-circle {
-  position: absolute;
-  border-radius: 50%;
-}
-
-.circle-1 {
-  width: 300rpx;
-  height: 300rpx;
-  background: rgba(60, 179, 113, 0.14);
-  top: -100rpx;
-  right: -80rpx;
-}
-
-.circle-2 {
-  width: 200rpx;
-  height: 200rpx;
-  background: rgba(60, 179, 113, 0.1);
-  top: 50rpx;
-  left: -60rpx;
-}
-
-.circle-3 {
-  width: 150rpx;
-  height: 150rpx;
-  background: rgba(60, 179, 113, 0.16);
-  top: 180rpx;
-  right: 100rpx;
-}
-
-/* 用户状态条 */
-.user-status-bar {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  background: var(--bg-card);
-  border-radius: var(--radius-card);
-  margin: 24rpx 24rpx 0;
-  padding: 20rpx 24rpx;
-  box-shadow: var(--shadow-card);
-  position: relative;
-  z-index: 1;
-}
-
-.status-text {
+/* 沉浸头部条 */
+.head {
+  background: var(--gradient-primary);
+  padding: 44px 30rpx 30rpx;   /* padding-top 由 js 按 statusBarHeight 覆写 */
   display: flex;
   flex-direction: column;
-  flex: 1;
-  margin-left: 16rpx;
 }
 
-.status-name {
+.head-greeting {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.head-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-top: 4rpx;
+  letter-spacing: 2rpx;
+}
+
+/* 统计瓷砖 */
+.stat-tiles {
+  display: flex;
+  gap: 16rpx;
+  margin: -30rpx 20rpx 0;
+  position: relative;
+}
+
+.stat-tile {
+  flex: 1;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 20rpx 12rpx;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-v {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--primary-green);
+}
+
+.stat-k {
+  font-size: 20rpx;
+  color: var(--text-muted);
+  margin-top: 4rpx;
+}
+
+/* 区块标签 */
+.section-label {
+  padding: 24rpx 32rpx 12rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  color: var(--text-secondary);
+  letter-spacing: 2rpx;
+}
+
+.row-between {
+  display: flex;
+  align-items: baseline;
+}
+
+.see-all {
+  margin-left: auto;
+  font-size: 24rpx;
+  color: var(--primary-green);
+  font-weight: normal;
+}
+
+/* 快速宫格 */
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  padding: 0 20rpx;
+}
+
+.quick-cell {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 22rpx 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  box-shadow: var(--shadow-card);
+}
+
+.quick-ico {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: var(--radius-card);
+  background: var(--icon-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  flex: none;
+}
+
+.quick-texts {
+  display: flex;
+  flex-direction: column;
+}
+
+.quick-t {
   font-size: 28rpx;
   font-weight: bold;
   color: var(--text-primary);
 }
 
-.status-rank {
-  font-size: 22rpx;
-  color: var(--text-muted);
-  margin-top: 4rpx;
-}
-
-/* 积分胶囊：浅绿底 + 主题强调字（含成就入口），立体按压 */
-.status-points {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  background: var(--icon-bg);
-  border-radius: var(--radius-card);
-  padding: 10rpx 22rpx;
-  box-shadow: var(--shadow-button-green);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.status-points:active {
-  transform: translateY(6rpx);
-  box-shadow: var(--shadow-button-green-press);
-}
-
-.status-points text {
-  color: #175635;
-  font-size: 24rpx;
-  font-weight: bold;
-}
-
-.status-points .status-points-label {
-  color: rgba(23, 86, 53, 0.8);
+.quick-d {
   font-size: 20rpx;
-  font-weight: normal;
-  margin-left: 10rpx;
+  color: var(--text-muted);
+  margin-top: 2rpx;
 }
 
-/* 头部 */
-.header {
-  padding: 60rpx 30rpx 40rpx;
-  text-align: center;
-  position: relative;
-  z-index: 1;
-}
-
-.logo-wrapper {
-  width: 160rpx;
-  height: 160rpx;
-  border-radius: 50%;
-  margin: 0 auto 24rpx;
-  overflow: hidden;
-  box-shadow: var(--shadow-modal);
-}
-
-.logo {
-  width: 100%;
-  height: 100%;
-}
-
-.title-group {
+/* 观鸟点速览 */
+.spot-section {
+  padding: 0 20rpx;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
 
-.title {
-  font-size: 44rpx;
-  font-weight: bold;
-  color: var(--text-primary);
-  margin-bottom: 8rpx;
+.mini-map-wrap {
+  flex: 1;
+  min-height: 160rpx;
+  border-radius: var(--radius-card);
+  overflow: hidden;
 }
 
-.subtitle {
-  font-size: 26rpx;
-  color: var(--text-secondary);
+.mini-map {
+  width: 100%;
+  height: 100%;
 }
 
-/* 功能卡片区：白卡 + 图标底 + 主题阴影（清新湿地） */
-.features {
-  padding: 0 24rpx;
-  position: relative;
-  z-index: 1;
-}
-
-.feature-card {
+.spot-row {
   background: var(--bg-card);
   border-radius: var(--radius-card);
-  padding: 28rpx;
-  margin-bottom: 20rpx;
+  padding: 20rpx 24rpx;
+  margin-top: 12rpx;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  /* 卡片式按钮：稍高静止高程 + 按下下沉（立体体系与全 app 按钮一致） */
-  box-shadow: var(--shadow-button-green);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.feature-card:active {
-  transform: scale(0.97) translateY(6rpx);
-  box-shadow: var(--shadow-button-green-press);
+.spot-texts {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
-.feature-card .feature-title {
+.spot-name {
+  font-size: 27rpx;
+  font-weight: bold;
   color: var(--text-primary);
 }
 
-.feature-card .feature-desc {
-  color: var(--text-secondary);
-}
-
-.feature-card .feature-arrow {
+.spot-sub {
+  font-size: 20rpx;
   color: var(--text-muted);
-  font-size: 40rpx;
-  font-weight: 300;
-}
-
-.feature-left {
-  display: flex;
-  align-items: center;
-  flex: 1;
-}
-
-.feature-icon-bg {
-  width: 80rpx;
-  height: 80rpx;
-  background: var(--icon-bg);
-  border-radius: 20rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 20rpx;
-}
-
-.feature-icon {
-  font-size: 40rpx;
-}
-
-.feature-info {
-  flex: 1;
-}
-
-.feature-title {
-  font-size: 32rpx;
-  font-weight: bold;
-  display: block;
-  margin-bottom: 6rpx;
-}
-
-.feature-desc {
-  font-size: 24rpx;
-  opacity: 0.9;
-  display: block;
-}
-
-/* 底部介绍卡片 */
-.intro-card {
-  background: var(--bg-card);
-  margin: 30rpx 24rpx;
-  border-radius: var(--radius-card);
-  padding: 30rpx;
-  box-shadow: var(--shadow-card);
-}
-
-.intro-header {
-  display: flex;
-  align-items: center;
-  margin-bottom: 20rpx;
-}
-
-.intro-icon {
-  font-size: 40rpx;
-  margin-right: 12rpx;
-}
-
-.intro-title {
-  font-size: 32rpx;
-  font-weight: bold;
-  color: var(--text-primary);
-}
-
-.intro-text {
-  font-size: 26rpx;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  display: block;
-  margin-bottom: 24rpx;
-}
-
-/* 统计条：主题绿渐变 + 白字（mockup A 信息条） */
-.intro-stats {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  background: var(--gradient-primary);
-  border-radius: var(--radius-card);
-  padding: 24rpx 16rpx;
-}
-
-.stat-item {
-  text-align: center;
-  flex: 1;
-}
-
-.stat-value {
-  font-size: 36rpx;
-  font-weight: bold;
-  color: #fff;
-  display: block;
-}
-
-.stat-label {
-  font-size: 22rpx;
-  color: rgba(255, 255, 255, 0.85);
-  display: block;
   margin-top: 4rpx;
 }
 
-.stat-divider {
-  width: 2rpx;
-  height: 60rpx;
-  background: rgba(255, 255, 255, 0.35);
+.spot-right {
+  text-align: right;
+}
+
+.spot-num {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--primary-green);
+}
+
+.spot-k {
+  font-size: 18rpx;
+  color: var(--text-muted);
+  display: block;
+}
+
+/* 关于卡 */
+.about-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  margin: 24rpx 20rpx 0;
+  padding: 24rpx;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.about-t {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: var(--text-secondary);
+}
+
+.about-d {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-top: 8rpx;
+}
+
+/* 可点瓷砖:第一格(实际记录鸟种数 → 图鉴) */
+.stat-tile-link {
+  border: 1rpx solid var(--primary-green);
 }
