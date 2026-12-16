@@ -62,3 +62,21 @@ it('结构守卫:瓷砖数据/宫格/速览/关于卡齐备,wxml 含「特色鸟
   expect(wxml).toContain('stat-tiles');
   expect(wxml).toContain('关于深圳鸟类');
 });
+
+// ---- 终审修复(2026-12-17 审查)----
+
+it('终审:首页保留 onShareAppMessage(无处理器则转发菜单消失)', () => {
+  const share = page.onShareAppMessage();
+  expect(share.path).toBe('/pages/navigation/navigation');
+  expect(share.title).toBeTruthy();
+});
+
+it('终审:getWindowInfo 不可用时兜底 44 不抛错', () => {
+  global.wx.getWindowInfo = undefined;
+  expect(() => page.loadHeaderPad()).not.toThrow();
+  expect(page.data.headerPadTop).toBe(44);
+});
+
+it('终审:首页不再保留死方法 goMap(地图入口已移交图鉴 tab)', () => {
+  expect(page.goMap).toBeUndefined();
+});

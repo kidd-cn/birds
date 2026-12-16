@@ -1,7 +1,7 @@
 <view class="container">
   <!-- hero:头像 + 称号 + 积分 -->
   <view class="hero">
-    <avatar-display size="large" show-border="{{true}}"></avatar-display>
+    <view bindtap="goAvatarShop"><avatar-display size="large" show-border="{{true}}"></avatar-display></view>
     <view class="hero-info">
       <text class="hero-name">{{equippedAvatarName}}</text>
       <text class="hero-rank">{{rankIcon}} {{rankTitle}}</text>

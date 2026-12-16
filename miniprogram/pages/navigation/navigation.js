@@ -34,9 +34,15 @@ Page({
 
   /** 沉浸头避让:statusBarHeight 单位 px,拿不到时兜底 44 */
   loadHeaderPad() {
+    if (typeof wx.getWindowInfo !== 'function') return;   // 旧基础库无此 API,兜底 44
     const info = wx.getWindowInfo();
     const pad = (info && info.statusBarHeight) || 44;
     this.setData({ headerPadTop: pad });
+  },
+
+  /** 首页分享卡(无处理器则转发菜单不显示) */
+  onShareAppMessage() {
+    return { title: this.data.greeting || '深圳观鸟记', path: '/pages/navigation/navigation' };
   },
 
   greetingFor(month) {
@@ -60,6 +66,5 @@ Page({
   goIdentification() { wx.navigateTo({ url: '/pages/activities/identification-game' }); },
   goCheckIn() { wx.navigateTo({ url: '/pages/activities/check-in' }); },
   goQuiz() { wx.navigateTo({ url: '/pages/activities/knowledge-quiz' }); },
-  goMap() { wx.navigateTo({ url: '/pages/index/index' }); },
   goSpots() { wx.navigateTo({ url: '/pages/birding-spots/birding-spots' }); }
 });

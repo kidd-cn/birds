@@ -34,3 +34,9 @@ it('四个聚合行均 navigateTo 且目标非 tab 页', () => {
   expect(wx.navigateTo).toHaveBeenCalledWith({ url: '/pages/birding-school/school-home/school-home' });
   expect(wx.navigateTo).toHaveBeenCalledWith({ url: '/pages/avatar-shop/avatar-shop' });
 });
+
+it('终审:hero 头像点击直达头像商店(规格:头像→商店)', () => {
+  const fs = require('fs'), path = require('path');
+  const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/me/me.wxml'), 'utf8');
+  expect(wxml).toContain('bindtap="goAvatarShop"');
+});

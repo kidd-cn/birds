@@ -130,7 +130,10 @@ Page({
     this.applyFilter();
   },
 
-  goMap() { wx.navigateTo({ url: '/pages/index/index' }); },
+  goMap() {
+    wx.removeStorageSync('selectedSpot');   // 进地图不带入上次点位定位(沿用旧首页 goToMap 口径)
+    wx.navigateTo({ url: '/pages/index/index' });
+  },
   goSpots() { wx.navigateTo({ url: '/pages/birding-spots/birding-spots' }); },
 
   applyFilter() {

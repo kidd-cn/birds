@@ -194,7 +194,8 @@
 
   <!-- 本地图片全屏预览弹层 -->
   <view class="image-preview-overlay" wx:if="{{showImagePreview}}" bindtap="closeImagePreview">
-    <image class="image-preview-full" src="{{currentBird.imageUrl || '/images/default-bird.jpg'}}" mode="aspectFit"></image>
+    <image wx:if="{{currentBird.imageUrl}}" class="image-preview-full" src="{{currentBird.imageUrl}}" mode="aspectFit"></image>
+    <text wx:else class="image-preview-empty">暂无实拍图 · 点击关闭</text>
     <text class="image-preview-caption">{{currentBird.commonName || currentBird.species}} · 点击关闭</text>
   </view>
 

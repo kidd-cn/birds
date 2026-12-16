@@ -258,3 +258,19 @@ it('名录行渲染守卫:无实拍图走首字色块,全文不出现 default-bi
   expect(wxml).toContain('row-thumb-letter');
   expect(wxml).toContain('row-thumb');
 });
+
+// ---- 终审修复(2026-12-17 审查)----
+
+it('终审:goMap 进地图前清 selectedSpot,不带入上次的点位定位', () => {
+  page.onLoad({});
+  wx.setStorageSync('selectedSpot', '深圳湾公园');
+  page.goMap();
+  expect(wx.__storage.has('selectedSpot')).toBe(false);
+});
+
+it('终审:tab 标题与导航绿对齐(图鉴 #1e6b45,与我的页一致)', () => {
+  const fs = require('fs'), path = require('path');
+  const json = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/bird-encyclopedia/bird-encyclopedia.json'), 'utf8'));
+  expect(json.navigationBarTitleText).toBe('图鉴');
+  expect(json.navigationBarBackgroundColor).toBe('#1e6b45');
+});
