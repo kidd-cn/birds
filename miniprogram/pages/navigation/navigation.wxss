@@ -42,6 +42,7 @@
   gap: 16rpx;
   margin: -30rpx 20rpx 0;
   position: relative;
+  z-index: 2;   /* 叠压头部:瓷砖浮在头部之上,而非被头部投影盖住 */
 }
 
 .stat-tile {
