@@ -51,7 +51,7 @@ page {
 
 .spot-card.selected {
   border: 3rpx solid var(--primary-green);
-  box-shadow: 0 4rpx 16rpx rgba(46, 139, 87, 0.3);
+  box-shadow: var(--shadow-active);
   background-color: var(--bg-card-alt);
 }
 
@@ -107,7 +107,7 @@ page {
   color: var(--primary-green);
   border: 1rpx solid var(--primary-green);
   padding: 10rpx 20rpx;
-  border-radius: 30rpx;
+  border-radius: var(--radius-card);
 }
 
 .bottom-section {
@@ -135,7 +135,7 @@ page {
   padding: 12rpx 100rpx; /* 进一步减小高度，保持宽度 */
   font-size: 32rpx;
   font-weight: bold;
-  box-shadow: 0 8rpx 20rpx rgba(46, 139, 87, 0.3);
+  box-shadow: var(--shadow-active);
 }
 
 .primary-btn:active {
@@ -262,7 +262,7 @@ page {
   display: flex;
   align-items: center;
   padding: 10rpx 20rpx;
-  border-radius: 30rpx;
+  border-radius: var(--radius-card);
   background: var(--bg-card-alt);
 }
 
@@ -311,7 +311,7 @@ page {
   width: 60rpx;
   height: 6rpx;
   background: var(--primary-green);
-  border-radius: 3rpx;
+  border-radius: var(--radius-small);
 }
 
 /* 标签页内容样式 */
@@ -355,10 +355,10 @@ page {
 
 .overview-section, .birds-section, .ecology-section {
   background: var(--bg-card);
-  border-radius: 12rpx;
+  border-radius: var(--radius-card);
   padding: 30rpx;
   margin-bottom: 20rpx;
-  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+  box-shadow: var(--shadow-card);
 }
 
 .bird-list {
