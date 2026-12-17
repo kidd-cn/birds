@@ -127,3 +127,8 @@ it('真机反馈:首页/深链带 spot 进入 = 「查看详情」后的形态(�
   expect(Array.isArray(page.data.selectedSpot.specialSpeciesChips)).toBe(true);
   expect(page.data.selectedSpot.specialSpeciesChips.length).toBeGreaterThan(0);
 });
+
+it('终审修复:列表卡交通指南为空时显示「未提供」兜底,不留悬空标签(扩容后 17 点无交通文案)', () => {
+  const wxml = fs.readFileSync(path.join(__dirname, '../../../miniprogram/pages/birding-spots/birding-spots.wxml'), 'utf8');
+  expect(wxml).toContain("{{item.transportation || '未提供'}}");
+});

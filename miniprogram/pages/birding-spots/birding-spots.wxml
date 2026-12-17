@@ -22,7 +22,7 @@
         </view>
         <view class="detail-item">
           <text class="label">交通指南：</text>
-          <text class="value">{{item.transportation}}</text>
+          <text class="value">{{item.transportation || '未提供'}}</text>
         </view>
         <view class="detail-item">
           <text class="label">特色鸟种：</text>
