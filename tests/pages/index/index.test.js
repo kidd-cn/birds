@@ -315,14 +315,16 @@ it('导航：openLocation 收到所选点坐标与名称', () => {
     latitude: 22.518986, longitude: 113.963039, name: '深圳湾公园' }));
 });
 
-it('观鸟点图层：开启后标记含 6 个 spot 标记且 id 与鸟类标记无交集', () => {
+it('观鸟点图层：开启后标记含全部 spot 标记(随数据源自动跟随)且 id 与鸟类标记无交集', () => {
+  const { SHENZHEN_BIRDING_SPOTS } = loadModule('miniprogram/utils/birdingSpots');
+  const maxId = 2000 + SHENZHEN_BIRDING_SPOTS.length;
   page.onLoad({});
   page.onToggleSpotLayer();
   const ids = page.data.markers.map(m => m.id);
   const spotIds = page.data.spotMarkers.map(m => m.id);
-  expect(spotIds).toHaveLength(6);
-  expect(spotIds.every(id => id >= 2001 && id <= 2006)).toBe(true);
-  expect(ids.filter(id => id >= 2001 && id <= 2006)).toHaveLength(6);
+  expect(spotIds).toHaveLength(SHENZHEN_BIRDING_SPOTS.length);
+  expect(spotIds.every(id => id > 2000 && id <= maxId)).toBe(true);
+  expect(ids.filter(id => id > 2000 && id <= maxId)).toHaveLength(SHENZHEN_BIRDING_SPOTS.length);
 });
 
 it('点 spot 标记（id≥2000）弹观鸟点小卡而非鸟详情', () => {

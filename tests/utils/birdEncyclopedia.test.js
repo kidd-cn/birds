@@ -8,9 +8,9 @@ it('区域反查：白鹭别名归入小白鹭（福田+仙湖+东湖三点）',
   expect(map['白鹭']).toBeUndefined();   // 别名键不得单独存在
 });
 
-it('无点归属种归全市公园绿地', () => {
+it('无点归属种归全市公园绿地;有点归属种直接挂点名(扩容后珠颈斑鸠落大南山公园)', () => {
   const map = buildSpeciesRegions();
-  expect(regionsOf('珠颈斑鸠', map)).toEqual(['全市公园绿地']);
+  expect(regionsOf('珠颈斑鸠', map)).toContain('大南山公园');
   expect(regionsOf('黑脸琵鹭', map)).toContain('深圳湾公园');
 });
 

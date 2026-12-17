@@ -21,6 +21,8 @@ const ECO_POLYGON_POINTS = [
   { latitude: 22.505, longitude: 113.968 }
 ];
 const { matchesSpot, findSpotByName } = require('../../utils/birdingSpots');
+// 观鸟点图层标记 id 区间上界(2000 + spot.id),随数据源长度自动跟随,勿写死
+const SPOT_MARKER_ID_MAX = 2000 + SHENZHEN_BIRDING_SPOTS.length;
 const { realBirdObservations } = require('../../utils/birdData');
 const { SIBIAO_BIRDS } = require('../../utils/shenzhenBirds');
 const { DEFAULT_BIRD_IMAGE, normalizeBirdImageUrl } = require('../../utils/image-utils');
@@ -220,7 +222,7 @@ Page({
    */
   onMarkerTap(e) {
     const markerId = (e.detail && e.detail.markerId !== undefined) ? e.detail.markerId : e.markerId;
-    if (markerId >= 2001 && markerId <= 2006) {
+    if (markerId > 2000 && markerId <= SPOT_MARKER_ID_MAX) {
       this.openSpotCard(markerId - 2000);
       return;
     }
@@ -254,8 +256,8 @@ Page({
   },
 
   /**
-   * 观鸟点图层：6 大观鸟点专属标记（id = 2000 + spot.id，与鸟类标记空间隔离）。
-   * 残余碰撞风险：云端 _id 尾 6 位 hex 解析值理论可落 2001-2006，概率 ~10/16.7M，可忽略。
+   * 观鸟点图层：观鸟点专属标记（id = 2000 + spot.id，与鸟类标记空间隔离），上限 SPOT_MARKER_ID_MAX。
+   * 残余碰撞风险：云端 _id 尾 6 位 hex 解析值理论可落该区间，概率可忽略。
    */
   buildSpotMarkers() {
     return SHENZHEN_BIRDING_SPOTS.map(spot => ({
@@ -302,7 +304,7 @@ Page({
     } else {
       this.setData({
         spotLayerOn: false,
-        markers: this.data.markers.filter(m => !(m.id >= 2001 && m.id <= 2006)),
+        markers: this.data.markers.filter(m => !(m.id > 2000 && m.id <= SPOT_MARKER_ID_MAX)),
         spotCard: null
       });
     }

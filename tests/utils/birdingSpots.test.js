@@ -8,9 +8,10 @@ const REQUIRED_KEYS = ['id', 'name', 'aliases', 'location', 'coordinates', 'radi
 const STRING_KEYS = ['name', 'location', 'area', 'openingHours', 'transportation', 'habitat', 'description', 'features',
   'bestBirdingTime', 'hotspots', 'observationTips'];
 
-it('统一维护 6 个观鸟点，顺序固定', () => {
-  expect(spots.SHENZHEN_BIRDING_SPOTS.map(s => s.name)).toEqual(SPOT_NAMES);
-  expect(spots.SHENZHEN_BIRDING_SPOTS.map(s => s.id)).toEqual([1, 2, 3, 4, 5, 6]);
+it('统一维护观鸟点：原 6 点名称与顺序固定，id 从 1 连续递增（扩容点依序追加）', () => {
+  expect(spots.SHENZHEN_BIRDING_SPOTS.slice(0, 6).map(s => s.name)).toEqual(SPOT_NAMES);
+  expect(spots.SHENZHEN_BIRDING_SPOTS.map(s => s.id))
+    .toEqual(spots.SHENZHEN_BIRDING_SPOTS.map((_, i) => i + 1));
 });
 
 it('每个观鸟点字段完整、类型正确', () => {
@@ -103,8 +104,30 @@ it('坐标锚点:六点坐标与权威来源一致', () => {
     '仙湖植物园': [22.577514, 114.182141],                   // 高德·弘法寺点(GCJ-02;维基值是 WGS-84,勿混用)
     '东湖公园': [22.562453, 114.152312]                      // 高德 POI 全精度(爱国路4006号)
   };
-  SHENZHEN_BIRDING_SPOTS.forEach((spot) => {
+  SHENZHEN_BIRDING_SPOTS.slice(0, 6).forEach((spot) => {   // 仅锚原六点;扩容点坐标见各批锚点用例
     const [lat, lng] = expected[spot.name];
     expect([spot.coordinates.latitude, spot.coordinates.longitude]).toEqual([lat, lng]);
+  });
+});
+
+// ---- 2026-12-17 观鸟点扩容:山林郊野 7 点(id 7-13)----
+
+it('山林扩容锚点:id 7-13 坐标/半径/生境(GCJ-02 公开资料,TODO-真机核对)', () => {
+  const pins = {
+    '梧桐山风景区':   { lat: 22.584, lng: 114.191, r: 2.0, hab: '山地森林' },
+    '塘朗山郊野公园': { lat: 22.548, lng: 113.981, r: 1.8, hab: '低山林地' },
+    '马峦山郊野公园': { lat: 22.628, lng: 114.337, r: 2.0, hab: '山地溪流林地' },
+    '七娘山':         { lat: 22.487, lng: 114.508, r: 2.0, hab: '原生山地森林' },
+    '凤凰山森林公园': { lat: 22.651, lng: 113.834, r: 1.5, hab: '低山林地' },
+    '大南山公园':     { lat: 22.510, lng: 113.917, r: 1.2, hab: '丘陵林地' },
+    '小南山公园':     { lat: 22.480, lng: 113.905, r: 1.0, hab: '丘陵林地' },
+  };
+  Object.entries(pins).forEach(([name, p]) => {
+    const s = spots.SHENZHEN_BIRDING_SPOTS.find(x => x.name === name);
+    expect(s).toBeTruthy();
+    expect(s.coordinates.latitude).toBe(p.lat);
+    expect(s.coordinates.longitude).toBe(p.lng);
+    expect(s.radius).toBe(p.r);
+    expect(s.habitat).toBe(p.hab);
   });
 });

@@ -47,8 +47,9 @@ it('画眉简介已修正，并标记为无独立实拍图', () => {
   expect(huamei.hasDistinctPhoto).toBe(false);
 });
 
-it('6 个推荐观鸟点各自至少匹配到一条观察记录', () => {
-  spots.SHENZHEN_BIRDING_SPOTS.forEach(spot => {
+it('有种子记录的点（原 6 点 + 凤凰山画眉）各自至少匹配到一条观察记录；扩容新点靠特色鸟种驱动，不要求记录', () => {
+  const spotsWithRecords = spots.SHENZHEN_BIRDING_SPOTS.filter(s => s.id <= 6 || s.name === '凤凰山森林公园');
+  spotsWithRecords.forEach(spot => {
     const matched = birdData.realBirdObservations.filter(b => spots.matchesSpot(b.locationName, spot));
     expect({ spot: spot.name, count: matched.length }).toEqual({ spot: spot.name, count: expect.any(Number) });
     expect(matched.length).toBeGreaterThan(0);

@@ -52,17 +52,19 @@ it('筛选空态：夏候鸟×深圳湾为空并出提示，复位恢复全量',
   expect(page.data.count).toBe(page.data.birds.length);
 });
 
-it('区域分组结构：观鸟点6/山体12/大型公园11/水库4/生境5', () => {
+it('区域分组结构：观鸟点数随数据源自动跟随，其余组固定 12/11/4/5', () => {
+  const { SHENZHEN_BIRDING_SPOTS } = loadModule('miniprogram/utils/birdingSpots');
   page.onLoad({});
   expect(page.data.regionGroups.map(g => g.label)).toEqual(['观鸟点', '山体', '大型公园', '水库', '生境类型']);
-  expect(page.data.regionGroups.map(g => g.items.length)).toEqual([6, 12, 11, 4, 5]);
+  expect(page.data.regionGroups.map(g => g.items.length))
+    .toEqual([SHENZHEN_BIRDING_SPOTS.length, 12, 11, 4, 5]);
 });
 
 it('区域摘要：无观鸟点记录的种按生境展示（不再误标全市公园绿地）', () => {
   page.onLoad({});
   const pick = (n) => page.data.birds.find(b => b.name === n);
   expect(pick('黑腹滨鹬').regionText).toContain('湿地海岸');   // 沿海鸻鹬
-  expect(pick('灰树鹊').regionText).toContain('山地林区');     // 山鸟
+  expect(pick('灰树鹊').regionText).toContain('梧桐山风景区');  // 山鸟:扩容后有真实观鸟点归属
   expect(pick('黑脸琵鹭').regionText).toContain('深圳湾公园'); // 有观鸟点记录仍显示点名
 });
 

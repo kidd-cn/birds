@@ -1,14 +1,17 @@
 const fs = require('fs'), path = require('path');
-const { installWxMock, capturePage, createPageInstance } = require('../../helpers/wx-mock');
+const { installWxMock, capturePage, createPageInstance, loadModule } = require('../../helpers/wx-mock');
 let wx, page;
 beforeEach(() => { wx = installWxMock(); page = createPageInstance(capturePage('miniprogram/pages/birding-spots/birding-spots')); page.onLoad(); });
 
-it('加载统一的 6 个观鸟点，且每个点的详情都匹配到至少 1 种鸟', () => {
-  expect(page.data.birdingSpots.length).toBe(6);
+it('加载统一的全部观鸟点（数量随数据源自动跟随），每个点至少 1 个特色鸟种；有观察记录的点详情含鸟单', () => {
+  expect(page.data.birdingSpots.length)
+    .toBe(loadModule('miniprogram/utils/birdingSpots').SHENZHEN_BIRDING_SPOTS.length);
   page.data.birdingSpots.forEach((_, index) => {
     page.viewSpotDetail({ currentTarget: { dataset: { index } } });
     expect(page.data.showParkDetails).toBe(true);
-    expect(page.data.selectedSpot.birds.length).toBeGreaterThan(0);
+    // 页面鸟单由特色鸟种驱动;观察记录只对有点位的点非空(新扩容点无种子记录)
+    expect(page.data.selectedSpot.specialSpeciesCount).toBeGreaterThan(0);
+    expect(Array.isArray(page.data.selectedSpot.birds)).toBe(true);
   });
 });
 

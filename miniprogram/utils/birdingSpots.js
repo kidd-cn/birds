@@ -160,6 +160,182 @@ const SHENZHEN_BIRDING_SPOTS = [
       seasonalFeatures: '冬季候鸟越冬，春季留鸟繁殖，留鸟为主，春秋有少量迁徙鸟',
       conservationStatus: '深圳市早期建立的鸟类栖息地，城市生态绿肺'
     }
+  },
+  // ---- 2026-12-17 观鸟点扩容:山林郊野 7 点(id 7-13),坐标 GCJ-02 公开资料,TODO-真机核对 ----
+  {
+    id: 7,
+    name: '梧桐山风景区',
+    aliases: ['梧桐山', '梧桐山国家森林公园'],
+    location: '深圳市罗湖区、盐田区交界',
+    coordinates: { latitude: 22.584000, longitude: 114.191000 },   // TODO-真机核对(公开地图资料)
+    radius: 2.0,
+    area: '',
+    openingHours: '',
+    transportation: '',
+    habitat: '山地森林',
+    description: '梧桐山是深圳第一高峰（大梧桐海拔943.7米），横跨罗湖、盐田两区，拥有大面积南亚热带常绿阔叶林和沟谷溪流。山体林相保存完好，是深圳山林鸟种最丰富的区域之一，也是春秋季猛禽迁徙过境的重要观测点，凤头鹰、普通鵟等沿山脊气流盘旋过境。',
+    features: '深圳第一高峰，原生常绿阔叶林，猛禽迁徙过境观测点',
+    bestBirdingTime: '清晨林鸟鸣唱最活跃；秋季（9-11月）猛禽过境高峰；冬季北红尾鸲等冬候鸟抵达',
+    hotspots: '泰山涧溪流步道、好汉坡山脊线、大梧桐顶（猛禽观测）',
+    observationTips: '观林鸟宜清晨上山，沿溪谷步道缓行静听鸟鸣；猛禽季在山顶仰观需防晒；山路陡峭，备足饮水，注意防蚊蚁。',
+    rating: 4,
+    special_species: ['山斑鸠', '大山雀', '灰树鹊', '画眉', '黑喉噪鹛', '白喉扇尾鹟', '凤头鹰', '黑卷尾', '黑冠鹃隼', '紫啸鸫', '黄眉柳莺', '白腹蓝鹟', '北灰鹟', '红胁蓝尾鸲', '普通鵟', '燕隼'],
+    ecology: {
+      habitat: '亚热带常绿阔叶林与沟谷溪流生态系统',
+      vegetation: '常绿阔叶林、溪流灌丛',
+      seasonalFeatures: '春秋猛禽过境，四季林鸟栖息',
+      conservationStatus: '深圳山林鸟类核心栖息地，省级风景名胜区'
+    }
+  },
+  {
+    id: 8,
+    name: '塘朗山郊野公园',
+    aliases: ['塘朗山'],
+    location: '深圳市南山区龙珠大道北侧',
+    coordinates: { latitude: 22.548000, longitude: 113.981000 },   // TODO-真机核对(公开地图资料)
+    radius: 1.8,
+    area: '',
+    openingHours: '',
+    transportation: '',
+    habitat: '低山林地',
+    description: '塘朗山位于南山区中部，主峰海拔430米，是城市中心区边缘的低山郊野公园，龙珠门至山顶步道穿行于次生林与灌丛之间。这里离市区最近，是观察城郊林鸟、过境柳莺与猛禽的便捷去处，冬季北红尾鸲等偶见于步道灌丛。',
+    features: '城市近郊低山林地，步道成熟，观鸟便利',
+    bestBirdingTime: '全年留鸟可见；清晨为鸟鸣高峰；迁徙季（3-5月、9-11月）柳莺鹟类过境',
+    hotspots: '龙珠门登山道、塘朗山顶观景台、极目阁',
+    observationTips: '清晨人流少、鸟况好；步道较陡，穿防滑鞋；保持安静，不投喂、不播放鸟鸣引鸟。',
+    rating: 3,
+    special_species: ['大山雀', '白喉扇尾鹟', '凤头鹰', '黄眉柳莺', '褐柳莺', '北红尾鸲', '白腹蓝鹟', '红胁蓝尾鸲'],
+    ecology: {
+      habitat: '城郊低山次生林生态系统',
+      vegetation: '次生常绿阔叶林、灌丛',
+      seasonalFeatures: '春秋迁徙季过境鸟丰富',
+      conservationStatus: '城市生态廊道重要节点'
+    }
+  },
+  {
+    id: 9,
+    name: '马峦山郊野公园',
+    aliases: ['马峦山'],
+    location: '深圳市坪山区',
+    coordinates: { latitude: 22.628000, longitude: 114.337000 },   // TODO-真机核对(公开地图资料)
+    radius: 2.0,
+    area: '',
+    openingHours: '',
+    transportation: '',
+    habitat: '山地溪流林地',
+    description: '马峦山位于坪山区，主峰海拔590余米，拥有深圳少有的天然瀑布与山溪生境，植被以常绿阔叶林和溪谷林为主。溪流环境吸引紫啸鸫等溪流鸟类在溪石间觅食，山林间可见鸦鹃、鹃隼等，是深圳东部山林观鸟的代表区域。',
+    features: '天然瀑布溪流生境，深圳东部山林代表，溪流鸟种特色',
+    bestBirdingTime: '全年留鸟可见，夏季溪流鸟活跃；春秋迁徙季过境林鸟丰富',
+    hotspots: '马峦山瀑布群沿线溪谷、山顶环线步道',
+    observationTips: '溪谷湿滑注意防滑；夏季蚊虫多做好防护；沿溪静观可见紫啸鸫在溪石间觅食，勿惊扰。',
+    rating: 4,
+    special_species: ['山斑鸠', '小鸦鹃', '灰树鹊', '白喉扇尾鹟', '黑卷尾', '黑冠鹃隼', '紫啸鸫', '褐柳莺', '普通鵟'],
+    ecology: {
+      habitat: '山地溪流森林生态系统',
+      vegetation: '常绿阔叶林、溪谷湿生植被',
+      seasonalFeatures: '夏季溪流鸟活跃，春秋过境鸟丰富',
+      conservationStatus: '深圳东部生态保育区'
+    }
+  },
+  {
+    id: 10,
+    name: '七娘山',
+    aliases: ['大鹏半岛国家地质公园', '七娘山登山道'],
+    location: '深圳市大鹏新区',
+    coordinates: { latitude: 22.487000, longitude: 114.508000 },   // TODO-真机核对(公开地图资料)
+    radius: 2.0,
+    area: '',
+    openingHours: '',
+    transportation: '',
+    habitat: '原生山地森林',
+    description: '七娘山位于大鹏半岛国家地质公园内，主峰海拔869米，是深圳第二高峰，保存有大面积原生性较强的山地森林。山深林密，人为干扰少，是画眉、黑喉噪鹛等深层林鸟的可靠栖息地，也是东部猛禽过境与海边崖石鸟类的观测点。',
+    features: '深圳第二高峰，原生山地森林，深层林鸟可靠落点',
+    bestBirdingTime: '全年留鸟可见；春秋猛禽过境期山顶可观鹰隼盘旋',
+    hotspots: '地质公园登山道、七娘山顶、崖岩观海段',
+    observationTips: '山高路远，登顶往返需大半天，备足饮水补给；深林鸟害羞难见，以听声辨位为主；注意天气突变。',
+    rating: 4,
+    special_species: ['灰树鹊', '画眉', '黑喉噪鹛', '凤头鹰', '紫啸鸫', '蓝矶鸫', '普通鵟', '游隼', '鹗'],
+    ecology: {
+      habitat: '大鹏半岛原生山地森林生态系统',
+      vegetation: '原生常绿阔叶林、山顶矮林',
+      seasonalFeatures: '全年林鸟栖息，春秋猛禽过境',
+      conservationStatus: '国家地质公园核心保护区'
+    }
+  },
+  {
+    id: 11,
+    name: '凤凰山森林公园',
+    aliases: ['凤凰山'],
+    location: '深圳市宝安区福永街道',
+    coordinates: { latitude: 22.651000, longitude: 113.834000 },   // TODO-真机核对(公开地图资料)
+    radius: 1.5,
+    area: '',
+    openingHours: '',
+    transportation: '',
+    habitat: '低山林地',
+    description: '凤凰山位于宝安区福永街道，主峰海拔376米，山林与庙宇园林相融。山体次生林茂密，画眉等灌丛鸟类在林缘灌丛活跃，山顶开阔处可观察红隼、鹗等猛禽借风盘旋，是宝安片区林鸟观测的主要落点。',
+    features: '宝安最大山林公园，林缘灌丛鸟种丰富，猛禽观测点',
+    bestBirdingTime: '清晨林鸟活跃；秋季猛禽过境；全年留鸟可见',
+    hotspots: '凤凰山登山道、望烟楼山顶、林缘灌丛带',
+    observationTips: '节假日香客游人多，宜清晨前往；观画眉耐心守候林缘灌丛；保持安静，不使用鸟鸣播放器。',
+    rating: 3,
+    special_species: ['画眉', '凤头鹰', '大山雀', '白喉扇尾鹟', '红隼', '鹗'],
+    ecology: {
+      habitat: '宝安低山次生林生态系统',
+      vegetation: '次生阔叶林、林缘灌丛',
+      seasonalFeatures: '全年留鸟，秋季猛禽过境',
+      conservationStatus: '宝安城市绿肺与山林栖息地'
+    }
+  },
+  {
+    id: 12,
+    name: '大南山公园',
+    aliases: ['大南山'],
+    location: '深圳市南山区蛇口',
+    coordinates: { latitude: 22.510000, longitude: 113.917000 },   // TODO-真机核对(公开地图资料)
+    radius: 1.2,
+    area: '',
+    openingHours: '',
+    transportation: '',
+    habitat: '丘陵林地',
+    description: '大南山位于南山区蛇口，主峰海拔336米，山体三面临城一面向海，荔枝林与次生林覆盖山坡。林鸟以珠颈斑鸠、鹊鸲等城郊常见种为主，山顶与临海崖石可远眺深圳湾，蓝矶鸫偶见于岩石坡面，是蛇口片区便捷的日常观鸟点。',
+    features: '蛇口城郊山体，荔林次生林，临海崖石观测',
+    bestBirdingTime: '全年留鸟可见，清晨与傍晚最佳；秋冬崖石鸟种偶现',
+    hotspots: '大南山登山道、山顶观景平台、南坡荔枝林',
+    observationTips: '市民晨练人多，宜早到；观鸟可结合山顶远眺深圳湾；注意山路台阶湿滑。',
+    rating: 3,
+    special_species: ['珠颈斑鸠', '鹊鸲', '蓝矶鸫', '红隼', '白头鹎', '暗绿绣眼鸟'],
+    ecology: {
+      habitat: '城郊丘陵荔林生态系统',
+      vegetation: '荔枝林、次生阔叶林',
+      seasonalFeatures: '全年留鸟栖息',
+      conservationStatus: '蛇口片区山林生态绿肺'
+    }
+  },
+  {
+    id: 13,
+    name: '小南山公园',
+    aliases: ['小南山'],
+    location: '深圳市南山区赤湾',
+    coordinates: { latitude: 22.480000, longitude: 113.905000 },   // TODO-真机核对(公开地图资料)
+    radius: 1.0,
+    area: '',
+    openingHours: '',
+    transportation: '',
+    habitat: '丘陵林地',
+    description: '小南山位于南山区赤湾，海拔约130米，毗邻妈湾港与伶仃洋海面，是山体紧凑的丘陵公园。山脚林带以白头鹎、红耳鹎等鹎类为主，山顶可俯瞰赤湾港海面，蓝矶鸫等岩栖鸟类偶见于山石与护坡，是蛇口南部的滨海眺望观鸟点。',
+    features: '赤湾滨海丘陵，鹎类集中，山海观测结合',
+    bestBirdingTime: '全年留鸟可见，清晨最佳',
+    hotspots: '小南山登山步道、山顶观海平台、山脚林带',
+    observationTips: '山体小、线路短，可与赤湾左炮台等古迹联程游览；临海风大注意保暖；不惊扰林带停歇的候鸟。',
+    rating: 3,
+    special_species: ['白头鹎', '鹊鸲', '蓝矶鸫', '红耳鹎', '暗绿绣眼鸟'],
+    ecology: {
+      habitat: '滨海丘陵林地生态系统',
+      vegetation: '常绿阔叶林、灌丛',
+      seasonalFeatures: '全年留鸟栖息',
+      conservationStatus: '蛇口南部滨海生态节点'
+    }
   }
 ];
 
