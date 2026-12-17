@@ -13,14 +13,6 @@
   padding: 44px 30rpx 30rpx;   /* padding-top 由 js 按 statusBarHeight 覆写 */
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-head);
-  position: relative;
-  z-index: 1;
-}
-
-/* 键帽按压态(hover-class) */
-.key-press {
-  transform: translateY(4rpx);
 }
 
 .head-greeting {
@@ -42,7 +34,6 @@
   gap: 16rpx;
   margin: -30rpx 20rpx 0;
   position: relative;
-  z-index: 2;   /* 叠压头部:瓷砖浮在头部之上,而非被头部投影盖住 */
 }
 
 .stat-tile {
@@ -51,14 +42,9 @@
   border-radius: var(--radius-card);
   padding: 20rpx 12rpx;
   text-align: center;
-  box-shadow: var(--shadow-tile);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.stat-tile.key-press {
-  box-shadow: var(--shadow-tile-press);
 }
 
 .stat-v {
@@ -109,12 +95,7 @@
   display: flex;
   align-items: center;
   gap: 18rpx;
-  box-shadow: var(--shadow-tile);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.quick-cell.key-press {
-  box-shadow: var(--shadow-tile-press);
+  box-shadow: var(--shadow-card);
 }
 
 .quick-ico {
@@ -127,7 +108,6 @@
   justify-content: center;
   font-size: 32rpx;
   flex: none;
-  box-shadow: var(--shadow-inset-ico);
 }
 
 .quick-texts {
@@ -161,7 +141,6 @@
   min-height: 160rpx;
   border-radius: var(--radius-card);
   overflow: hidden;
-  box-shadow: var(--shadow-float);
 }
 
 .mini-map {
@@ -176,12 +155,6 @@
   margin-top: 12rpx;
   display: flex;
   align-items: center;
-  box-shadow: var(--shadow-row);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.spot-row.key-press {
-  box-shadow: var(--shadow-row-press);
 }
 
 .spot-texts {
@@ -224,7 +197,7 @@
   border-radius: var(--radius-card);
   margin: 24rpx 20rpx 0;
   padding: 24rpx;
-  box-shadow: var(--shadow-row);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
 }

@@ -174,19 +174,3 @@ it('关于深圳鸟类卡同跳概览页', () => {
   expect(wxml).toMatch(/about-card[^>]*>/);
   expect(wxml).toMatch(/class="about-card"[\s\S]{0,120}bindtap="goBirdIntro"|bindtap="goBirdIntro"[\s\S]{0,120}class="about-card"/);
 });
-
-it('立体感守卫:瓷砖/宫格走键帽 token,交互元素带按压态,头部与地图有分层投影', () => {
-  const app = fs.readFileSync(path.join(REPO, 'miniprogram/app.wxss'), 'utf8');
-  ['--shadow-tile:', '--shadow-tile-green:', '--shadow-tile-press:', '--shadow-tile-green-press:', '--shadow-row:', '--shadow-row-press:', '--shadow-float:', '--shadow-head:', '--shadow-inset-ico:'].forEach((t) => {
-    expect(app).toContain(t);
-  });
-  const wxss = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxss'), 'utf8');
-  expect(wxss).toMatch(/\.stat-tile\s*\{[^}]*var\(--shadow-tile\)/);
-  expect(wxss).toMatch(/\.quick-cell\s*\{[^}]*var\(--shadow-tile\)/);
-  expect(wxss).toMatch(/\.spot-row\s*\{[^}]*var\(--shadow-row\)/);
-  expect(wxss).toMatch(/\.mini-map-wrap\s*\{[^}]*var\(--shadow-float\)/);
-  expect(wxss).toMatch(/\.head\s*\{[^}]*box-shadow/);
-  const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxml'), 'utf8');
-  expect(wxml).toContain('hover-class="key-press"');
-  expect(wxml).not.toContain('stat-tile-primary');   // 绿面主键弃用:与沉浸头同色不协调,三格统一白面键
-});

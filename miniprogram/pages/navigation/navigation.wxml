@@ -7,27 +7,27 @@
 
   <!-- 统计瓷砖(前两格=数据源长度动态取值,点按进对应页;末格沿用「关于深圳鸟类」口径) -->
   <view class="stat-tiles">
-    <view class="stat-tile stat-tile-link" hover-class="key-press" hover-stay-time="80" bindtap="goGuide"><text class="stat-v">{{totalSpeciesCount}}</text><text class="stat-k">收录鸟种 ›</text></view>
-    <view class="stat-tile stat-tile-link" hover-class="key-press" hover-stay-time="80" bindtap="goSpots"><text class="stat-v">{{totalSpotCount}}</text><text class="stat-k">重点区域 ›</text></view>
-    <view class="stat-tile stat-tile-link" hover-class="key-press" hover-stay-time="80" bindtap="goBirdIntro"><text class="stat-v">50万+</text><text class="stat-k">年停留候鸟 ›</text></view>
+    <view class="stat-tile stat-tile-link" bindtap="goGuide"><text class="stat-v">{{totalSpeciesCount}}</text><text class="stat-k">收录鸟种 ›</text></view>
+    <view class="stat-tile stat-tile-link" bindtap="goSpots"><text class="stat-v">{{totalSpotCount}}</text><text class="stat-k">重点区域 ›</text></view>
+    <view class="stat-tile stat-tile-link" bindtap="goBirdIntro"><text class="stat-v">50万+</text><text class="stat-k">年停留候鸟 ›</text></view>
   </view>
 
   <!-- 快速开始 -->
   <view class="section-label">快速开始</view>
   <view class="quick-grid">
-    <view class="quick-cell" hover-class="key-press" hover-stay-time="80" bindtap="goSoundGame">
+    <view class="quick-cell" bindtap="goSoundGame">
       <view class="quick-ico">🔊</view>
       <view class="quick-texts"><text class="quick-t">听声辨鸟</text><text class="quick-d">叫声四选一</text></view>
     </view>
-    <view class="quick-cell" hover-class="key-press" hover-stay-time="80" bindtap="goIdentification">
+    <view class="quick-cell" bindtap="goIdentification">
       <view class="quick-ico">📷</view>
       <view class="quick-texts"><text class="quick-t">识别挑战</text><text class="quick-d">看图猜鸟</text></view>
     </view>
-    <view class="quick-cell" hover-class="key-press" hover-stay-time="80" bindtap="goCheckIn">
+    <view class="quick-cell" bindtap="goCheckIn">
       <view class="quick-ico">✅</view>
       <view class="quick-texts"><text class="quick-t">每日签到</text><text class="quick-d">连续打卡</text></view>
     </view>
-    <view class="quick-cell" hover-class="key-press" hover-stay-time="80" bindtap="goQuiz">
+    <view class="quick-cell" bindtap="goQuiz">
       <view class="quick-ico">❓</view>
       <view class="quick-texts"><text class="quick-t">知识问答</text><text class="quick-d">题库闯关</text></view>
     </view>
@@ -52,7 +52,7 @@
          enable-poi="{{true}}"
          bindmarkertap="onMarkerTap"></map>
     </view>
-    <view class="spot-row" hover-class="key-press" hover-stay-time="80" wx:for="{{spotPreview}}" wx:key="name" bindtap="onSpotTap" data-name="{{item.name}}">
+    <view class="spot-row" wx:for="{{spotPreview}}" wx:key="name" bindtap="onSpotTap" data-name="{{item.name}}">
       <view class="spot-texts">
         <text class="spot-name">{{item.name}}</text>
         <text class="spot-sub">{{item.habitat}} · 代表种 {{item.specialName}}</text>
