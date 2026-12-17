@@ -151,3 +151,23 @@ it('城市公园扩容锚点:id 14-18 坐标/半径/生境(GCJ-02 公开资料,T
     expect(s.habitat).toBe(p.hab);
   });
 });
+
+// ---- 2026-12-17 观鸟点扩容:前海西部湿地 3 点 + 东部海岸 2 点(id 19-23)----
+
+it('前海/东部扩容锚点:id 19-23 坐标/半径/生境(GCJ-02 公开资料,TODO-真机核对)', () => {
+  const pins = {
+    '桂湾公园':         { lat: 22.532, lng: 113.890, r: 1.2, hab: '淡水湿地' },
+    '前海湾滨海公园':   { lat: 22.527, lng: 113.872, r: 1.8, hab: '滨海滩涂' },
+    '西湾红树林湿地公园': { lat: 22.571, lng: 113.840, r: 1.8, hab: '滨海红树林' },
+    '西涌海滩':         { lat: 22.484, lng: 114.545, r: 2.0, hab: '沙岸海滩' },
+    '坝光银叶树湿地园': { lat: 22.634, lng: 114.560, r: 1.5, hab: '红树林湿地' },
+  };
+  Object.entries(pins).forEach(([name, p]) => {
+    const s = spots.SHENZHEN_BIRDING_SPOTS.find(x => x.name === name);
+    expect(s).toBeTruthy();
+    expect(s.coordinates.latitude).toBe(p.lat);
+    expect(s.coordinates.longitude).toBe(p.lng);
+    expect(s.radius).toBe(p.r);
+    expect(s.habitat).toBe(p.hab);
+  });
+});

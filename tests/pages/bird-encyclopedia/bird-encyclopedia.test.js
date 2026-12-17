@@ -63,7 +63,7 @@ it('区域分组结构：观鸟点数随数据源自动跟随，其余组固定 
 it('区域摘要：无观鸟点记录的种按生境展示（不再误标全市公园绿地）', () => {
   page.onLoad({});
   const pick = (n) => page.data.birds.find(b => b.name === n);
-  expect(pick('黑腹滨鹬').regionText).toContain('湿地海岸');   // 沿海鸻鹬
+  expect(pick('黑腹滨鹬').regionText).toContain('前海湾滨海公园');  // 沿海鸻鹬:扩容后有真实观鸟点归属(全覆盖后生境兜底分支不再触发)
   expect(pick('灰树鹊').regionText).toContain('梧桐山风景区');  // 山鸟:扩容后有真实观鸟点归属
   expect(pick('黑脸琵鹭').regionText).toContain('深圳湾公园'); // 有观鸟点记录仍显示点名
 });
