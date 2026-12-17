@@ -80,7 +80,8 @@ it('云端 success:true 但 data 为空时回退本地数据（空集合不吞�
   await page.loadBirdData();
   expect(wx.cloud.callFunction).toHaveBeenCalledWith(expect.objectContaining({ name: 'getFeaturedBirdingSpots' }));
   expect(page.data.birdData.length).toBe(10);
-  expect(page.data.markers.length).toBe(10);
+  const { SHENZHEN_BIRDING_SPOTS } = loadModule('miniprogram/utils/birdingSpots');
+  expect(page.data.markers.length).toBe(10 + SHENZHEN_BIRDING_SPOTS.length);   // 10 鸟标记 + 默认开启的观鸟点标记
 });
 
 it('指定观鸟点云端返回空数据时同样回退本地数据', async () => {
@@ -289,12 +290,15 @@ it('找附近：跳转最近点（居中+缩放+自动开观鸟点图层），�
   expect(page.data.mapIncludePoints).toHaveLength(2);
 });
 
-it('离开页面自动还原默认设置（居中/缩放/图层）', async () => {
-  await page.onFindNearby();   // 进入跳转态：中心=最近点、scale14、图层开（prime，保证还原断言非空转）
-  expect(page.data.spotLayerOn).toBe(true);
-  page.onHide();
+it('离开页面自动还原默认设置（居中/缩放/图层=默认开）', async () => {
+  await page.onFindNearby();   // 进入跳转态：中心=最近点、scale14（prime，保证还原断言非空转）
+  page.onToggleSpotLayer();    // 人为关层，验证还原回默认开
   expect(page.data.spotLayerOn).toBe(false);
-  expect(page.data.markers.some(m => m.id >= 2001)).toBe(false);
+  page.onHide();
+  expect(page.data.spotLayerOn).toBe(true);
+  const { SHENZHEN_BIRDING_SPOTS } = loadModule('miniprogram/utils/birdingSpots');
+  const maxId = 2000 + SHENZHEN_BIRDING_SPOTS.length;
+  expect(page.data.markers.filter(m => m.id > 2000 && m.id <= maxId).length).toBe(SHENZHEN_BIRDING_SPOTS.length);
   expect(page.data.latitude).toBeCloseTo(22.547);
   expect(page.data.longitude).toBeCloseTo(114.085947);
   expect(page.data.scale).toBe(12);
@@ -315,30 +319,36 @@ it('导航：openLocation 收到所选点坐标与名称', () => {
     latitude: 22.518986, longitude: 113.963039, name: '深圳湾公园' }));
 });
 
-it('观鸟点图层：开启后标记含全部 spot 标记(随数据源自动跟随)且 id 与鸟类标记无交集', () => {
+it('默认开启观鸟点图层：onLoad 后标记即含全部观鸟点(开屏可见,随数据源自动跟随)', () => {
   const { SHENZHEN_BIRDING_SPOTS } = loadModule('miniprogram/utils/birdingSpots');
   const maxId = 2000 + SHENZHEN_BIRDING_SPOTS.length;
   page.onLoad({});
-  page.onToggleSpotLayer();
+  expect(page.data.spotLayerOn).toBe(true);
   const ids = page.data.markers.map(m => m.id);
-  const spotIds = page.data.spotMarkers.map(m => m.id);
-  expect(spotIds).toHaveLength(SHENZHEN_BIRDING_SPOTS.length);
-  expect(spotIds.every(id => id > 2000 && id <= maxId)).toBe(true);
   expect(ids.filter(id => id > 2000 && id <= maxId)).toHaveLength(SHENZHEN_BIRDING_SPOTS.length);
+});
+
+it('观鸟点图层开关：默认开,一关即剥离全部 spot 标记,再开恢复', () => {
+  const { SHENZHEN_BIRDING_SPOTS } = loadModule('miniprogram/utils/birdingSpots');
+  const maxId = 2000 + SHENZHEN_BIRDING_SPOTS.length;
+  page.onLoad({});
+  page.onToggleSpotLayer();   // 开→关
+  expect(page.data.spotLayerOn).toBe(false);
+  expect(page.data.markers.filter(m => m.id > 2000 && m.id <= maxId)).toHaveLength(0);
+  page.onToggleSpotLayer();   // 关→开
+  expect(page.data.markers.filter(m => m.id > 2000 && m.id <= maxId)).toHaveLength(SHENZHEN_BIRDING_SPOTS.length);
 });
 
 it('点 spot 标记（id≥2000）弹观鸟点小卡而非鸟详情', () => {
   page.onLoad({});
-  page.onToggleSpotLayer();
   page.onMarkerTap({ markerId: 2001 });
   expect(page.data.spotCard).toBeTruthy();
   expect(page.data.spotCard.name).toBe('深圳湾公园');
   expect(page.data.spotCard.specialSpecies).toHaveLength(12);
 });
 
-it('再关图层恢复纯鸟标记', () => {
+it('关图层即恢复纯鸟标记(默认层为开)', () => {
   page.onLoad({});
-  page.onToggleSpotLayer();
   page.onToggleSpotLayer();
   expect(page.data.markers.some(m => m.id >= 2001)).toBe(false);
 });
@@ -432,7 +442,6 @@ it('地图菜单：开合与三项动作分发', async () => {
 
 it('观鸟点小卡点鸟名：有本地记录直接弹详情，小卡保持开启', () => {
   page.onLoad({});
-  page.onToggleSpotLayer();
   page.openSpotCard(1);   // 深圳湾公园
   page.onSpotSpeciesTap({ currentTarget: { dataset: { name: '大白鹭' } } });   // 有本地记录
   expect(page.data.showDetail).toBe(true);
@@ -453,7 +462,6 @@ it('观鸟点小卡点无记录鸟名：走百科合成且地点归属小卡的�
     }
   });
   page.onLoad({});
-  page.onToggleSpotLayer();
   page.openSpotCard(1);
   page.onSpotSpeciesTap({ currentTarget: { dataset: { name: '红嘴鸥' } } });   // 深圳湾特色鸟种，无本地记录
   expect(page.data.currentBird.fromBaike).toBe(true);

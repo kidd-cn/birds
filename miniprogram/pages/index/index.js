@@ -36,7 +36,7 @@ Page({
     latitude: 22.547000,   // 深圳中心纬度
     scale: 12,
     markers: [],
-    spotLayerOn: false,
+    spotLayerOn: true,   // 观鸟点图层默认开启:开屏即标注全部观鸟点(无记录新点不标注会像缺失)
     spotMarkers: [],
     spotCard: null,
     seasonFilter: '全部',
@@ -454,7 +454,9 @@ Page({
 
   onMenuSpotLayer() {
     this.setData({ mapMenuOpen: false });
-    this.onToggleSpotLayer();
+    if (!this.data.spotLayerOn) {
+      this.onToggleSpotLayer();   // 菜单语义为「开启图层」,非切换(默认已开时保持开)
+    }
   },
 
   onMenuActivity() {
@@ -568,6 +570,8 @@ Page({
             });
             if (!this.data.spotLayerOn) {
               this.onToggleSpotLayer();
+            } else {
+              this.updateMapMarkers(this.data.birdData);   // 图层已开:重合成,确保 spot 标记在 markers 中
             }
           }
           resolve();
@@ -876,8 +880,8 @@ Page({
   onHide() {
     if (this._nearbyMode) {
       this._nearbyMode = false;
-      if (this.data.spotLayerOn) {
-        this.onToggleSpotLayer();
+      if (!this.data.spotLayerOn) {
+        this.onToggleSpotLayer();   // 还原默认视图:图层默认开
       }
       this.setData({
         longitude: DEFAULT_MAP_CENTER.longitude,
