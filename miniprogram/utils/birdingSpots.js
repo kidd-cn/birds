@@ -167,7 +167,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '梧桐山风景区',
     aliases: ['梧桐山', '梧桐山国家森林公园'],
     location: '深圳市罗湖区、盐田区交界',
-    coordinates: { latitude: 22.584000, longitude: 114.191000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.576903, longitude: 114.184542 },   // 高德 POI(2026-12-18 采集,茂仔村137号)
     radius: 2.0,
     area: '',
     openingHours: '',
@@ -192,7 +192,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '塘朗山郊野公园',
     aliases: ['塘朗山'],
     location: '深圳市南山区龙珠大道北侧',
-    coordinates: { latitude: 22.548000, longitude: 113.981000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.571633, longitude: 113.982150 },   // 高德 POI(2026-12-18 采集,龙珠六路尽头)
     radius: 1.8,
     area: '',
     openingHours: '',
@@ -217,7 +217,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '马峦山郊野公园',
     aliases: ['马峦山'],
     location: '深圳市坪山区',
-    coordinates: { latitude: 22.628000, longitude: 114.337000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.639049, longitude: 114.292425 },   // 高德 POI(2026-12-18 采集,坪马线公路)
     radius: 2.0,
     area: '',
     openingHours: '',
@@ -242,7 +242,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '七娘山',
     aliases: ['大鹏半岛国家地质公园', '七娘山登山道'],
     location: '深圳市大鹏新区',
-    coordinates: { latitude: 22.487000, longitude: 114.508000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.521806, longitude: 114.571021 },   // 高德 POI(2026-12-18 采集,七娘山)
     radius: 2.0,
     area: '',
     openingHours: '',

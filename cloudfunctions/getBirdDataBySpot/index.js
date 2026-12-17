@@ -62,7 +62,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "梧桐山风景区",
     aliases: ["梧桐山", "梧桐山国家森林公园"],
-    coordinates: { latitude: 22.584000, longitude: 114.191000 },
+    coordinates: { latitude: 22.576903, longitude: 114.184542 },
     radius: 2.0, // 2.0km范围
     habitat: "山地森林",
     special_species: ["山斑鸠", "大山雀", "灰树鹊", "画眉", "黑喉噪鹛", "白喉扇尾鹟", "凤头鹰", "黑卷尾", "黑冠鹃隼", "紫啸鸫", "黄眉柳莺", "白腹蓝鹟", "北灰鹟", "红胁蓝尾鸲", "普通鵟", "燕隼"]
@@ -70,7 +70,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "塘朗山郊野公园",
     aliases: ["塘朗山"],
-    coordinates: { latitude: 22.548000, longitude: 113.981000 },
+    coordinates: { latitude: 22.571633, longitude: 113.982150 },
     radius: 1.8, // 1.8km范围
     habitat: "低山林地",
     special_species: ["大山雀", "白喉扇尾鹟", "凤头鹰", "黄眉柳莺", "褐柳莺", "北红尾鸲", "白腹蓝鹟", "红胁蓝尾鸲"]
@@ -78,7 +78,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "马峦山郊野公园",
     aliases: ["马峦山"],
-    coordinates: { latitude: 22.628000, longitude: 114.337000 },
+    coordinates: { latitude: 22.639049, longitude: 114.292425 },
     radius: 2.0, // 2.0km范围
     habitat: "山地溪流林地",
     special_species: ["山斑鸠", "小鸦鹃", "灰树鹊", "白喉扇尾鹟", "黑卷尾", "黑冠鹃隼", "紫啸鸫", "褐柳莺", "普通鵟"]
@@ -86,7 +86,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "七娘山",
     aliases: ["大鹏半岛国家地质公园", "七娘山登山道"],
-    coordinates: { latitude: 22.487000, longitude: 114.508000 },
+    coordinates: { latitude: 22.521806, longitude: 114.571021 },
     radius: 2.0, // 2.0km范围
     habitat: "原生山地森林",
     special_species: ["灰树鹊", "画眉", "黑喉噪鹛", "凤头鹰", "紫啸鸫", "蓝矶鸫", "普通鵟", "游隼", "鹗"]
