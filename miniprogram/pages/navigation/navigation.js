@@ -2,6 +2,7 @@
 const pointsSystem = require('../../utils/points-system');
 const avatarSystem = require('../../utils/avatar-system');
 const schoolData = require('../../utils/school-data');
+const { SHENZHEN_BIRDING_SPOTS } = require('../../utils/birdingSpots');
 
 Page({
 
@@ -12,7 +13,8 @@ Page({
     currentPoints: 0,
     rankTitle: '',
     rankIcon: '🎓',
-    equippedAvatarName: ''
+    equippedAvatarName: '',
+    spotCount: SHENZHEN_BIRDING_SPOTS.length
   },
 
   /**

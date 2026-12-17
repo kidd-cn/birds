@@ -52,7 +52,7 @@
         </view>
         <view class="feature-info">
           <text class="feature-title">推荐观鸟点</text>
-          <text class="feature-desc">6大代表性观鸟地点</text>
+          <text class="feature-desc">{{spotCount}}大代表性观鸟地点</text>
         </view>
       </view>
       <view class="feature-arrow">›</view>

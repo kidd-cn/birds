@@ -22,12 +22,12 @@ it('状态条显示当前积分与称号，onShow 刷新，onUnload 退订', () 
   page.onUnload();
 });
 
-it('json 注册 avatar-display，文案为 6 大观鸟点且积分入口指向成就页', () => {
+it('json 注册 avatar-display，观鸟点文案数据驱动且积分入口指向成就页', () => {
   const json = JSON.parse(fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.json'), 'utf8'));
   expect(json.usingComponents['avatar-display']).toBe('/components/avatar-display/avatar-display');
   const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxml'), 'utf8');
-  expect(wxml).toContain('6大代表性观鸟地点');
-  expect(wxml).not.toContain('5大代表性观鸟地点');
+  expect(wxml).toContain('{{spotCount}}大代表性观鸟地点');
+  expect(wxml).not.toContain('6大代表性观鸟地点');
   expect(wxml).toContain('goToAchievements');
   expect(wxml).toContain('goToAvatarShop');
   expect(wxml).toContain('user-status-bar');
@@ -53,6 +53,12 @@ it('关于深圳鸟类卡可点,进深圳鸟类概览页(navigateTo 非 tab 页)
   expect(wx.navigateTo).toHaveBeenCalledWith({ url: '/pages/bird-intro/bird-intro' });
   const wxml = fs.readFileSync(path.join(REPO, 'miniprogram/pages/navigation/navigation.wxml'), 'utf8');
   expect(wxml).toMatch(/class="intro-card"[^>]*bindtap="goBirdIntro"/);
+});
+
+it('推荐观鸟点卡片描述用动态点位数,不再写死 6', () => {
+  page.onLoad();
+  const { SHENZHEN_BIRDING_SPOTS } = loadModule('miniprogram/utils/birdingSpots');
+  expect(page.data.spotCount).toBe(SHENZHEN_BIRDING_SPOTS.length);
 });
 
 it('tab 页导航色与图鉴/我的一致(绿底白字),不再用沉浸式自定义头', () => {
