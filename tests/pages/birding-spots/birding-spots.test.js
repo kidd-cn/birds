@@ -42,8 +42,8 @@ it('特色鸟种标签墙：仙湖植物园 12 个 chip，夜鹭有记录 id=5�
   expect(spot.specialSpeciesCount).toBe(12);
   expect(spot.specialSpeciesChips.find(chip => chip.name === '夜鹭'))
     .toEqual({ name: '夜鹭', hasRecord: true, recordId: 5 });
-  expect(spot.specialSpeciesChips.find(chip => chip.name === '白鹭'))
-    .toEqual({ name: '白鹭', hasRecord: false, recordId: null });
+  expect(spot.specialSpeciesChips.find(chip => chip.name === '小白鹭'))
+    .toEqual({ name: '小白鹭', hasRecord: false, recordId: null });
   expect(spot.birds.some(bird => bird.species === '夜鹭')).toBe(true);
 });
 
@@ -65,12 +65,12 @@ it('点击有记录的特色鸟种 chip：写入 pendingBirdSpecies=夜鹭 并�
   expect(wx.redirectTo).toHaveBeenCalled();
 });
 
-it('点击无记录的特色鸟种 chip：与有记录同款写入 pendingBirdSpecies=白鹭 并前往地图，不复制链接', () => {
+it('点击无记录的特色鸟种 chip：与有记录同款写入 pendingBirdSpecies=小白鹭 并前往地图，不复制链接', () => {
   const xianhuIndex = page.data.birdingSpots.findIndex(spot => spot.name === '仙湖植物园');
   page.viewSpotDetail({ currentTarget: { dataset: { index: xianhuIndex } } });
-  const chipIndex = page.data.selectedSpot.specialSpeciesChips.findIndex(chip => chip.name === '白鹭');
+  const chipIndex = page.data.selectedSpot.specialSpeciesChips.findIndex(chip => chip.name === '小白鹭');
   page.tapSpeciesChip({ currentTarget: { dataset: { index: chipIndex } } });
-  expect(wx.__storage.get('pendingBirdSpecies')).toBe('白鹭');
+  expect(wx.__storage.get('pendingBirdSpecies')).toBe('小白鹭');
   expect(wx.redirectTo).toHaveBeenCalled();
   expect(wx.setClipboardData).not.toHaveBeenCalled();
 });
