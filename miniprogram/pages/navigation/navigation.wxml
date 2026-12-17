@@ -1,72 +1,127 @@
-<view class="container">
-  <!-- 沉浸头部条:时令问候 + 品牌名 -->
-  <view class="head" style="padding-top: {{headerPadTop}}px">
-    <text class="head-greeting">{{greeting}}</text>
-    <text class="head-title">深圳观鸟记</text>
-  </view>
-
-  <!-- 统计瓷砖(前两格=数据源长度动态取值,点按进对应页;末格沿用「关于深圳鸟类」口径) -->
-  <view class="stat-tiles">
-    <view class="stat-tile stat-tile-link" bindtap="goGuide"><text class="stat-v">{{totalSpeciesCount}}</text><text class="stat-k">收录鸟种 ›</text></view>
-    <view class="stat-tile stat-tile-link" bindtap="goSpots"><text class="stat-v">{{totalSpotCount}}</text><text class="stat-k">重点区域 ›</text></view>
-    <view class="stat-tile stat-tile-link" bindtap="goBirdIntro"><text class="stat-v">50万+</text><text class="stat-k">年停留候鸟 ›</text></view>
-  </view>
-
-  <!-- 快速开始 -->
-  <view class="section-label">快速开始</view>
-  <view class="quick-grid">
-    <view class="quick-cell" bindtap="goSoundGame">
-      <view class="quick-ico">🔊</view>
-      <view class="quick-texts"><text class="quick-t">听声辨鸟</text><text class="quick-d">叫声四选一</text></view>
+<view class="page-wrapper">
+  <!-- 用户状态条：头像 + 称号 + 积分（点击进头像商店，积分胶囊进成就） -->
+  <view class="user-status-bar" bindtap="goToAvatarShop">
+    <avatar-display size="small" show-border="{{true}}"></avatar-display>
+    <view class="status-text">
+      <text class="status-name">{{equippedAvatarName}}</text>
+      <text class="status-rank">{{rankIcon}} {{rankTitle}}</text>
     </view>
-    <view class="quick-cell" bindtap="goIdentification">
-      <view class="quick-ico">📷</view>
-      <view class="quick-texts"><text class="quick-t">识别挑战</text><text class="quick-d">看图猜鸟</text></view>
-    </view>
-    <view class="quick-cell" bindtap="goCheckIn">
-      <view class="quick-ico">✅</view>
-      <view class="quick-texts"><text class="quick-t">每日签到</text><text class="quick-d">连续打卡</text></view>
-    </view>
-    <view class="quick-cell" bindtap="goQuiz">
-      <view class="quick-ico">❓</view>
-      <view class="quick-texts"><text class="quick-t">知识问答</text><text class="quick-d">题库闯关</text></view>
+    <view class="status-points" catchtap="goToAchievements">
+      <text>🪙 {{currentPoints}}</text>
+      <text class="status-points-label">成就 ›</text>
     </view>
   </view>
 
-  <!-- 观鸟点速览 -->
-  <view class="section-label row-between">
-    <text>观鸟点速览</text>
-    <text class="see-all" bindtap="goSpots">全部 {{spotTotal}} 处 ›</text>
+  <!-- 顶部装饰 -->
+  <view class="top-decoration">
+    <view class="decoration-circle circle-1"></view>
+    <view class="decoration-circle circle-2"></view>
+    <view class="decoration-circle circle-3"></view>
   </view>
-  <view class="spot-section">
-    <view class="mini-map-wrap">
-    <map class="mini-map"
-         latitude="{{mapCenter.latitude}}"
-         longitude="{{mapCenter.longitude}}"
-         scale="11"
-         markers="{{spotMarkers}}"
-         enable-zoom="{{true}}"
-         enable-scroll="{{true}}"
-         enable-rotate="{{false}}"
-         show-location="{{false}}"
-         enable-poi="{{true}}"
-         bindmarkertap="onMarkerTap"></map>
+
+  <!-- 头部 -->
+  <view class="header">
+    <view class="logo-wrapper">
+      <image class="logo" src="/images/Black_faced_spoonbill.jpeg" mode="aspectFill"></image>
     </view>
-    <view class="spot-row" wx:for="{{spotPreview}}" wx:key="name" bindtap="onSpotTap" data-name="{{item.name}}">
-      <view class="spot-texts">
-        <text class="spot-name">{{item.name}}</text>
-        <text class="spot-sub">{{item.habitat}} · 代表种 {{item.specialName}}</text>
+    <view class="title-group">
+      <text class="title">深圳观鸟记</text>
+      <text class="subtitle">发现深圳丰富的鸟类多样性</text>
+    </view>
+  </view>
+
+  <!-- 功能卡片区 -->
+  <view class="features">
+    <view class="feature-card map" bindtap="goToMap">
+      <view class="feature-left">
+        <view class="feature-icon-bg">
+          <text class="feature-icon">🗺️</text>
+        </view>
+        <view class="feature-info">
+          <text class="feature-title">观鸟地图</text>
+          <text class="feature-desc">查看深圳各区域鸟类分布</text>
+        </view>
       </view>
-      <view class="spot-right">
-        <text class="spot-num">{{item.specialCount}}</text>
-        <text class="spot-k">特色鸟种</text>
+      <view class="feature-arrow">›</view>
+    </view>
+
+    <view class="feature-card spots" bindtap="goToBirdingSpots">
+      <view class="feature-left">
+        <view class="feature-icon-bg">
+          <text class="feature-icon">🔍</text>
+        </view>
+        <view class="feature-info">
+          <text class="feature-title">推荐观鸟点</text>
+          <text class="feature-desc">6大代表性观鸟地点</text>
+        </view>
       </view>
+      <view class="feature-arrow">›</view>
+    </view>
+
+    <view class="feature-card encyclopedia" bindtap="goToBirdEncyclopedia">
+      <view class="feature-left">
+        <view class="feature-icon-bg">
+          <text class="feature-icon">🐦</text>
+        </view>
+        <view class="feature-info">
+          <text class="feature-title">鸟类大全</text>
+          <text class="feature-desc">深圳鸟类 · 按季节按区域归类</text>
+        </view>
+      </view>
+      <view class="feature-arrow">›</view>
+    </view>
+
+    <view class="feature-card school" bindtap="goToSchool">
+      <view class="feature-left">
+        <view class="feature-icon-bg">
+          <text class="feature-icon">📚</text>
+        </view>
+        <view class="feature-info">
+          <text class="feature-title">观鸟学堂</text>
+          <text class="feature-desc">学习与自然相处的正确价值观</text>
+        </view>
+      </view>
+      <view class="feature-arrow">›</view>
+    </view>
+
+    <view class="feature-card activity" bindtap="goToActivityCenter">
+      <view class="feature-left">
+        <view class="feature-icon-bg">
+          <text class="feature-icon">🎯</text>
+        </view>
+        <view class="feature-info">
+          <text class="feature-title">活动中心</text>
+          <text class="feature-desc">识别挑战·知识问答·每日打卡</text>
+        </view>
+      </view>
+      <view class="feature-arrow">›</view>
     </view>
   </view>
 
-  <!-- 关于深圳鸟类(点按进概览页) -->
-  <view class="about-card" bindtap="goBirdIntro">
-    <text class="about-t">关于深圳鸟类</text>
-    <text class="about-d">深圳地处东亚-澳大利西亚候鸟迁飞通道,深圳湾、红树林等湿地是重要候鸟驿站,每年吸引数十万只候鸟在此停歇。</text>
+  <!-- 底部介绍 -->
+  <view class="intro-card" bindtap="goBirdIntro" hover-class="intro-card-press">
+    <view class="intro-header">
+      <text class="intro-icon">🦅</text>
+      <text class="intro-title">关于深圳鸟类</text>
+    </view>
+    <text class="intro-text">
+      深圳地处东亚-澳大利西亚候鸟迁飞通道，拥有丰富的鸟类多样性。深圳湾、红树林等湿地是重要的候鸟驿站，每年吸引数十万只候鸟在此停歇。
+    </text>
+    <view class="intro-stats">
+      <view class="stat-item">
+        <text class="stat-value">180+</text>
+        <text class="stat-label">观测鸟种</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">6</text>
+        <text class="stat-label">重点区域</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">50万+</text>
+        <text class="stat-label">年停留候鸟</text>
+      </view>
+    </view>
   </view>
 </view>
