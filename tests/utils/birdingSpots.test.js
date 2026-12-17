@@ -131,3 +131,23 @@ it('山林扩容锚点:id 7-13 坐标/半径/生境(GCJ-02 公开资料,TODO-真
     expect(s.habitat).toBe(p.hab);
   });
 });
+
+// ---- 2026-12-17 观鸟点扩容:城市公园 5 点(id 14-18)----
+
+it('城市公园扩容锚点:id 14-18 坐标/半径/生境(GCJ-02 公开资料,TODO-真机核对)', () => {
+  const pins = {
+    '笔架山公园': { lat: 22.559, lng: 114.067, r: 1.2, hab: '城市公园' },
+    '中心公园':   { lat: 22.546, lng: 114.079, r: 1.2, hab: '城市公园' },
+    '洪湖公园':   { lat: 22.559, lng: 114.123, r: 1.2, hab: '城市湖泊湿地' },
+    '人才公园':   { lat: 22.522, lng: 113.940, r: 1.0, hab: '滨海城市公园' },
+    '中山公园':   { lat: 22.534, lng: 113.926, r: 1.0, hab: '城市公园' },
+  };
+  Object.entries(pins).forEach(([name, p]) => {
+    const s = spots.SHENZHEN_BIRDING_SPOTS.find(x => x.name === name);
+    expect(s).toBeTruthy();
+    expect(s.coordinates.latitude).toBe(p.lat);
+    expect(s.coordinates.longitude).toBe(p.lng);
+    expect(s.radius).toBe(p.r);
+    expect(s.habitat).toBe(p.hab);
+  });
+});

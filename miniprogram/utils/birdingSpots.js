@@ -336,6 +336,132 @@ const SHENZHEN_BIRDING_SPOTS = [
       seasonalFeatures: '全年留鸟栖息',
       conservationStatus: '蛇口南部滨海生态节点'
     }
+  },
+  // ---- 2026-12-17 观鸟点扩容:城市公园 5 点(id 14-18),坐标 GCJ-02 公开资料,TODO-真机核对 ----
+  {
+    id: 14,
+    name: '笔架山公园',
+    aliases: [],
+    location: '深圳市福田区梅岗路',
+    coordinates: { latitude: 22.559000, longitude: 114.067000 },   // TODO-真机核对(公开地图资料)
+    radius: 1.2,
+    area: '',
+    openingHours: '',
+    transportation: '',
+    habitat: '城市公园',
+    description: '笔架山公园位于福田区梅岗路，北依笔架山三峰，园内丘陵林地与草坪湖塘相间，是福田中心区的城市绿肺。林缘与灌丛常见树麻雀、珠颈斑鸠、乌鸫等留鸟，迁徙季黄眉柳莺、黄腰柳莺、北灰鹟等过境林鸟穿梭林间，冬季北红尾鸲、红胁蓝尾鸲等冬候鸟现身。',
+    features: '福田中心区城市山林公园，过境林鸟观测便利',
+    bestBirdingTime: '全年留鸟可见；迁徙季（3-5月、9-11月）过境林鸟丰富；冬季冬候鸟抵达',
+    hotspots: '笔冠峰登山道、双湖园区林缘、草坪灌丛带',
+    observationTips: '清晨人少鸟多；林间缓步静观；不投喂、不播放鸟鸣引鸟。',
+    rating: 3,
+    special_species: ['树麻雀', '珠颈斑鸠', '乌鸫', '白头鹎', '白喉红臀鹎', '大山雀', '北红尾鸲', '红胁蓝尾鸲', '黄眉柳莺', '黄腰柳莺', '灰背鸫', '北灰鹟'],
+    ecology: {
+      habitat: '城市丘陵林地生态系统',
+      vegetation: '常绿阔叶林、草坪灌丛',
+      seasonalFeatures: '春秋过境林鸟丰富，冬季冬候鸟',
+      conservationStatus: '福田中心区生态绿肺'
+    }
+  },
+  {
+    id: 15,
+    name: '中心公园',
+    aliases: ['福田中心公园'],
+    location: '深圳市福田区华富路',
+    coordinates: { latitude: 22.546000, longitude: 114.079000 },   // TODO-真机核对(公开地图资料)
+    radius: 1.2,
+    area: '',
+    openingHours: '',
+    transportation: '',
+    habitat: '城市公园',
+    description: '中心公园位于福田区华富路，沿福田河延展，是贯穿市中心的城市绿带公园。河岸绿地与乔灌木层次丰富，树麻雀、鹊鸲、八哥、黑领椋鸟等常见留鸟密度高，长尾缝叶莺在灌丛织巢，白鹡鸰沿河觅食，冬季树鹨、黄腰柳莺等在林间草坪活动。',
+    features: '福田河城市绿带，常见留鸟密度高，缝叶莺织巢可观',
+    bestBirdingTime: '全年，清晨与傍晚最佳；冬季河岸鹡鸰鹨类活跃',
+    hotspots: '福田河沿岸步道、南区草坪灌丛、北区乔灌木林带',
+    observationTips: '沿河步道缓行观鸟；缝叶莺巢位勿围观久留；文明观鸟不惊扰。',
+    rating: 3,
+    special_species: ['树麻雀', '乌鸫', '鹊鸲', '黑领椋鸟', '八哥', '白头鹎', '长尾缝叶莺', '斑文鸟', '棕背伯劳', '白鹡鸰', '树鹨', '北红尾鸲', '黄腰柳莺'],
+    ecology: {
+      habitat: '城市河岸绿带生态系统',
+      vegetation: '乔灌木林带、河岸草坪',
+      seasonalFeatures: '全年留鸟，冬季冬候鸟草坪觅食',
+      conservationStatus: '福田河生态廊道'
+    }
+  },
+  {
+    id: 16,
+    name: '洪湖公园',
+    aliases: [],
+    location: '深圳市罗湖区文锦北路',
+    coordinates: { latitude: 22.559000, longitude: 114.123000 },   // TODO-真机核对(公开地图资料)
+    radius: 1.2,
+    area: '',
+    openingHours: '',
+    transportation: '',
+    habitat: '城市湖泊湿地',
+    description: '洪湖公园位于罗湖区文锦北路，以荷塘水景著称，夏季荷花开时也是水鸟活跃期。黑水鸡在荷叶间游弋觅食，小䴙䴘潜水捕鱼，普通翠鸟立于枝头伺机入水，冬季骨顶鸡、白腰草鹬等加入，是市区观察淡水水鸟的经典地点。',
+    features: '城市荷塘湿地，淡水水鸟经典观测点，夏荷冬鸟各有看点',
+    bestBirdingTime: '全年；夏季荷塘水鸟活跃，冬季候鸟增加；清晨最佳',
+    hotspots: '洪湖主湖荷塘沿岸、东湖连通水域、芦苇灌丛带',
+    observationTips: '沿湖步道定点静观；水鸟多在荷叶边缘出没；不投喂，保持湖面清洁。',
+    rating: 4,
+    special_species: ['乌鸫', '白头鹎', '长尾缝叶莺', '白腰文鸟', '斑文鸟', '白鹡鸰', '灰鹡鸰', '黑水鸡', '骨顶鸡', '白腰草鹬', '矶鹬', '小䴙䴘', '普通翠鸟'],
+    ecology: {
+      habitat: '城市淡水湖泊荷塘湿地',
+      vegetation: '荷塘、芦苇、湖滨绿树',
+      seasonalFeatures: '夏季水鸟活跃，冬季候鸟增加',
+      conservationStatus: '罗湖城市湿地生态节点'
+    }
+  },
+  {
+    id: 17,
+    name: '人才公园',
+    aliases: ['深圳人才公园'],
+    location: '深圳市南山区后海',
+    coordinates: { latitude: 22.522000, longitude: 113.940000 },   // TODO-真机核对(公开地图资料)
+    radius: 1.0,
+    area: '',
+    openingHours: '',
+    transportation: '',
+    habitat: '滨海城市公园',
+    description: '人才公园位于南山区后海，临深圳湾内湾，草坪疏林与滨海步道相接。灌丛中长尾缝叶莺、黄腹山鹪莺活跃，冬季斑嘴鸭在水面停歇，金斑鸻、黑尾鸥等沿湾岸出现，是南山滨海片区兼顾留鸟与水鸟的便捷观鸟点。',
+    features: '后海滨海城市公园，草坪疏林与内湾水鸟结合',
+    bestBirdingTime: '全年留鸟；冬季（11月-次年3月）水鸟丰富；涨潮时湾内水鸟近岸',
+    hotspots: '滨湖步道、栈桥观景平台、滨海草坪灌丛',
+    observationTips: '傍晚人多宜清晨前往；观水鸟可结合潮汐时段；不投喂海鸥与水鸟。',
+    rating: 3,
+    special_species: ['白头鹎', '长尾缝叶莺', '黄腹山鹪莺', '褐头鹪莺', '棕背伯劳', '斑嘴鸭', '金斑鸻', '黑尾鸥', '白额燕鸥'],
+    ecology: {
+      habitat: '滨海城市公园绿地与内湾水域',
+      vegetation: '草坪疏林、滨海灌丛',
+      seasonalFeatures: '冬季水鸟丰富',
+      conservationStatus: '后海滨海生态公共空间'
+    }
+  },
+  {
+    id: 18,
+    name: '中山公园',
+    aliases: ['深圳中山公园', '南头中山公园'],
+    location: '深圳市南山区南山大道',
+    coordinates: { latitude: 22.534000, longitude: 113.926000 },   // TODO-真机核对(公开地图资料)
+    radius: 1.0,
+    area: '',
+    openingHours: '',
+    transportation: '',
+    habitat: '城市公园',
+    description: '中山公园位于南山区南山大道，建于1925年，是深圳历史最悠久的公园，古榕成荫、草地开阔。乔灌木与草坪生境养育了树麻雀、八哥、黑领椋鸟、灰椋鸟等鸟类种群，冬季树鹨、小鹀在草坪觅食，灰背鸫在林下翻叶觅食。',
+    features: '深圳最悠久公园，古树林地，越冬地栖鸟种丰富',
+    bestBirdingTime: '全年留鸟；冬季（11月-次年2月）草坪觅食鸟种最丰富',
+    hotspots: '古榕林区、中心草坪、南门乔灌木带',
+    observationTips: '冬季清晨草坪觅食鸟最活跃；缓步慢行减少惊扰；文明观鸟不投喂。',
+    rating: 3,
+    special_species: ['树麻雀', '珠颈斑鸠', '鹊鸲', '黑领椋鸟', '八哥', '白喉红臀鹎', '白腰文鸟', '树鹨', '红胁蓝尾鸲', '灰椋鸟', '灰背鸫', '小鹀', '黑尾蜡嘴雀'],
+    ecology: {
+      habitat: '城市历史公园乔灌木草坪生境',
+      vegetation: '古榕等大树、开阔草坪',
+      seasonalFeatures: '冬季地栖冬候鸟丰富',
+      conservationStatus: '南山历史园林与城市林地'
+    }
   }
 ];
 

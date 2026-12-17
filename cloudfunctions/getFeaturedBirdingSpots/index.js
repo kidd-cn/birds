@@ -114,6 +114,47 @@ const SHENZHEN_BIRDING_SPOTS = [
     radius: 1.0, // 1.0km范围
     habitat: "丘陵林地",
     special_species: ["白头鹎", "鹊鸲", "蓝矶鸫", "红耳鹎", "暗绿绣眼鸟"]
+  },
+  // ---- 2026-12-17 观鸟点扩容:城市公园 5 点(id 14-18),与 birdingSpots.js 逐字一致,TODO-真机核对 ----
+  {
+    name: "笔架山公园",
+    aliases: [],
+    coordinates: { latitude: 22.559000, longitude: 114.067000 },
+    radius: 1.2, // 1.2km范围
+    habitat: "城市公园",
+    special_species: ["树麻雀", "珠颈斑鸠", "乌鸫", "白头鹎", "白喉红臀鹎", "大山雀", "北红尾鸲", "红胁蓝尾鸲", "黄眉柳莺", "黄腰柳莺", "灰背鸫", "北灰鹟"]
+  },
+  {
+    name: "中心公园",
+    aliases: ["福田中心公园"],
+    coordinates: { latitude: 22.546000, longitude: 114.079000 },
+    radius: 1.2, // 1.2km范围
+    habitat: "城市公园",
+    special_species: ["树麻雀", "乌鸫", "鹊鸲", "黑领椋鸟", "八哥", "白头鹎", "长尾缝叶莺", "斑文鸟", "棕背伯劳", "白鹡鸰", "树鹨", "北红尾鸲", "黄腰柳莺"]
+  },
+  {
+    name: "洪湖公园",
+    aliases: [],
+    coordinates: { latitude: 22.559000, longitude: 114.123000 },
+    radius: 1.2, // 1.2km范围
+    habitat: "城市湖泊湿地",
+    special_species: ["乌鸫", "白头鹎", "长尾缝叶莺", "白腰文鸟", "斑文鸟", "白鹡鸰", "灰鹡鸰", "黑水鸡", "骨顶鸡", "白腰草鹬", "矶鹬", "小䴙䴘", "普通翠鸟"]
+  },
+  {
+    name: "人才公园",
+    aliases: ["深圳人才公园"],
+    coordinates: { latitude: 22.522000, longitude: 113.940000 },
+    radius: 1.0, // 1.0km范围
+    habitat: "滨海城市公园",
+    special_species: ["白头鹎", "长尾缝叶莺", "黄腹山鹪莺", "褐头鹪莺", "棕背伯劳", "斑嘴鸭", "金斑鸻", "黑尾鸥", "白额燕鸥"]
+  },
+  {
+    name: "中山公园",
+    aliases: ["深圳中山公园", "南头中山公园"],
+    coordinates: { latitude: 22.534000, longitude: 113.926000 },
+    radius: 1.0, // 1.0km范围
+    habitat: "城市公园",
+    special_species: ["树麻雀", "珠颈斑鸠", "鹊鸲", "黑领椋鸟", "八哥", "白喉红臀鹎", "白腰文鸟", "树鹨", "红胁蓝尾鸲", "灰椋鸟", "灰背鸫", "小鹀", "黑尾蜡嘴雀"]
   }
 ];
 
