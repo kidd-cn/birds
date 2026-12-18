@@ -267,7 +267,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '凤凰山森林公园',
     aliases: ['凤凰山'],
     location: '深圳市宝安区福永街道',
-    coordinates: { latitude: 22.651000, longitude: 113.834000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.672840, longitude: 113.849049 },   // 高德 POI(2026-12-18 采集,凤凰山大道)
     radius: 1.5,
     area: '',
     openingHours: '',
@@ -292,7 +292,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '大南山公园',
     aliases: ['大南山'],
     location: '深圳市南山区蛇口',
-    coordinates: { latitude: 22.510000, longitude: 113.917000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.493576, longitude: 113.907112 },   // 高德 POI(2026-12-18 采集,南山公园主点)
     radius: 1.2,
     area: '',
     openingHours: '',
@@ -317,7 +317,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '小南山公园',
     aliases: ['小南山'],
     location: '深圳市南山区赤湾',
-    coordinates: { latitude: 22.480000, longitude: 113.905000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.485673, longitude: 113.881275 },   // 高德 POI(2026-12-18 采集,小南山公园)
     radius: 1.0,
     area: '',
     openingHours: '',
@@ -343,7 +343,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '笔架山公园',
     aliases: [],
     location: '深圳市福田区梅岗路',
-    coordinates: { latitude: 22.559000, longitude: 114.067000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.561948, longitude: 114.077470 },   // 高德 POI(2026-12-18 采集,笔架山公园)
     radius: 1.2,
     area: '',
     openingHours: '',
@@ -368,7 +368,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '中心公园',
     aliases: ['福田中心公园'],
     location: '深圳市福田区华富路',
-    coordinates: { latitude: 22.546000, longitude: 114.079000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.542744, longitude: 114.076724 },   // 高德 POI(2026-12-18 采集,深圳中心公园)
     radius: 1.2,
     area: '',
     openingHours: '',
@@ -393,7 +393,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '洪湖公园',
     aliases: [],
     location: '深圳市罗湖区文锦北路',
-    coordinates: { latitude: 22.559000, longitude: 114.123000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.565811, longitude: 114.120393 },   // 高德 POI(2026-12-18 采集,洪湖公园)
     radius: 1.2,
     area: '',
     openingHours: '',
@@ -418,7 +418,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '人才公园',
     aliases: ['深圳人才公园'],
     location: '深圳市南山区后海',
-    coordinates: { latitude: 22.522000, longitude: 113.940000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.511353, longitude: 113.946958 },   // 高德 POI(2026-12-18 采集,深圳人才公园)
     radius: 1.0,
     area: '',
     openingHours: '',
@@ -443,7 +443,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '中山公园',
     aliases: ['深圳中山公园', '南头中山公园'],
     location: '深圳市南山区南山大道',
-    coordinates: { latitude: 22.534000, longitude: 113.926000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.547851, longitude: 113.918976 },   // 高德 POI(2026-12-18 采集,中山公园)
     radius: 1.0,
     area: '',
     openingHours: '',
@@ -469,7 +469,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '桂湾公园',
     aliases: [],
     location: '深圳市南山区前海桂湾片区',
-    coordinates: { latitude: 22.532000, longitude: 113.890000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.524969, longitude: 113.898685 },   // 高德 POI(2026-12-18 采集,桂湾公园)
     radius: 1.2,
     area: '',
     openingHours: '',
@@ -494,7 +494,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '前海湾滨海公园',
     aliases: ['前湾公园', '前海湾公园'],
     location: '深圳市前海滨海休闲带',
-    coordinates: { latitude: 22.527000, longitude: 113.872000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.527869, longitude: 113.890342 },   // 高德 POI(2026-12-18):滨海休闲带无独立公园 POI,取岸带前海石公园段为锚
     radius: 1.8,
     area: '',
     openingHours: '',
@@ -519,7 +519,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '西湾红树林湿地公园',
     aliases: ['西湾公园', '西湾红树林公园'],
     location: '深圳市宝安区西乡海岸',
-    coordinates: { latitude: 22.571000, longitude: 113.840000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.593516, longitude: 113.833999 },   // 高德 POI(2026-12-18 采集,金湾大道西海堤)
     radius: 1.8,
     area: '',
     openingHours: '',
@@ -544,7 +544,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '西涌海滩',
     aliases: ['西涌', '西涌沙滩'],
     location: '深圳市大鹏新区南澳西涌',
-    coordinates: { latitude: 22.484000, longitude: 114.545000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.472576, longitude: 114.534248 },   // 高德 POI(2026-12-18 采集,西涌沙滩)
     radius: 2.0,
     area: '',
     openingHours: '',
@@ -569,7 +569,7 @@ const SHENZHEN_BIRDING_SPOTS = [
     name: '坝光银叶树湿地园',
     aliases: ['坝光', '银叶树湿地园', '坝光湿地公园'],
     location: '深圳市大鹏新区坝光',
-    coordinates: { latitude: 22.634000, longitude: 114.560000 },   // TODO-真机核对(公开地图资料)
+    coordinates: { latitude: 22.646644, longitude: 114.518702 },   // 高德 POI(2026-12-18 采集,深圳坝光银叶树湿地园)
     radius: 1.5,
     area: '',
     openingHours: '',

@@ -94,7 +94,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "凤凰山森林公园",
     aliases: ["凤凰山"],
-    coordinates: { latitude: 22.651000, longitude: 113.834000 },
+    coordinates: { latitude: 22.672840, longitude: 113.849049 },
     radius: 1.5, // 1.5km范围
     habitat: "低山林地",
     special_species: ["画眉", "凤头鹰", "大山雀", "白喉扇尾鹟", "红隼", "鹗"]
@@ -102,7 +102,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "大南山公园",
     aliases: ["大南山"],
-    coordinates: { latitude: 22.510000, longitude: 113.917000 },
+    coordinates: { latitude: 22.493576, longitude: 113.907112 },
     radius: 1.2, // 1.2km范围
     habitat: "丘陵林地",
     special_species: ["珠颈斑鸠", "鹊鸲", "蓝矶鸫", "红隼", "白头鹎", "暗绿绣眼鸟"]
@@ -110,7 +110,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "小南山公园",
     aliases: ["小南山"],
-    coordinates: { latitude: 22.480000, longitude: 113.905000 },
+    coordinates: { latitude: 22.485673, longitude: 113.881275 },
     radius: 1.0, // 1.0km范围
     habitat: "丘陵林地",
     special_species: ["白头鹎", "鹊鸲", "蓝矶鸫", "红耳鹎", "暗绿绣眼鸟"]
@@ -119,7 +119,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "笔架山公园",
     aliases: [],
-    coordinates: { latitude: 22.559000, longitude: 114.067000 },
+    coordinates: { latitude: 22.561948, longitude: 114.077470 },
     radius: 1.2, // 1.2km范围
     habitat: "城市公园",
     special_species: ["树麻雀", "珠颈斑鸠", "乌鸫", "白头鹎", "白喉红臀鹎", "大山雀", "北红尾鸲", "红胁蓝尾鸲", "黄眉柳莺", "黄腰柳莺", "灰背鸫", "北灰鹟"]
@@ -127,7 +127,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "中心公园",
     aliases: ["福田中心公园"],
-    coordinates: { latitude: 22.546000, longitude: 114.079000 },
+    coordinates: { latitude: 22.542744, longitude: 114.076724 },
     radius: 1.2, // 1.2km范围
     habitat: "城市公园",
     special_species: ["树麻雀", "乌鸫", "鹊鸲", "黑领椋鸟", "八哥", "白头鹎", "长尾缝叶莺", "斑文鸟", "棕背伯劳", "白鹡鸰", "树鹨", "北红尾鸲", "黄腰柳莺"]
@@ -135,7 +135,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "洪湖公园",
     aliases: [],
-    coordinates: { latitude: 22.559000, longitude: 114.123000 },
+    coordinates: { latitude: 22.565811, longitude: 114.120393 },
     radius: 1.2, // 1.2km范围
     habitat: "城市湖泊湿地",
     special_species: ["乌鸫", "白头鹎", "长尾缝叶莺", "白腰文鸟", "斑文鸟", "白鹡鸰", "灰鹡鸰", "黑水鸡", "骨顶鸡", "白腰草鹬", "矶鹬", "小䴙䴘", "普通翠鸟"]
@@ -143,7 +143,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "人才公园",
     aliases: ["深圳人才公园"],
-    coordinates: { latitude: 22.522000, longitude: 113.940000 },
+    coordinates: { latitude: 22.511353, longitude: 113.946958 },
     radius: 1.0, // 1.0km范围
     habitat: "滨海城市公园",
     special_species: ["白头鹎", "长尾缝叶莺", "黄腹山鹪莺", "褐头鹪莺", "棕背伯劳", "斑嘴鸭", "金斑鸻", "黑尾鸥", "白额燕鸥"]
@@ -151,7 +151,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "中山公园",
     aliases: ["深圳中山公园", "南头中山公园"],
-    coordinates: { latitude: 22.534000, longitude: 113.926000 },
+    coordinates: { latitude: 22.547851, longitude: 113.918976 },
     radius: 1.0, // 1.0km范围
     habitat: "城市公园",
     special_species: ["树麻雀", "珠颈斑鸠", "鹊鸲", "黑领椋鸟", "八哥", "白喉红臀鹎", "白腰文鸟", "树鹨", "红胁蓝尾鸲", "灰椋鸟", "灰背鸫", "小鹀", "黑尾蜡嘴雀"]
@@ -160,7 +160,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "桂湾公园",
     aliases: [],
-    coordinates: { latitude: 22.532000, longitude: 113.890000 },
+    coordinates: { latitude: 22.524969, longitude: 113.898685 },
     radius: 1.2, // 1.2km范围
     habitat: "淡水湿地",
     special_species: ["中白鹭", "牛背鹭", "斑嘴鸭", "绿头鸭", "黑水鸡", "骨顶鸡", "白鹡鸰", "灰鹡鸰", "白腰草鹬", "矶鹬", "林鹬", "青脚鹬", "红脚鹬", "普通翠鸟"]
@@ -168,7 +168,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "前海湾滨海公园",
     aliases: ["前湾公园", "前海湾公园"],
-    coordinates: { latitude: 22.527000, longitude: 113.872000 },
+    coordinates: { latitude: 22.527869, longitude: 113.890342 },
     radius: 1.8, // 1.8km范围
     habitat: "滨海滩涂",
     special_species: ["中白鹭", "牛背鹭", "白琵鹭", "金眶鸻", "环颈鸻", "灰斑鸻", "金斑鸻", "青脚鹬", "泽鹬", "鹤鹬", "白腰杓鹬", "黑腹滨鹬", "红颈滨鹬", "翘嘴鹬", "大杓鹬", "黑尾鸥", "红嘴巨鸥"]
@@ -176,7 +176,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "西湾红树林湿地公园",
     aliases: ["西湾公园", "西湾红树林公园"],
-    coordinates: { latitude: 22.571000, longitude: 113.840000 },
+    coordinates: { latitude: 22.593516, longitude: 113.833999 },
     radius: 1.8, // 1.8km范围
     habitat: "滨海红树林",
     special_species: ["八哥", "灰椋鸟", "黄腹山鹪莺", "褐头鹪莺", "棕背伯劳", "褐翅鸦鹃", "黑翅鸢", "中白鹭", "牛背鹭", "青脚鹬", "红脚鹬", "泽鹬", "鹤鹬", "翘嘴鹬", "大杓鹬", "扇尾沙锥", "灰头麦鸡"]
@@ -184,7 +184,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "西涌海滩",
     aliases: ["西涌", "西涌沙滩"],
-    coordinates: { latitude: 22.484000, longitude: 114.545000 },
+    coordinates: { latitude: 22.472576, longitude: 114.534248 },
     radius: 2.0, // 2.0km范围
     habitat: "沙岸海滩",
     special_species: ["金眶鸻", "环颈鸻", "金斑鸻", "白额燕鸥", "红嘴巨鸥", "理氏鹨", "红尾伯劳", "蓝矶鸫", "黑喉石䳭", "灰头鹀", "小鹀", "红隼", "游隼", "燕隼", "鹗"]
@@ -192,7 +192,7 @@ const SHENZHEN_BIRDING_SPOTS = [
   {
     name: "坝光银叶树湿地园",
     aliases: ["坝光", "银叶树湿地园", "坝光湿地公园"],
-    coordinates: { latitude: 22.634000, longitude: 114.560000 },
+    coordinates: { latitude: 22.646644, longitude: 114.518702 },
     radius: 1.5, // 1.5km范围
     habitat: "红树林湿地",
     special_species: ["白喉红臀鹎", "黄腹山鹪莺", "褐头鹪莺", "白腰文鸟", "褐翅鸦鹃", "小鸦鹃", "黑翅鸢", "黑卷尾", "理氏鹨", "红尾伯劳", "黑喉石䳭", "灰头鹀", "扇尾沙锥", "林鹬", "灰头麦鸡", "白胸翡翠"]

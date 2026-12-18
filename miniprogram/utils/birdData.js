@@ -159,8 +159,8 @@ const realBirdObservations = [
     scientificName: "Garrulax canorus",
     commonName: "画眉",
     location: {
-      latitude: 22.650000,
-      longitude: 113.833000
+      latitude: 22.672440,
+      longitude: 113.848749
     },
     locationName: "凤凰山森林公园",
     date: "2026-05-20",
