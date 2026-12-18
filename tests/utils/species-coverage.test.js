@@ -6,8 +6,8 @@ const { SIBIAO_BIRDS } = require('../../miniprogram/utils/shenzhenBirds');
 // 形态:[{ name: '鸟名', reason: '为什么豁免' }];为空数组表示全覆盖。
 const COVERAGE_EXEMPTS = [];
 
-it('23 点 special_species 并集覆盖 116 名录(豁免白名单外缺一即红)', () => {
-  expect(SHENZHEN_BIRDING_SPOTS.length).toBe(23);
+it('34 点 special_species 并集覆盖 116 名录(豁免白名单外缺一即红)', () => {
+  expect(SHENZHEN_BIRDING_SPOTS.length).toBe(34);
   const names = SIBIAO_BIRDS.map(b => b.name);
   const union = new Set(SHENZHEN_BIRDING_SPOTS.flatMap(s => s.special_species));
   const missing = names.filter(n => !union.has(n) && !COVERAGE_EXEMPTS.some(e => e.name === n));
@@ -20,7 +20,7 @@ it('反向防漂移:每个 special_species 名都存在于 116 名录(错字/异
   expect(drift).toEqual([]);
 });
 
-it('名称回环:23 点 findSpotByName(自身名) 均命中自身(子串误匹配即红)', () => {
+it('名称回环:34 点 findSpotByName(自身名) 均命中自身(子串误匹配即红)', () => {
   SHENZHEN_BIRDING_SPOTS.forEach(s => {
     expect(findSpotByName(s.name).name).toBe(s.name);
   });

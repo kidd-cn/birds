@@ -196,6 +196,94 @@ const SHENZHEN_BIRDING_SPOTS = [
     radius: 1.5, // 1.5km范围
     habitat: "红树林湿地",
     special_species: ["白喉红臀鹎", "黄腹山鹪莺", "褐头鹪莺", "白腰文鸟", "褐翅鸦鹃", "小鸦鹃", "黑翅鸢", "黑卷尾", "理氏鹨", "红尾伯劳", "黑喉石䳭", "灰头鹀", "扇尾沙锥", "林鹬", "灰头麦鸡", "白胸翡翠"]
+  },
+  {
+    name: "海上田园",
+    aliases: ["深圳海上田园", "海上田园旅游区"],
+    coordinates: { latitude: 22.727047, longitude: 113.770726 },
+    radius: 1.5, // 1.5km范围
+    habitat: "滨海湿地",
+    special_species: ["大白鹭", "小白鹭", "苍鹭", "夜鹭", "普通翠鸟", "白胸翡翠", "黑水鸡", "斑嘴鸭", "红嘴鸥"]
+  },
+  {
+    name: "铁岗水库",
+    aliases: ["铁岗水库湿地", "铁岗水库环湖"],
+    coordinates: { latitude: 22.628469, longitude: 113.883998 },
+    radius: 2.0, // 2.0km范围
+    habitat: "水库湿地",
+    special_species: ["大白鹭", "小白鹭", "苍鹭", "夜鹭", "普通翠鸟", "白胸翡翠", "小䴙䴘", "黑水鸡", "凤头䴙䴘"]
+  },
+  {
+    name: "平峦山公园",
+    aliases: ["平峦山郊野公园", "平峦山"],
+    coordinates: { latitude: 22.608322, longitude: 113.876462 },
+    radius: 1.5, // 1.5km范围
+    habitat: "低山林地",
+    special_species: ["白头鹎", "红耳鹎", "暗绿绣眼鸟", "大山雀", "普通翠鸟", "黑鸢", "凤头鹰"]
+  },
+  {
+    name: "阳台山森林公园",
+    aliases: ["阳台山", "羊台山", "羊台山森林公园"],
+    coordinates: { latitude: 22.651479, longitude: 113.965105 },
+    radius: 2.0, // 2.0km范围
+    habitat: "山地森林",
+    special_species: ["画眉", "黑喉噪鹛", "大山雀", "白喉扇尾鹟", "凤头鹰", "黑鸢", "普通翠鸟", "白胸翡翠"]
+  },
+  {
+    name: "大雁山森林公园",
+    aliases: ["大雁山", "大雁山公园"],
+    coordinates: { latitude: 22.713020, longitude: 113.918763 },
+    radius: 1.5, // 1.5km范围
+    habitat: "山地林地",
+    special_species: ["白头鹎", "红耳鹎", "暗绿绣眼鸟", "大山雀", "黑卷尾", "黑鸢"]
+  },
+  {
+    name: "西丽湖",
+    aliases: ["西丽水库", "西沥水库"],
+    coordinates: { latitude: 22.606699, longitude: 113.938054 },
+    radius: 1.5, // 1.5km范围
+    habitat: "水库湖泊湿地",
+    special_species: ["大白鹭", "小白鹭", "苍鹭", "夜鹭", "普通翠鸟", "白胸翡翠", "小䴙䴘", "黑水鸡"]
+  },
+  {
+    name: "九围湿地公园",
+    aliases: ["九围湖湿地公园", "九围生态库"],
+    coordinates: { latitude: 22.641200, longitude: 113.872900 },
+    radius: 1.5, // 1.5km范围
+    habitat: "淡水湿地",
+    special_species: ["大白鹭", "小白鹭", "苍鹭", "夜鹭", "普通翠鸟", "白胸翡翠", "黑水鸡", "小䴙䴘", "斑嘴鸭"]
+  },
+  {
+    name: "铁仔山公园",
+    aliases: ["铁仔山"],
+    coordinates: { latitude: 22.592327, longitude: 113.863621 },
+    radius: 1.5, // 1.5km范围
+    habitat: "滨海丘陵林地",
+    special_species: ["白头鹎", "红耳鹎", "暗绿绣眼鸟", "棕背伯劳", "黑卷尾", "黑鸢"]
+  },
+  {
+    name: "尖岗山公园",
+    aliases: ["尖岗山"],
+    coordinates: { latitude: 22.590397, longitude: 113.914738 },
+    radius: 1.2, // 1.2km范围
+    habitat: "低山林地与湿地",
+    special_species: ["大白鹭", "小白鹭", "夜鹭", "普通翠鸟", "白头鹎", "红耳鹎", "黑鸢"]
+  },
+  {
+    name: "洪田火山公园",
+    aliases: ["洪田火山郊野公园", "洪田火山"],
+    coordinates: { latitude: 22.700501, longitude: 113.856494 },
+    radius: 1.5, // 1.5km范围
+    habitat: "丘陵林地",
+    special_species: ["白头鹎", "红耳鹎", "暗绿绣眼鸟", "棕背伯劳", "黑卷尾", "黑鸢"]
+  },
+  {
+    name: "石岩湿地公园",
+    aliases: ["铁岗石岩湿地公园", "石岩湿地"],
+    coordinates: { latitude: 22.690966, longitude: 113.911201 },
+    radius: 2.0, // 2.0km范围
+    habitat: "淡水湿地",
+    special_species: ["大白鹭", "小白鹭", "苍鹭", "夜鹭", "普通翠鸟", "白胸翡翠", "黑水鸡", "小䴙䴘", "黑翅长脚鹬"]
   }
 ];
 
