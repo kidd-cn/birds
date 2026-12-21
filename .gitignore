@@ -32,6 +32,9 @@ cloudfunctions/*/package-lock.json
 # Brainstorm 可视化草稿（本地会话产物）
 .superpowers/
 
+# 百科摘要缓存（第三方全文，构建脚本本地产物；候选文件 quiz-bank-candidates.json 正常入库）
+scripts/quiz-bank-cache/
+
 # Backup archives
 miniprogram.tar.gz
 
