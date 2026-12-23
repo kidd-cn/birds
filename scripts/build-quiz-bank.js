@@ -194,21 +194,63 @@ function validateQuestions(questions) {
   return errors;
 }
 
+// 漂移守卫：既有题库的 id→题目映射与候选比对（id 只增不改，spec 全局约束）。
+// 既有 id 内容变化或消失 = 漂移（重挖导致序号错位/删题），拒绝写入；
+// 人工有意的改题/删题用 --allow-drift 显式放行。返回漂移错误数组（空=无漂移）。
+function detectDrift(existingQuestions, questions) {
+  const errors = [];
+  const nextById = new Map(questions.map((q) => [q.id, q]));
+  existingQuestions.forEach((prev) => {
+    const next = nextById.get(prev.id);
+    if (!next) {
+      errors.push(`题库漂移: 既有题「${prev.id}」在候选中消失（积分键仍引用该 id），请核对后用 --allow-drift 放行`);
+    } else if (JSON.stringify(stripVolatile(prev)) !== JSON.stringify(stripVolatile(next))) {
+      errors.push(`题库漂移: 「${prev.id}」内容已变化（id 被积分键引用，重挖可能令其指向另一道题），请核对后用 --allow-drift 放行`);
+    }
+  });
+  return errors;
+}
+
+// 比对时忽略生成期不稳定的字段（当前题对象字段全为内容字段，防御性拷贝）
+function stripVolatile(q) {
+  const { id, bird, category, question, options, correctAnswer, explanation, sourceUrl } = q;
+  return { id, bird, category, question, options, correctAnswer, explanation, sourceUrl };
+}
+
 /**
- * --emit-bank：读候选 → 校验 → 生成 miniprogram/utils/quiz-bank.js。
+ * --emit-bank：读候选 → 校验 → 漂移守卫 → 生成 miniprogram/utils/quiz-bank.js。
+ * @param {object} [opts] candidatesPath/outPath/allowDrift
  * @returns {{ok: boolean, errors: string[], outPath: string}}
  */
 async function runEmit(opts = {}) {
-  const { candidatesPath = DEFAULT_CANDIDATES_PATH, outPath = DEFAULT_OUT_PATH } = opts;
+  const { candidatesPath = DEFAULT_CANDIDATES_PATH, outPath = DEFAULT_OUT_PATH, allowDrift = false } = opts;
   const doc = JSON.parse(fs.readFileSync(candidatesPath, 'utf8'));
   const questions = Array.isArray(doc.questions) ? doc.questions : [];
   const errors = validateQuestions(questions);
   if (errors.length > 0) {
     return { ok: false, errors, outPath };
   }
+
+  // 与既有题库比对（要求既有文件可加载；加载失败视为无法比对，放行并告警）
+  if (fs.existsSync(outPath)) {
+    let existing = null;
+    try {
+      delete require.cache[require.resolve(outPath)];
+      existing = require(outPath);
+    } catch (error) {
+      console.warn(`[build-quiz-bank] 既有题库无法加载，跳过漂移守卫: ${error.message}`);
+    }
+    if (existing && Array.isArray(existing.QUIZ_QUESTIONS)) {
+      const drift = detectDrift(existing.QUIZ_QUESTIONS, questions);
+      if (drift.length > 0 && !allowDrift) {
+        return { ok: false, errors: drift, outPath };
+      }
+    }
+  }
+
   const header = [
     '// 由 scripts/build-quiz-bank.js --emit-bank 生成；人工修正请改 scripts/quiz-bank-candidates.json 后重新生成。',
-    '// 题目 id 被积分键引用（game-q:quiz:<id>:<date>），只增不改。',
+    '// 题目 id 被积分键引用（game-q:quiz:<id>:<date>），只增不改；既有题内容变化/删除需 --allow-drift 显式放行。',
     ''
   ].join('\n');
   const body = `module.exports = { QUIZ_QUESTIONS: ${JSON.stringify(questions, null, 2)} };\n`;
@@ -220,7 +262,7 @@ async function runEmit(opts = {}) {
 async function main() {
   const args = process.argv.slice(2);
   if (args.includes('--emit-bank')) {
-    const result = await runEmit();
+    const result = await runEmit({ allowDrift: args.includes('--allow-drift') });
     if (!result.ok) {
       console.error('[build-quiz-bank] 候选校验失败：\n' + result.errors.map((e) => `  - ${e}`).join('\n'));
       process.exitCode = 1;
