@@ -87,6 +87,30 @@
   border-radius: var(--radius-small);
 }
 
+.explanation-text {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.quiz-source {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.next-button {
+  margin-top: 12px;
+  background: var(--gradient-primary);
+  color: #fff;
+  border-radius: var(--radius-small);
+  font-size: 16px;
+  box-shadow: var(--shadow-button);
+}
+
 .completion-screen {
   text-align: center;
   padding: 40px 20px;

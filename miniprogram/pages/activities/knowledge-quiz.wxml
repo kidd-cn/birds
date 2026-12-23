@@ -31,6 +31,9 @@
 
       <view class="feedback" wx:if="{{showResult}}">
         <text class="feedback-text">{{feedback}}</text>
+        <text class="explanation-text">{{currentQuestionData.explanation}}</text>
+        <view class="quiz-source" bindtap="copySource" data-source="{{currentQuestionData.sourceUrl}}">出处：百度百科 · 点按复制链接</view>
+        <button class="next-button" wx:if="{{showResult && !quizCompleted}}" bindtap="skipReveal">下一题</button>
       </view>
     </view>
   </block>

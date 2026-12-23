@@ -1,6 +1,15 @@
 // pages/activities/knowledge-quiz.js
 const pointsSystem = require('../../utils/points-system');
 const { formatLocalDate } = require('../../utils/date-utils');
+const { QUIZ_QUESTIONS } = require('../../utils/quiz-bank');
+const { drawRoundQuestions } = require('../../utils/quiz-sampler');
+
+// 揭示期时长：详细解析（百科原文引用 2–4 句）需要可读时间；到时自动推进，
+// 解析区「下一题」按钮（skipReveal）可立即推进——交互对齐识别小游戏揭示期
+const REVEAL_MS = 12000;
+const RECENT_STORAGE_KEY = 'quiz-recent-question-ids';
+const RECENT_LIMIT = 20;
+const ROUND_SIZE = 5;
 
 Page({
   data: {
@@ -16,13 +25,31 @@ Page({
   },
 
   onLoad() {
-    // Initialize the quiz
     this.initQuiz();
   },
 
+  // 近期出题 id 容错读取：非数组/存储异常一律视为空（采样器回退全池）
+  readRecentIds() {
+    try {
+      const stored = wx.getStorageSync(RECENT_STORAGE_KEY);
+      return Array.isArray(stored) ? stored.filter((id) => typeof id === 'string') : [];
+    } catch (e) {
+      return [];
+    }
+  },
+
+  writeRecentIds(ids) {
+    try {
+      const merged = [...this.readRecentIds(), ...ids].slice(-RECENT_LIMIT);
+      wx.setStorageSync(RECENT_STORAGE_KEY, merged);
+    } catch (e) {
+      // 存储异常不阻塞出题：仅损失「近期不重题」记忆
+    }
+  },
+
   initQuiz() {
-    // Generate quiz questions
-    const questions = this.generateQuestions();
+    const questions = drawRoundQuestions(QUIZ_QUESTIONS, this.readRecentIds(), ROUND_SIZE);
+    this.writeRecentIds(questions.map((q) => q.id));
 
     this.setData({
       questions: questions,
@@ -37,53 +64,8 @@ Page({
     }
   },
 
-  generateQuestions() {
-    // Sample questions - in a real app, these would come from a data source
-    const allQuestions = [
-      {
-        id: 1,
-        question: '白鹭属于哪个科？',
-        options: ['鹭科', '雁科', '雀科', '鹰科'],
-        correctAnswer: '鹭科',
-        explanation: '白鹭属于鹭科，是一类大型涉禽。'
-      },
-      {
-        id: 2,
-        question: '苍鹭主要在什么时间觅食？',
-        options: ['白天', '夜晚', '黄昏和黎明', '全天'],
-        correctAnswer: '黄昏和黎明',
-        explanation: '苍鹭多在晨昏时分觅食。'
-      },
-      {
-        id: 3,
-        question: '哪种鸟的颈背部有栗色纵纹？',
-        options: ['夜鹭', '池鹭', '绿鹭', '白鹭'],
-        correctAnswer: '池鹭',
-        explanation: '池鹭繁殖期颈背部有栗色纵纹，这是其显著特征。'
-      },
-      {
-        id: 4,
-        question: '黑脸琵鹭是国家几级保护动物？',
-        options: ['一级', '二级', '三级', '四级'],
-        correctAnswer: '一级',
-        explanation: '黑脸琵鹭是国家一级保护动物，全球数量稀少。'
-      },
-      {
-        id: 5,
-        question: '以下哪种鸟喜欢集群筑巢？',
-        options: ['翠鸟', '戴胜', '白鹭', '鹡鸰'],
-        correctAnswer: '白鹭',
-        explanation: '白鹭常常成群在高大乔木上营巢。'
-      }
-    ];
-
-    // 洗牌：复制后打乱，不原地修改源数组
-    return [...allQuestions].sort(() => Math.random() - 0.5);
-  },
-
   loadQuestion() {
     if (this.data.currentQuestion >= this.data.questions.length) {
-      // Quiz completed
       this.endQuiz();
       return;
     }
@@ -111,23 +93,41 @@ Page({
       this.setData({
         score: this.data.score + 1
       });
-      const questionId = currentQ.id;
-      pointsSystem.addPoints(`game-q:quiz:${questionId}`, 5);
+      // 每题每日一次：与完赛键按日同构——题库扩容后答对分可持续获得，
+      // 不产生一次性通胀，也不会在题库答完后永久归零
+      pointsSystem.addPoints(`game-q:quiz:${currentQ.id}:${formatLocalDate()}`, 5);
     }
 
+    // 对错结论单独展示，详细解析（百科原文引用）走 explanation 独立区块
     this.setData({
       userAnswer: selectedAnswer,
       showResult: true,
       correctAnswer: currentQ.correctAnswer,
-      feedback: isCorrect ? '回答正确！' + currentQ.explanation : `错误，正确答案是：${currentQ.correctAnswer}。${currentQ.explanation}`
+      feedback: isCorrect ? '回答正确！' : `错误，正确答案是：${currentQ.correctAnswer}。`
     });
 
-    // Move to next question after delay
+    // 揭示期到时自动推进
     this._nextTimer = setTimeout(() => {
       this._nextTimer = null;
       this._answering = false;
       this.nextQuestion();
-    }, 2000);
+    }, REVEAL_MS);
+  },
+
+  // 揭示期内点按「下一题」立即推进；揭示期结束（定时器已触发）后点按无效
+  skipReveal() {
+    if (!this.data.showResult || !this._nextTimer) return;
+    clearTimeout(this._nextTimer);
+    this._nextTimer = null;
+    this._answering = false;
+    this.nextQuestion();
+  },
+
+  // 复制出处链接（小程序无法直接打开外链，沿用图鉴的复制交互）
+  copySource(e) {
+    const source = e.currentTarget.dataset.source;
+    if (!source) return;
+    wx.setClipboardData({ data: source });
   },
 
   nextQuestion() {
