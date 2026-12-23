@@ -21,7 +21,8 @@ Page({
     userAnswer: '',
     showResult: false,
     correctAnswer: '',
-    feedback: ''
+    feedback: '',
+    birdImageFailed: false
   },
 
   onLoad() {
@@ -76,7 +77,8 @@ Page({
       currentQuestionData: currentQ,
       userAnswer: '',
       showResult: false,
-      feedback: ''
+      feedback: '',
+      birdImageFailed: false // 每题重置：上一题图挂不拖累下一题（Review Focus 4）
     });
   },
 
@@ -128,6 +130,11 @@ Page({
     const source = e.currentTarget.dataset.source;
     if (!source) return;
     wx.setClipboardData({ data: source });
+  },
+
+  // 鸟图加载失败（CDN 抖动/词条图失效）：隐藏图片区，题目与解析不受影响
+  onBirdImageError() {
+    this.setData({ birdImageFailed: true });
   },
 
   nextQuestion() {

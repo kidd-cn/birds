@@ -87,6 +87,13 @@
   border-radius: var(--radius-small);
 }
 
+.bird-image {
+  width: 100%;
+  height: 180px;
+  border-radius: var(--radius-small);
+  margin-top: 8px;
+}
+
 .explanation-text {
   display: block;
   margin-top: 8px;

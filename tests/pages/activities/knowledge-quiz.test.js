@@ -85,6 +85,22 @@ it('解析区展示 explanation、出处复制行与下一题按钮', () => {
   expect(wxml).toContain('wx:if="{{showResult && !quizCompleted}}"');
 });
 
+it('图片加载失败置 birdImageFailed，换题后重置（Review Focus 4）', () => {
+  expect(page.data.currentQuestionData.imageUrl.startsWith('https://')).toBe(true);
+  answerRight();
+  page.onBirdImageError();
+  expect(page.data.birdImageFailed).toBe(true);
+  page.skipReveal(); // 进入下一题，loadQuestion 重置
+  expect(page.data.birdImageFailed).toBe(false);
+});
+
+it('wxml 图片区：有图且未失败才渲染，binderror 接 onBirdImageError', () => {
+  const wxml = fs.readFileSync(path.resolve(__dirname, '../../../miniprogram/pages/activities/knowledge-quiz.wxml'), 'utf8');
+  expect(wxml).toContain('currentQuestionData.imageUrl && !birdImageFailed');
+  expect(wxml).toContain('binderror="onBirdImageError"');
+  expect(wxml).toContain('class="bird-image"');
+});
+
 it('进度文案在第 1 题显示 1/N，完成态显示 N/N', () => {
   const wxml = fs.readFileSync(path.resolve(__dirname, '../../../miniprogram/pages/activities/knowledge-quiz.wxml'), 'utf8');
   expect(wxml).toContain('{{quizCompleted ? questions.length : currentQuestion + 1}} / {{questions.length}}');
