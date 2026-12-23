@@ -199,6 +199,25 @@ it('emit 漂移守卫：既有 id 内容变化 → 拒绝；--allow-drift 显式
   expect(fs.readFileSync(outPath, 'utf8')).toContain('被重挖改掉的题干？');
 });
 
+it('emit 漂移守卫：仅 imageUrl 变化 → 无需 --allow-drift 即放行；内容字段变化才拒绝（终审 Important 3 回归钉）', async () => {
+  const dir = tmpDir();
+  const candidatesPath = path.join(dir, 'candidates.json');
+  const outPath = path.join(dir, 'quiz-bank.js');
+  fs.writeFileSync(candidatesPath, JSON.stringify(twoQuestionCandidates()));
+  expect((await runEmit({ candidatesPath, outPath })).ok).toBe(true);
+
+  const doc = JSON.parse(fs.readFileSync(candidatesPath, 'utf8'));
+  doc.questions[0].imageUrl = 'https://bkimg/换图.jpg?x-bce-process=image/resize,w_480'; // 仅图变
+  fs.writeFileSync(candidatesPath, JSON.stringify(doc));
+  const imageOnly = await runEmit({ candidatesPath, outPath });
+  expect(imageOnly.ok).toBe(true); // 守卫章程=积分键内容稳定，imageUrl 是可降级装饰，不触发
+
+  doc.questions[0].question = '题干也被改了？'; // 内容漂移仍须拒绝
+  fs.writeFileSync(candidatesPath, JSON.stringify(doc));
+  const refused = await runEmit({ candidatesPath, outPath });
+  expect(refused.ok).toBe(false);
+});
+
 it('emit 漂移守卫：既有 id 被删除 → 拒绝；纯新增 id → 放行', async () => {
   const dir = tmpDir();
   const candidatesPath = path.join(dir, 'candidates.json');
@@ -245,6 +264,19 @@ it('validateQuestions imageUrl 规则：缺失/http/异常值报错，https 与�
   expect((await runEmit({ candidatesPath, outPath })).ok).toBe(true);
   fs.writeFileSync(candidatesPath, JSON.stringify(mk('https://bkimg/a.jpg?x-bce-process=image/resize,w_480')));
   expect((await runEmit({ candidatesPath, outPath })).ok).toBe(true);
+});
+
+it('runFetch：found:true 但无图 → 候选 imageUrl 为空串（终审 Important 1，防刷新管道自卡）', async () => {
+  const fetchJsonImpl = jest.fn(async (url) => {
+    const name = decodeURIComponent(url.match(/bk_key=([^&]+)/)[1]);
+    return okPayload(name); // 无 image 字段
+  });
+  const opts = baseOpts({ fetchJsonImpl, sleepImpl: async () => {} });
+  const { report } = await runFetch(opts);
+  expect(report.missing).toEqual([]);
+  const saved = JSON.parse(fs.readFileSync(opts.candidatesPath, 'utf8'));
+  expect(saved.questions.length).toBeGreaterThan(0);
+  saved.questions.forEach((q) => expect(q.imageUrl).toBe(''));
 });
 
 it('runFetch 把 http 图片源归一为 https 并附缩放参数（Review Focus 1）', async () => {

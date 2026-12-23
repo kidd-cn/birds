@@ -114,3 +114,9 @@
 - 首轮黄胸鹀/蓝翡翠瞬时未命中（两次重试后仍失败），复跑自愈——据此固化保留规则：**新值无效且旧值为合法 https 时保留旧图**（瞬时异常不清真图；运行时 binderror 兜底）；notFound 且字段缺失（首烤）补空串
 - Review Focus 1 归空规则：非 https/异常源 URL 一律归 ''（runFetch 侧 http→https 归一后缩放；bake 侧终检复验）
 - 图片为百科 CDN 外链，长期有效性随百科走；单图挂掉由运行时 binderror 隐藏，不影响出题与解析
+
+## 终审修复更正（2026-12-23，答案配图终审）
+
+- **漂移守卫对 imageUrl 是盲的，且这是正确的既有语义**：`stripVolatile` 只比对 8 个内容字段（积分键引用的稳定面），imageUrl 属可降级装饰不纳入——换图无需 `--allow-drift`，内容字段变化才触发。本文件前文与 plan Review Focus 5 的「烤图令守卫拒绝、需 --allow-drift 放行」叙事**失实**，以本条为准；已加回归钉测试（仅 imageUrl 变化 → 无 flag 放行；内容变化 → 拒绝）
+- **runFetch 调用侧非空守卫补齐**：无图词条（imageUrl 空）直接空串入库——`withImageResize('')` 会产出 `?x-bce-process=...` 垃圾值（云函数调用侧守卫在逐字复制函数时不可丢失）；防未来 refresh 碰到无图冷门种时管道自卡
+- **烤图测试全部显式 cacheDir**（含第 3 例补漏 + fetch 调用数断言），杜绝假摘要写进仓库缓存目录

@@ -74,7 +74,8 @@ it('烤图只写 imageUrl：其余字段逐字节不变', async () => {
   const before = candidatesDoc();
   fs.writeFileSync(candidatesPath, JSON.stringify(before));
   const fetchJsonImpl = jest.fn(async (url) => payloadFor(decodeURIComponent(url.match(/bk_key=([^&]+)/)[1])));
-  await runBakeImages({ candidatesPath, fetchJsonImpl, sleepImpl: async () => {} });
+  await runBakeImages({ candidatesPath, fetchJsonImpl, sleepImpl: async () => {}, cacheDir: path.join(dir, 'cache') });
+  expect(fetchJsonImpl.mock.calls.length).toBeGreaterThan(0); // 必须真走到注入 fetch（漏 cacheDir 会被仓库真缓存 cache-hit 假通过）
   const after = JSON.parse(fs.readFileSync(candidatesPath, 'utf8'));
   expect(after.questions).toHaveLength(before.questions.length);
   after.questions.forEach((q, i) => {

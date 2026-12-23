@@ -140,8 +140,12 @@ async function runFetch(opts = {}) {
       abstract: payload.abstract,
       sourceUrl: payload.sourceUrl,
       otherBirds: names.filter((n) => n !== name),
-      // bkimg 源 URL 可能是 http，归一为 https 再附缩放参数
-      imageUrl: withImageResize(String(payload.imageUrl || '').replace(/^http:\/\//, 'https://')),
+      // bkimg 源 URL 可能是 http，归一为 https 再附缩放参数；
+      // 无图词条（imageUrl 为空）直接空串——withImageResize('') 会产出 '?x-bce-process=...' 垃圾值
+      // （云函数调用侧有非空守卫，逐字复制函数时不可丢失调用侧守卫）
+      imageUrl: payload.imageUrl
+        ? withImageResize(String(payload.imageUrl).replace(/^http:\/\//, 'https://'))
+        : '',
       rng: Math.random
     });
     mined.forEach((q, i) => questions.push({ ...q, id: `${name}-${i + 1}` }));
