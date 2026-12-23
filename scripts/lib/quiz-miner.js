@@ -33,7 +33,8 @@ function splitSentences(text) {
   return String(text).split(/(?<=[。！？])/).filter((s) => s.trim().length > 0);
 }
 
-// explanation = 「命中句」「相邻句(如有)」——spec 要求的原文引用
+// explanation = 「命中句」「相邻句(如有)」——spec 要求的原文引用；
+// 相邻句含百科截断省略号「...」（bk_length=600 掐尾）时丢弃，只留完整句
 function buildExplanation(abstract, matchedText) {
   const sentences = splitSentences(abstract);
   const hitIndex = sentences.findIndex((s) => s.includes(matchedText));
@@ -41,13 +42,15 @@ function buildExplanation(abstract, matchedText) {
     return `「${matchedText}」`;
   }
   const parts = [`「${sentences[hitIndex].trim()}」`];
-  if (hitIndex + 1 < sentences.length) {
-    parts.push(`「${sentences[hitIndex + 1].trim()}」`);
+  const next = sentences[hitIndex + 1];
+  if (next && !next.includes('...')) {
+    parts.push(`「${next.trim()}」`);
   }
   return parts.join('');
 }
 
-// 窝卵数干扰项：区间两端 ±1 的确定性组合；解析失败返回 null
+// 窝卵数干扰项：区间两端 ±1 的确定性组合；解析失败返回 null。
+// 百科里区间分隔符全角「～」/半角「-」都有，correctFrom 已归一为 ASCII 连字符
 function clutchDistractors(answer) {
   const range = answer.match(/^(\d+)\s*-\s*(\d+)枚$/);
   const single = answer.match(/^(\d+)枚$/);
@@ -58,6 +61,8 @@ function clutchDistractors(answer) {
   }
   if (single) {
     const n = Number(single[1]);
+    // n=1 时不出「0枚」，改用 2/3/4
+    if (n === 1) return [`${n + 1}枚`, `${n + 2}枚`, `${n + 3}枚`];
     return [`${n - 1}枚`, `${n + 1}枚`, `${n + 2}枚`];
   }
   return null;
@@ -76,25 +81,29 @@ const TEMPLATES = [
   },
   {
     category: '别名',
-    pattern: /(?:又名|又称|俗称|被人?称之为)([^，。；、]{2,10})/,
+    // 百科高频引导词：又名 / 又称 / 俗称 / 俗名 / 别名 / （被人）称之为；
+    // 剥掉捕获首尾的包裹引号（俗称“水鸽子”式）
+    pattern: /(?:又名|又称|俗称|俗名|别名|被人?称之为)([^，。；、]{2,10})/,
     questionFormat: (name) => `${name}还有什么别名？`,
-    correctFrom: (m) => m[1]
+    correctFrom: (m) => m[1].replace(/^[“”]+|[“”]+$/g, '')
   },
   {
     category: '食性',
     pattern: /(?:主要以|主食)([^，。；]{2,25}?)(?:为食|等|。|，)/,
     questionFormat: (name) => `${name}主要以什么为食？`,
-    correctFrom: (m) => m[1]
+    correctFrom: (m) => m[1].replace(/^是/, '') // 「主食是鱼、虾…」误入开头系词
   },
   {
     category: '捕食行为',
-    pattern: /(?:觅食|捕食)时[^。；]{2,22}/,
+    // 捕获在逗号处截断（长句后半常接「主食X」属食性模板管），并剥「觅食时」前缀
+    pattern: /(?:觅食|捕食)时([^。；，]{2,30})/,
     questionFormat: (name) => `${name}怎样捕食？`,
-    correctFrom: (m) => m[0]
+    correctFrom: (m) => m[1]
   },
   {
     category: '繁殖-营巢',
-    pattern: /营巢于([^，。；]{2,12})/,
+    // 上限 16：容纳「水域附近高大树木的树梢或竹林上」类全短语
+    pattern: /营巢于([^，。；]{2,16})/,
     questionFormat: (name) => `${name}通常在哪里营巢？`,
     correctFrom: (m) => m[1]
   },
@@ -102,7 +111,8 @@ const TEMPLATES = [
     category: '繁殖-窝卵数',
     pattern: /窝卵数为?([^，。；]{1,6}?枚)/,
     questionFormat: (name) => `${name}一窝通常产几枚卵？`,
-    correctFrom: (m) => m[1],
+    // 全角「～」归一为 ASCII 连字符（explanation 仍引原文原句，溯源不受影响）
+    correctFrom: (m) => m[1].replace(/[～~]/g, '-'),
     distractorsFrom: clutchDistractors
   },
   {
