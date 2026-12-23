@@ -14,9 +14,44 @@ const BAIKE_API_TAIL = '&bk_length=600';
 const SCIENTIFIC_NAME_CARD_KEY = 'm76_nameE';
 const ITEM_URL_PREFIX = 'https://baike.baidu.com/item/';
 
+// 常规浏览器 UA（百科接口对无 UA 请求可能拒绝）——与云函数一致
+const IMAGE_RESIZE_OP = 'resize';
+const BOS_PROCESS_PARAM = 'x-bce-process=';
+const BOS_RESIZE_CHAIN = 'x-bce-process=image/resize,w_480';
+
 /** @param {string} name 鸟种名（原样，不预编码） */
 function buildBaikeUrl(name) {
   return `${BAIKE_API_BASE}${encodeURIComponent(name)}${BAIKE_API_TAIL}`;
+}
+
+// 为 bkimg 外链统一带上 w_480 缩放（原始大图实测 2.7MB，弱网不可加载）：
+// 处理链已含 resize → 原样；已有 x-bce-process → 把 resize,w_480 并入链尾（/ 分隔）；
+// 无 x-bce-process → 新增该参数（无查询参数用 ? 起，已有其他查询参数用 & 起）。
+// 语义自 cloudfunctions/getBirdEncyclopedia/index.js 的 withImageResize 逐字复制，勿单向漂移。
+function withImageResize(imageUrl) {
+  const processIndex = imageUrl.indexOf(BOS_PROCESS_PARAM);
+  const atParamStart = processIndex !== -1 &&
+    (processIndex === 0 ||
+      imageUrl.charAt(processIndex - 1) === '?' ||
+      imageUrl.charAt(processIndex - 1) === '&');
+  if (atParamStart) {
+    const chainEnd = imageUrl.indexOf('&', processIndex);
+    const processValue = chainEnd === -1
+      ? imageUrl.slice(processIndex + BOS_PROCESS_PARAM.length)
+      : imageUrl.slice(processIndex + BOS_PROCESS_PARAM.length, chainEnd);
+    if (processValue.indexOf(IMAGE_RESIZE_OP) !== -1) {
+      return imageUrl;
+    }
+    // x-bce-process 非最后一个查询参数时不能尾追 URL（resize 会拼进别的参数值），插到链尾之后
+    if (chainEnd === -1) {
+      return `${imageUrl}/resize,w_480`;
+    }
+    return `${imageUrl.slice(0, chainEnd)}/resize,w_480${imageUrl.slice(chainEnd)}`;
+  }
+  if (imageUrl.indexOf('?') === -1) {
+    return `${imageUrl}?${BOS_RESIZE_CHAIN}`;
+  }
+  return `${imageUrl}&${BOS_RESIZE_CHAIN}`;
 }
 
 // 剥 HTML：<sup> 为引用角标（数字为脚注编号，非名称本体）整块移除；
@@ -73,4 +108,4 @@ function normalizeBaikePayload(raw, name) {
   }
 }
 
-module.exports = { buildBaikeUrl, normalizeBaikePayload };
+module.exports = { buildBaikeUrl, normalizeBaikePayload, withImageResize };

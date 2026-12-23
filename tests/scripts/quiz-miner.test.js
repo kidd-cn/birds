@@ -90,14 +90,21 @@ it('所有产出满足候选结构：4 选项无重复且含 correct、explanati
     mineQuestions({ name, abstract: F[name], sourceUrl: SOURCE, otherBirds: OTHERS, rng: stubRng }));
   expect(all.length).toBeGreaterThan(5);
   all.forEach((q) => {
-    expect(Object.keys(q).sort()).toEqual(['bird', 'category', 'correctAnswer', 'explanation', 'options', 'question', 'sourceUrl']);
+    expect(Object.keys(q).sort()).toEqual(['bird', 'category', 'correctAnswer', 'explanation', 'imageUrl', 'options', 'question', 'sourceUrl']);
     expect(q.options).toHaveLength(4);
     expect(new Set(q.options).size).toBe(4);
     expect(q.options).toContain(q.correctAnswer);
     expect(q.explanation).toContain('「');
     expect(q.sourceUrl).toBe(SOURCE);
+    expect(q.imageUrl).toBe(''); // 缺省空串=无图
     expect(q.bird).toBe(q.bird); // bird 字段即入参种名
   });
+});
+
+it('传入 imageUrl 时每题透传该值', () => {
+  const qs = mineQuestions({ name: '黑脸琵鹭', abstract: F.黑脸琵鹭, sourceUrl: SOURCE, otherBirds: OTHERS, rng: stubRng, imageUrl: 'https://bkimg/spoonbill.jpg?x-bce-process=image/resize,w_480' });
+  expect(qs.length).toBeGreaterThan(0);
+  qs.forEach((q) => expect(q.imageUrl).toBe('https://bkimg/spoonbill.jpg?x-bce-process=image/resize,w_480'));
 });
 
 it('一鸟一模板最多 1 题（首个命中），TEMPLATES 覆盖 8 类', () => {

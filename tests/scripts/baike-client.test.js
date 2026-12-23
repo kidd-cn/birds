@@ -1,5 +1,13 @@
 // tests/scripts/baike-client.test.js
-const { buildBaikeUrl, normalizeBaikePayload } = require('../../scripts/lib/baike-client');
+const { buildBaikeUrl, normalizeBaikePayload, withImageResize } = require('../../scripts/lib/baike-client');
+
+it('withImageResize 四分支（语义逐字对照云函数）', () => {
+  expect(withImageResize('https://bkimg/a.jpg')).toBe('https://bkimg/a.jpg?x-bce-process=image/resize,w_480');
+  expect(withImageResize('https://bkimg/a.jpg?tok=1')).toBe('https://bkimg/a.jpg?tok=1&x-bce-process=image/resize,w_480');
+  expect(withImageResize('https://bkimg/a.jpg?x-bce-process=image/resize,w_480')).toBe('https://bkimg/a.jpg?x-bce-process=image/resize,w_480');
+  expect(withImageResize('https://bkimg/a.jpg?x-bce-process=image/quality,q_75')).toBe('https://bkimg/a.jpg?x-bce-process=image/quality,q_75/resize,w_480');
+  expect(withImageResize('https://bkimg/a.jpg?x-bce-process=image/quality&q=1')).toBe('https://bkimg/a.jpg?x-bce-process=image/quality/resize,w_480&q=1');
+});
 
 it('buildBaikeUrl 拼接编码后的固定串', () => {
   expect(buildBaikeUrl('黑脸琵鹭'))

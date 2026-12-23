@@ -112,8 +112,8 @@ it('--emit-bank：候选→题库文件，两次生成字节全等（稳定 id�
   const candidates = {
     generatedAt: '2026-12-21T00:00:00.000Z',
     questions: [
-      { id: '黑脸琵鹭-1', bird: '黑脸琵鹭', category: '得名', question: '黑脸琵鹭的得名源于什么？', options: ['其嘴形似琵琶', '尾羽似剪刀', '鸣声如吹哨', '翅上具白色翼镜'], correctAnswer: '其嘴形似琵琶', explanation: '「黑脸琵鹭因其扁平而长的嘴形似琵琶而得名，故名黑脸琵鹭。」该特征为其最重要识别点。', sourceUrl: 'https://baike.baidu.com/item/%E9%BB%91%E8%84%B8%E7%90%B5%E9%B9%AD' },
-      { id: '叉尾太阳鸟-1', bird: '叉尾太阳鸟', category: '别名', question: '叉尾太阳鸟还有什么别名？', options: ['燕尾太阳鸟', '水骆驼', '雪客', '红鹤'], correctAnswer: '燕尾太阳鸟', explanation: '「因其中央的两根尾羽很像燕子，所以也被人称之为燕尾太阳鸟。」中央尾羽针状延长是识别要点。', sourceUrl: 'https://baike.baidu.com/item/%E5%8F%89%E5%B0%BE%E5%A4%AA%E9%98%B3%E9%B8%9F' }
+      { id: '黑脸琵鹭-1', bird: '黑脸琵鹭', category: '得名', question: '黑脸琵鹭的得名源于什么？', options: ['其嘴形似琵琶', '尾羽似剪刀', '鸣声如吹哨', '翅上具白色翼镜'], correctAnswer: '其嘴形似琵琶', explanation: '「黑脸琵鹭因其扁平而长的嘴形似琵琶而得名，故名黑脸琵鹭。」该特征为其最重要识别点。', sourceUrl: 'https://baike.baidu.com/item/%E9%BB%91%E8%84%B8%E7%90%B5%E9%B9%AD', imageUrl: 'https://bkimg/a.jpg?x-bce-process=image/resize,w_480' },
+      { id: '叉尾太阳鸟-1', bird: '叉尾太阳鸟', category: '别名', question: '叉尾太阳鸟还有什么别名？', options: ['燕尾太阳鸟', '水骆驼', '雪客', '红鹤'], correctAnswer: '燕尾太阳鸟', explanation: '「因其中央的两根尾羽很像燕子，所以也被人称之为燕尾太阳鸟。」中央尾羽针状延长是识别要点。', sourceUrl: 'https://baike.baidu.com/item/%E5%8F%89%E5%B0%BE%E5%A4%AA%E9%98%B3%E9%B8%9F', imageUrl: '' }
     ],
     flagged: []
   };
@@ -171,8 +171,8 @@ function twoQuestionCandidates() {
   return {
     generatedAt: '2026-12-21T00:00:00.000Z',
     questions: [
-      { id: '黑脸琵鹭-1', bird: '黑脸琵鹭', category: '得名', question: '黑脸琵鹭的得名源于什么？', options: ['其嘴形似琵琶', '尾羽似剪刀', '鸣声如吹哨', '翅上具白色翼镜'], correctAnswer: '其嘴形似琵琶', explanation: '「黑脸琵鹭因其扁平而长的嘴形似琵琶而得名，故名黑脸琵鹭。」该特征为其最重要识别点。', sourceUrl: 'https://baike.baidu.com/item/%E9%BB%91%E8%84%B8%E7%90%B5%E9%B9%AD' },
-      { id: '叉尾太阳鸟-1', bird: '叉尾太阳鸟', category: '别名', question: '叉尾太阳鸟还有什么别名？', options: ['燕尾太阳鸟', '水骆驼', '雪客', '红鹤'], correctAnswer: '燕尾太阳鸟', explanation: '「因其中央的两根尾羽很像燕子，所以也被人称之为燕尾太阳鸟。」中央尾羽针状延长是识别要点。', sourceUrl: 'https://baike.baidu.com/item/%E5%8F%89%E5%B0%BE%E5%A4%AA%E9%98%B3%E9%B8%9F' }
+      { id: '黑脸琵鹭-1', bird: '黑脸琵鹭', category: '得名', question: '黑脸琵鹭的得名源于什么？', options: ['其嘴形似琵琶', '尾羽似剪刀', '鸣声如吹哨', '翅上具白色翼镜'], correctAnswer: '其嘴形似琵琶', explanation: '「黑脸琵鹭因其扁平而长的嘴形似琵琶而得名，故名黑脸琵鹭。」该特征为其最重要识别点。', sourceUrl: 'https://baike.baidu.com/item/%E9%BB%91%E8%84%B8%E7%90%B5%E9%B9%AD', imageUrl: 'https://bkimg/a.jpg?x-bce-process=image/resize,w_480' },
+      { id: '叉尾太阳鸟-1', bird: '叉尾太阳鸟', category: '别名', question: '叉尾太阳鸟还有什么别名？', options: ['燕尾太阳鸟', '水骆驼', '雪客', '红鹤'], correctAnswer: '燕尾太阳鸟', explanation: '「因其中央的两根尾羽很像燕子，所以也被人称之为燕尾太阳鸟。」中央尾羽针状延长是识别要点。', sourceUrl: 'https://baike.baidu.com/item/%E5%8F%89%E5%B0%BE%E5%A4%AA%E9%98%B3%E9%B8%9F', imageUrl: '' }
     ],
     flagged: []
   };
@@ -214,9 +214,50 @@ it('emit 漂移守卫：既有 id 被删除 → 拒绝；纯新增 id → 放行
   expect(refused.errors.join('')).toContain(removed.id);
 
   doc.questions = twoQuestionCandidates().questions.concat([ // 纯新增：既有 id 原样保留
-    { id: '新种-1', bird: '新种', category: '食性', question: '新种主要以什么为食？', options: ['小鱼', '螺类', '水草', '昆虫'], correctAnswer: '小鱼', explanation: '「新种主要以小鱼和螺类为食。」这一食性描述来自摘要原文引用。', sourceUrl: 'https://baike.baidu.com/item/z' }
+    { id: '新种-1', bird: '新种', category: '食性', question: '新种主要以什么为食？', options: ['小鱼', '螺类', '水草', '昆虫'], correctAnswer: '小鱼', explanation: '「新种主要以小鱼和螺类为食。」这一食性描述来自摘要原文引用。', sourceUrl: 'https://baike.baidu.com/item/z', imageUrl: '' }
   ]);
   fs.writeFileSync(candidatesPath, JSON.stringify(doc));
   const added = await runEmit({ candidatesPath, outPath });
   expect(added.ok).toBe(true);
+});
+
+it('validateQuestions imageUrl 规则：缺失/http/异常值报错，https 与空串放行', async () => {
+  const dir = tmpDir();
+  const candidatesPath = path.join(dir, 'candidates.json');
+  const outPath = path.join(dir, 'quiz-bank.js');
+  const mk = (imageUrl) => ({
+    generatedAt: 'x', flagged: [], questions: [
+      { id: '黑脸琵鹭-1', bird: '黑脸琵鹭', category: '得名', question: '黑脸琵鹭的得名源于什么？', options: ['A', 'B', 'C', 'D'], correctAnswer: 'A', explanation: '「这是一句足够长的原文引用，包含句号。」还有第二句补充说明。', sourceUrl: 'https://baike.baidu.com/item/x', imageUrl }
+    ]
+  });
+  const cases = [
+    [undefined, '缺失'],
+    ['http://bkimg/a.jpg', 'http 开头'],
+    ['bkimg/a.jpg', '相对路径']
+  ];
+  for (const [val, label] of cases) {
+    fs.writeFileSync(candidatesPath, JSON.stringify(mk(val)));
+    const r = await runEmit({ candidatesPath, outPath });
+    expect(r.ok).toBe(false);
+    expect(r.errors.join('')).toContain('imageUrl');
+  }
+  fs.writeFileSync(candidatesPath, JSON.stringify(mk('')));
+  expect((await runEmit({ candidatesPath, outPath })).ok).toBe(true);
+  fs.writeFileSync(candidatesPath, JSON.stringify(mk('https://bkimg/a.jpg?x-bce-process=image/resize,w_480')));
+  expect((await runEmit({ candidatesPath, outPath })).ok).toBe(true);
+});
+
+it('runFetch 把 http 图片源归一为 https 并附缩放参数（Review Focus 1）', async () => {
+  const fetchJsonImpl = jest.fn(async (url) => {
+    const name = decodeURIComponent(url.match(/bk_key=([^&]+)/)[1]);
+    return { ...okPayload(name), image: 'http://bkimg.cdn.bcebos.com/' + encodeURIComponent(name) + '.jpg' };
+  });
+  const opts = baseOpts({ fetchJsonImpl, sleepImpl: async () => {} });
+  await runFetch(opts);
+  const saved = JSON.parse(fs.readFileSync(opts.candidatesPath, 'utf8'));
+  expect(saved.questions.length).toBeGreaterThan(0);
+  saved.questions.forEach((q) => {
+    expect(q.imageUrl.startsWith('https://')).toBe(true);
+    expect(q.imageUrl).toContain('resize,w_480');
+  });
 });

@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 
-const { buildBaikeUrl, normalizeBaikePayload } = require('./lib/baike-client');
+const { buildBaikeUrl, normalizeBaikePayload, withImageResize } = require('./lib/baike-client');
 const { mineQuestions } = require('./lib/quiz-miner');
 const { SIBIAO_BIRDS } = require('../miniprogram/utils/shenzhenBirds');
 
@@ -140,6 +140,8 @@ async function runFetch(opts = {}) {
       abstract: payload.abstract,
       sourceUrl: payload.sourceUrl,
       otherBirds: names.filter((n) => n !== name),
+      // bkimg 源 URL 可能是 http，归一为 https 再附缩放参数
+      imageUrl: withImageResize(String(payload.imageUrl || '').replace(/^http:\/\//, 'https://')),
       rng: Math.random
     });
     mined.forEach((q, i) => questions.push({ ...q, id: `${name}-${i + 1}` }));
@@ -176,6 +178,12 @@ function validateQuestions(questions) {
     const required = ['id', 'bird', 'category', 'question', 'options', 'correctAnswer', 'explanation', 'sourceUrl'];
     const missingField = required.filter((k) => q[k] === undefined || q[k] === null || q[k] === '');
     if (missingField.length) errors.push(`${tag}: 缺字段 ${missingField.join('/')}`);
+    // imageUrl：空串（无图）或 https 链接；http/相对路径等异常值一律拒绝
+    if (!('imageUrl' in q) || typeof q.imageUrl !== 'string') {
+      errors.push(`${tag}: 缺字段 imageUrl`);
+    } else if (q.imageUrl !== '' && !/^https:\/\//.test(q.imageUrl)) {
+      errors.push(`${tag}: imageUrl 须为 https 链接或空串`);
+    }
     if (!Array.isArray(q.options) || q.options.length !== 4) errors.push(`${tag}: 选项须为 4 项`);
     else {
       if (new Set(q.options).size !== 4) errors.push(`${tag}: 选项重复`);

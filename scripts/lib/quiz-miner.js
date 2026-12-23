@@ -138,10 +138,11 @@ const TEMPLATES = [
  * @param {string} params.abstract 已剥 HTML 的百科摘要
  * @param {string} params.sourceUrl 词条出处链接
  * @param {string[]} params.otherBirds 跨种干扰项候选种名池（特征识别模板用）
+ * @param {string} [params.imageUrl=''] 词条配图 URL（已缩放，https 或空串）
  * @param {() => number} [params.rng] 随机源，默认 Math.random
- * @returns {Array<{bird,category,question,options:string[4],correctAnswer,explanation,sourceUrl}>}
+ * @returns {Array<{bird,category,question,options:string[4],correctAnswer,explanation,sourceUrl,imageUrl}>}
  */
-function mineQuestions({ name, abstract, sourceUrl, otherBirds = [], rng = Math.random }) {
+function mineQuestions({ name, abstract, sourceUrl, otherBirds = [], imageUrl = '', rng = Math.random }) {
   const text = String(abstract || '');
   const candidates = [];
 
@@ -173,7 +174,8 @@ function mineQuestions({ name, abstract, sourceUrl, otherBirds = [], rng = Math.
       options: shuffle([correct, ...distractors], rng),
       correctAnswer: correct,
       explanation: buildExplanation(text, match[0]),
-      sourceUrl
+      sourceUrl,
+      imageUrl
     });
   });
 
