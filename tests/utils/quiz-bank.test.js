@@ -18,6 +18,8 @@ it('每题结构：4 选项无重复、correct ∈ options、explanation 含「�
     expect(String(q.explanation).length).toBeGreaterThanOrEqual(30);
     expect(String(q.explanation)).toContain('「');
     expect(String(q.sourceUrl)).toMatch(/^https:\/\//);
+    expect('imageUrl' in q).toBe(true);
+    expect(q.imageUrl === '' || /^https:\/\//.test(q.imageUrl)).toBe(true);
   });
 });
 
