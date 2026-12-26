@@ -1,561 +1,230 @@
 /**
- * Bird-watching school data management utilities
- * Contains level data, question types, and progress management
+ * 观鸟学堂数据层 v2——「深圳观鸟研学」。
+ *
+ * 结构：6 章 13 关。第 1 章行前准备（旧 12 关通用通识精选，prep-legacy），
+ * 第 2–6 章五大生境研学（每章锚定 1 个观鸟点，教 2–4 个明星鸟，配图取自问答题库真图）。
+ *
+ * 导出名保持旧名（TOPICS/getTopicById/getLevelsByTopicId…）以最小化页面改动，
+ * 语义已从 topic 迁移为 chapter。进度存储版本化：读到无 version 的 v1 结构即按
+ * 映射迁移（eq→prep-1、sf→prep-2、bh∪ad→prep-3），旧分数/徽章移入 archived
+ * 命名空间不删；迁移是纯记录搬移，不发放任何积分（历史等价积分已在旧键发放）。
+ *
+ * 设计文档：docs/superpowers/specs/2026-12-26-birding-school-restructure-design.md
  */
-
 const STORAGE_KEY = 'birding-school-progress';
 
 const pointsSystem = require('./points-system');
+const { QUIZ_QUESTIONS } = require('./quiz-bank');
 
 // ============================================================================
-// TOPICS - 4 themes
+// bird → 真图映射（单一来源：问答题库派生，不复制图片数据）
 // ============================================================================
 
-const TOPICS = [
+const BIRD_IMAGE_MAP = QUIZ_QUESTIONS.reduce((map, q) => {
+  if (!map[q.bird] && q.imageUrl) map[q.bird] = q.imageUrl;
+  return map;
+}, {});
+
+// ============================================================================
+// CHAPTERS - 6 章（语义 = 旧 TOPICS）
+// ============================================================================
+
+const CHAPTERS = [
   {
-    id: 'equipment',
-    name: '装备篇',
-    icon: '🔭',
-    description: '选择合适的装备，让观鸟更轻松',
+    id: 'prep',
+    name: '行前准备',
+    icon: '🎒',
+    description: '装备、安全与文明观鸟——出发前的必修课',
     order: 1,
-    levels: ['eq-1', 'eq-2', 'eq-3']
+    levels: ['prep-1', 'prep-2', 'prep-3'],
+    badge: { name: '行前准备达人', icon: '🎒' }
   },
   {
-    id: 'safety',
-    name: '安全篇',
-    icon: '🛡️',
-    description: '安全第一，享受观鸟乐趣',
+    id: 'hab-wetland',
+    name: '湿地海岸',
+    icon: '🌊',
+    description: '锚定深圳湾公园——冬候鸟的餐桌，辨认滩涂水鸟',
     order: 2,
-    levels: ['sf-1', 'sf-2', 'sf-3']
+    anchorSpot: '深圳湾公园',
+    habitat: '湿地海岸',
+    levels: ['hab-wetland-1', 'hab-wetland-2'],
+    badge: { name: '湿地海岸使者', icon: '🌊' }
   },
   {
-    id: 'behavior',
-    name: '行为篇',
+    id: 'hab-mangrove',
+    name: '红树林',
     icon: '🍃',
-    description: '文明观鸟，尊重自然',
+    description: '锚定福田红树林生态公园——保护区的明星与过客',
     order: 3,
-    levels: ['bh-1', 'bh-2', 'bh-3']
+    anchorSpot: '福田红树林生态公园',
+    habitat: '红树林',
+    levels: ['hab-mangrove-1', 'hab-mangrove-2'],
+    badge: { name: '红树林卫士', icon: '🍃' }
   },
   {
-    id: 'advanced',
-    name: '进阶篇',
-    icon: '✈️',
-    description: '科学观鸟，记录分享',
+    id: 'hab-reservoir',
+    name: '水库湖泊',
+    icon: '💧',
+    description: '锚定西丽湖——开阔水面上的游泳好手',
     order: 4,
-    levels: ['ad-1', 'ad-2', 'ad-3']
+    anchorSpot: '西丽湖',
+    habitat: '水库湖泊',
+    levels: ['hab-reservoir-1', 'hab-reservoir-2'],
+    badge: { name: '水库湖泊观察员', icon: '💧' }
+  },
+  {
+    id: 'hab-forest',
+    name: '山地林区',
+    icon: '⛰️',
+    description: '锚定仙湖植物园——林间枝头的小精灵',
+    order: 5,
+    anchorSpot: '仙湖植物园',
+    habitat: '山地林区',
+    levels: ['hab-forest-1', 'hab-forest-2'],
+    badge: { name: '山林观鸟人', icon: '⛰️' }
+  },
+  {
+    id: 'hab-park',
+    name: '城市公园绿地',
+    icon: '🏞️',
+    description: '锚定洪湖公园——家门口就能看到的鸟',
+    order: 6,
+    anchorSpot: '洪湖公园',
+    habitat: '城市公园绿地',
+    levels: ['hab-park-1', 'hab-park-2'],
+    badge: { name: '公园观鸟人', icon: '🏞️' }
   }
 ];
 
 // ============================================================================
-// LEVELS - 12 levels (3 per topic)
+// LEVELS - 13 关（题目由内容任务回填：行前 = 旧题精选，生境 = 五生境研学题）
 // ============================================================================
 
 const LEVELS = [
-  // Equipment Topic Levels (eq-1, eq-2, eq-3)
-  {
-    id: 'eq-1',
-    topicId: 'equipment',
-    name: '望远镜的选择',
-    order: 1,
-    questions: [
-      {
-        id: 'eq-1-q1',
-        type: 'choice',
-        text: '观鸟时，双筒望远镜放大倍率多少合适？',
-        image: null,
-        options: [
-          { id: 'A', text: '5-8倍', isCorrect: true },
-          { id: 'B', text: '20-30倍', isCorrect: false },
-          { id: 'C', text: '50倍以上', isCorrect: false }
-        ],
-        explanation: '5-8倍最适合观鸟手持使用，视野大且稳定'
-      },
-      {
-        id: 'eq-1-q2',
-        type: 'sort',
-        text: '将望远镜使用步骤按正确顺序排列',
-        options: ['调整眼罩', '调节焦距', '对准目标', '取下镜头盖'],
-        correctOrder: ['取下镜头盖', '调整眼罩', '对准目标', '调节焦距']
-      },
-      {
-        id: 'eq-1-q3',
-        type: 'fill',
-        text: '填空：双筒望远镜最适合观鸟的放大倍率是___倍',
-        correctAnswer: '8',
-        alternatives: ['6', '7', '8', '10']
-      }
-    ]
-  },
-  {
-    id: 'eq-2',
-    topicId: 'equipment',
-    name: '望远镜的使用技巧',
-    order: 2,
-    questions: [
-      {
-        id: 'eq-2-q1',
-        type: 'choice',
-        text: '使用双筒望远镜时，哪种持握方式最稳定？',
-        image: null,
-        options: [
-          { id: 'A', text: '单手握持', isCorrect: false },
-          { id: 'B', text: '双手握持，双臂夹紧身体', isCorrect: true },
-          { id: 'C', text: '随意握持', isCorrect: false }
-        ],
-        explanation: '双手握持并将双臂夹紧身体可增加稳定性，减少晃动'
-      },
-      {
-        id: 'eq-2-q2',
-        type: 'sort',
-        text: '单筒望远镜（观鸟镜）使用步骤排序',
-        options: ['安装目镜', '对准目标', '调节焦距', '选择合适位置'],
-        correctOrder: ['选择合适位置', '安装目镜', '对准目标', '调节焦距']
-      },
-      {
-        id: 'eq-2-q3',
-        type: 'fill',
-        text: '填空：观看远处鸟类时，应该先用手持望远镜___秒适应后再仔细观察',
-        correctAnswer: '30',
-        alternatives: ['10', '20', '30', '60']
-      }
-    ]
-  },
-  {
-    id: 'eq-3',
-    topicId: 'equipment',
-    name: '其他观鸟装备',
-    order: 3,
-    questions: [
-      {
-        id: 'eq-3-q1',
-        type: 'choice',
-        text: '观鸟时，以下哪种服装颜色最不合适？',
-        image: null,
-        options: [
-          { id: 'A', text: '迷彩服', isCorrect: false },
-          { id: 'B', text: '红色或亮色衣物', isCorrect: true },
-          { id: 'C', text: '深绿色或土灰色', isCorrect: false }
-        ],
-        explanation: '亮色衣物容易惊吓鸟类，应该选择自然色调的服装'
-      },
-      {
-        id: 'eq-3-q2',
-        type: 'choice',
-        text: '观鸟时，以下哪种装备不是必需的？',
-        image: null,
-        options: [
-          { id: 'A', text: '望远镜', isCorrect: false },
-          { id: 'B', text: '相机', isCorrect: true },
-          { id: 'C', text: '鸟类图鉴或App', isCorrect: false }
-        ],
-        explanation: '望远镜是观鸟的核心装备，而相机是可选的记录工具'
-      },
-      {
-        id: 'eq-3-q3',
-        type: 'fill',
-        text: '填空：携带的鸟类图鉴或App最好选择配有___叫声的版本，便于识别',
-        correctAnswer: '叫声',
-        alternatives: ['图片', '叫声', '视频', '描述']
-      }
-    ]
-  },
-
-  // Safety Topic Levels (sf-1, sf-2, sf-3)
-  {
-    id: 'sf-1',
-    topicId: 'safety',
-    name: '户外安全 basics',
-    order: 1,
-    questions: [
-      {
-        id: 'sf-1-q1',
-        type: 'choice',
-        text: '观鸟时，以下哪种做法不利于安全？',
-        image: null,
-        options: [
-          { id: 'A', text: '结伴而行', isCorrect: false },
-          { id: 'B', text: '单独进入偏远湿地', isCorrect: true },
-          { id: 'C', text: '告知家人行程', isCorrect: false }
-        ],
-        explanation: '单独进入偏远地区存在安全风险，应结伴而行并告知行程'
-      },
-      {
-        id: 'sf-1-q2',
-        type: 'choice',
-        text: '观鸟时遇到恶劣天气，应该怎么做？',
-        image: null,
-        options: [
-          { id: 'A', text: '继续观鸟', isCorrect: false },
-          { id: 'B', text: '立即寻找安全避雨处', isCorrect: true },
-          { id: 'C', text: '在树下躲避', isCorrect: false }
-        ],
-        explanation: '遇到恶劣天气应立即寻找安全避雨处，避免在树下或空旷地带停留'
-      },
-      {
-        id: 'sf-1-q3',
-        type: 'fill',
-        text: '填空：观鸟前应告知家人或朋友自己的___和预计返回时间',
-        correctAnswer: '行程',
-        alternatives: ['计划', '行程', '同伴', '地点']
-      }
-    ]
-  },
-  {
-    id: 'sf-2',
-    topicId: 'safety',
-    name: '湿地安全须知',
-    order: 2,
-    questions: [
-      {
-        id: 'sf-2-q1',
-        type: 'choice',
-        text: '在湿地区域观鸟，以下哪种行为最危险？',
-        image: null,
-        options: [
-          { id: 'A', text: '沿着栈道行走', isCorrect: false },
-          { id: 'B', text: '远离水域警戒线', isCorrect: false },
-          { id: 'C', text: '为了近距离观鸟越过警戒线', isCorrect: true },
-        ],
-        explanation: '湿地地形复杂，越过警戒线可能陷入危险，应遵守规定'
-      },
-      {
-        id: 'sf-2-q2',
-        type: 'sort',
-        text: '湿地观鸟安全装备准备排序',
-        options: ['穿着防滑鞋', '携带防水袋', '准备防晒用品', '告知行程'],
-        correctOrder: ['告知行程', '穿着防滑鞋', '携带防水袋', '准备防晒用品']
-      },
-      {
-        id: 'sf-2-q3',
-        type: 'fill',
-        text: '填空：在湿地观察时，深处的水体可能暗藏___，不要轻易涉水',
-        correctAnswer: '陷阱',
-        alternatives: ['鱼类', '陷阱', '水草', '昆虫']
-      }
-    ]
-  },
-  {
-    id: 'sf-3',
-    topicId: 'safety',
-    name: '自然环境安全',
-    order: 3,
-    questions: [
-      {
-        id: 'sf-3-q1',
-        type: 'choice',
-        text: '观鸟时遭遇野生动物（如蛇），正确做法是？',
-        image: null,
-        options: [
-          { id: 'A', text: '快速奔跑离开', isCorrect: false },
-          { id: 'B', text: '保持冷静，缓缓后退', isCorrect: true },
-          { id: 'C', text: '主动接近观察', isCorrect: false }
-        ],
-        explanation: '遇到野生动物应保持冷静，缓缓后退，不要主动接近或奔跑'
-      },
-      {
-        id: 'sf-3-q2',
-        type: 'choice',
-        text: '夏季观鸟时，最重要的是注意什么？',
-        image: null,
-        options: [
-          { id: 'A', text: '防晒和防蚊虫叮咬', isCorrect: true },
-          { id: 'B', text: '多带几件衣服', isCorrect: false },
-          { id: 'C', text: '在阳光下观察', isCorrect: false }
-        ],
-        explanation: '夏季高温，防晒和防蚊虫是户外活动的首要注意事项'
-      },
-      {
-        id: 'sf-3-q3',
-        type: 'fill',
-        text: '填空：观鸟时应随身携带___，以备不时之需',
-        correctAnswer: '急救包',
-        alternatives: ['相机', '急救包', '望远镜', '食物']
-      }
-    ]
-  },
-
-  // Behavior Topic Levels (bh-1, bh-2, bh-3)
-  {
-    id: 'bh-1',
-    topicId: 'behavior',
-    name: '文明观鸟原则',
-    order: 1,
-    questions: [
-      {
-        id: 'bh-1-q1',
-        type: 'choice',
-        text: '观鸟时，以下哪种行为是正确的？',
-        image: null,
-        options: [
-          { id: 'A', text: '大声喧哗吸引鸟类注意', isCorrect: false },
-          { id: 'B', text: '保持安静，不干扰鸟类正常活动', isCorrect: true },
-          { id: 'C', text: '投喂食物吸引鸟类靠近', isCorrect: false }
-        ],
-        explanation: '文明观鸟应保持安静，不干扰鸟类的自然行为和正常活动'
-      },
-      {
-        id: 'bh-1-q2',
-        type: 'sort',
-        text: '观鸟行为准则排序（从重要到次要）',
-        options: ['不投喂食物', '不追逐鸟类', '保持安静', '不破坏栖息地'],
-        correctOrder: ['不破坏栖息地', '不追逐鸟类', '不投喂食物', '保持安静']
-      },
-      {
-        id: 'bh-1-q3',
-        type: 'fill',
-        text: '填空：观鸟时应与鸟类保持适当距离，不要___它们的正常生活',
-        correctAnswer: '干扰',
-        alternatives: ['观察', '干扰', '拍摄', '记录']
-      }
-    ]
-  },
-  {
-    id: 'bh-2',
-    topicId: 'behavior',
-    name: '保护生态环境',
-    order: 2,
-    questions: [
-      {
-        id: 'bh-2-q1',
-        type: 'choice',
-        text: '观鸟时发现垃圾，应该怎么做？',
-        image: null,
-        options: [
-          { id: 'A', text: '随手丢在垃圾桶', isCorrect: false },
-          { id: 'B', text: '带走自己产生的垃圾，并尽量带走看到的垃圾', isCorrect: true },
-          { id: 'C', text: '这不是我的责任，不理睬', isCorrect: false }
-        ],
-        explanation: '保护环境是每个观鸟者的责任，应带走垃圾并维护自然环境'
-      },
-      {
-        id: 'bh-2-q2',
-        type: 'choice',
-        text: '为什么观鸟时不应该投喂鸟类？',
-        image: null,
-        options: [
-          { id: 'A', text: '浪费食物', isCorrect: false },
-          { id: 'B', text: '会让鸟类产生依赖，影响其自然觅食能力', isCorrect: true },
-          { id: 'C', text: '增加观鸟乐趣', isCorrect: false }
-        ],
-        explanation: '投喂会使鸟类产生依赖，改变其自然习性，降低野外生存能力'
-      },
-      {
-        id: 'bh-2-q3',
-        type: 'fill',
-        text: '填空：观鸟过程中不应采摘或破坏植物，做一个___的观鸟者',
-        correctAnswer: '文明',
-        alternatives: ['文明', '专业', '优秀', '合格']
-      }
-    ]
-  },
-  {
-    id: 'bh-3',
-    topicId: 'behavior',
-    name: '尊重其他观鸟者',
-    order: 3,
-    questions: [
-      {
-        id: 'bh-3-q1',
-        type: 'choice',
-        text: '发现稀有鸟类时，以下哪种行为不妥？',
-        image: null,
-        options: [
-          { id: 'A', text: '与他人分享观察经验', isCorrect: false },
-          { id: 'B', text: '大声呼喊让所有人都来观看', isCorrect: true },
-          { id: 'C', text: '轻声告知身旁有兴趣的观鸟者', isCorrect: false }
-        ],
-        explanation: '大声喧哗会惊吓稀有鸟类，应轻声分享或使用App记录'
-      },
-      {
-        id: 'bh-3-q2',
-        type: 'sort',
-        text: '多人观鸟时的行为排序',
-        options: ['轻声交流', '分享发现', '轮流使用望远镜', '保持适当距离'],
-        correctOrder: ['保持适当距离', '轻声交流', '轮流使用望远镜', '分享发现']
-      },
-      {
-        id: 'bh-3-q3',
-        type: 'fill',
-        text: '填空：多人一起观鸟时，应互相尊重、___，不要独占观察位置',
-        correctAnswer: '分享',
-        alternatives: ['分享', '竞争', '比较', '争论']
-      }
-    ]
-  },
-
-  // Advanced Topic Levels (ad-1, ad-2, ad-3)
-  {
-    id: 'ad-1',
-    topicId: 'advanced',
-    name: '鸟类记录方法',
-    order: 1,
-    questions: [
-      {
-        id: 'ad-1-q1',
-        type: 'choice',
-        text: '以下哪种不是正规的鸟类记录方式？',
-        image: null,
-        options: [
-          { id: 'A', text: '使用专业鸟类App记录', isCorrect: false },
-          { id: 'B', text: '投喂食物引诱鸟类到固定位置便于记录', isCorrect: true },
-          { id: 'C', text: '拍照记录特征', isCorrect: false }
-        ],
-        explanation: '投喂诱拍会干扰鸟类自然行为，不是正规的观察和记录方式'
-      },
-      {
-        id: 'ad-1-q2',
-        type: 'choice',
-        text: '记录鸟类观察时，最重要的是记录什么？',
-        image: null,
-        options: [
-          { id: 'A', text: '鸟类的颜色', isCorrect: false },
-          { id: 'B', text: '观察时间、地点和数量', isCorrect: true },
-          { id: 'C', text: '鸟类的体重', isCorrect: false }
-        ],
-        explanation: '时间、地点和数量是科学观鸟记录的核心数据'
-      },
-      {
-        id: 'ad-1-q3',
-        type: 'fill',
-        text: '填空：使用鸟类App记录时，应开启___定位以便准确记录观察地点',
-        correctAnswer: 'GPS',
-        alternatives: ['GPS', '蓝牙', 'WiFi', '流量']
-      }
-    ]
-  },
-  {
-    id: 'ad-2',
-    topicId: 'advanced',
-    name: '鸟类拍摄技巧',
-    order: 2,
-    questions: [
-      {
-        id: 'ad-2-q1',
-        type: 'choice',
-        text: '拍摄飞行中的鸟类，哪种设置最合适？',
-        image: null,
-        options: [
-          { id: 'A', text: '低速快门', isCorrect: false },
-          { id: 'B', text: '高速快门（如1/1000秒或更快）', isCorrect: true },
-          { id: 'C', text: '不使用快门', isCorrect: false }
-        ],
-        explanation: '高速快门可以定格飞行中的鸟类瞬间，避免运动模糊'
-      },
-      {
-        id: 'ad-2-q2',
-        type: 'sort',
-        text: '鸟类拍摄步骤排序',
-        options: ['选择高速连拍模式', '预对焦在可能飞行路线', '发现鸟类', '跟踪拍摄'],
-        correctOrder: ['发现鸟类', '选择高速连拍模式', '预对焦在可能飞行路线', '跟踪拍摄']
-      },
-      {
-        id: 'ad-2-q3',
-        type: 'fill',
-        text: '填空：拍摄水鸟时，最好选择___光线时段，如清晨或傍晚',
-        correctAnswer: '柔和',
-        alternatives: ['强烈', '柔和', '中午', '任何']
-      }
-    ]
-  },
-  {
-    id: 'ad-3',
-    topicId: 'advanced',
-    name: '科学观鸟分享',
-    order: 3,
-    questions: [
-      {
-        id: 'ad-3-q1',
-        type: 'choice',
-        text: '通过公民科学项目（如eBird）提交观鸟记录，有什么好处？',
-        image: null,
-        options: [
-          { id: 'A', text: '没有任何实际意义', isCorrect: false },
-          { id: 'B', text: '为鸟类保护和科学研究提供有价值的数据', isCorrect: true },
-          { id: 'C', text: '只能自己查看', isCorrect: false }
-        ],
-        explanation: '公民科学项目收集的观鸟数据有助于全球鸟类监测和保护研究'
-      },
-      {
-        id: 'ad-3-q2',
-        type: 'choice',
-        text: '分享观鸟照片到社交媒体时，最应该注意的是？',
-        image: null,
-        options: [
-          { id: 'A', text: '照片越清晰越好', isCorrect: false },
-          { id: 'B', text: '不标注稀有鸟类的精确位置，避免引来非法捕捉', isCorrect: true },
-          { id: 'C', text: '越多越好', isCorrect: false }
-        ],
-        explanation: '保护稀有鸟类，应避免公开其精确栖息地位置，防止不法分子'
-      },
-      {
-        id: 'ad-3-q3',
-        type: 'fill',
-        text: '填空：参与观鸟社群分享时，应互相尊重、___，共同进步',
-        correctAnswer: '交流',
-        alternatives: ['交流', '攀比', '争论', '炫耀']
-      }
-    ]
-  }
+  { id: 'prep-1', chapterId: 'prep', name: '观鸟装备', order: 1, questions: [] },
+  { id: 'prep-2', chapterId: 'prep', name: '户外与湿地安全', order: 2, questions: [] },
+  { id: 'prep-3', chapterId: 'prep', name: '文明观鸟与记录', order: 3, questions: [] },
+  { id: 'hab-wetland-1', chapterId: 'hab-wetland', name: '深圳湾·冬候鸟的餐桌', order: 1, anchorSpot: '深圳湾公园', questions: [] },
+  { id: 'hab-wetland-2', chapterId: 'hab-wetland', name: '深圳湾·辨认水鸟', order: 2, anchorSpot: '深圳湾公园', questions: [] },
+  { id: 'hab-mangrove-1', chapterId: 'hab-mangrove', name: '福田红树林·保护区的明星', order: 1, anchorSpot: '福田红树林生态公园', questions: [] },
+  { id: 'hab-mangrove-2', chapterId: 'hab-mangrove', name: '福田红树林·过客与留居', order: 2, anchorSpot: '福田红树林生态公园', questions: [] },
+  { id: 'hab-reservoir-1', chapterId: 'hab-reservoir', name: '西丽湖·水面游泳好手', order: 1, anchorSpot: '西丽湖', questions: [] },
+  { id: 'hab-reservoir-2', chapterId: 'hab-reservoir', name: '西丽湖·岸边守望者', order: 2, anchorSpot: '西丽湖', questions: [] },
+  { id: 'hab-forest-1', chapterId: 'hab-forest', name: '仙湖·林间枝头（上）', order: 1, anchorSpot: '仙湖植物园', questions: [] },
+  { id: 'hab-forest-2', chapterId: 'hab-forest', name: '仙湖·林间枝头（下）', order: 2, anchorSpot: '仙湖植物园', questions: [] },
+  { id: 'hab-park-1', chapterId: 'hab-park', name: '洪湖·荷塘边的邻居（上）', order: 1, anchorSpot: '洪湖公园', questions: [] },
+  { id: 'hab-park-2', chapterId: 'hab-park', name: '洪湖·荷塘边的邻居（下）', order: 2, anchorSpot: '洪湖公园', questions: [] }
 ];
 
+// 线性解锁链（LEVELS 定义顺序即链序）
+const LINEAR_CHAIN = LEVELS.map(l => l.id);
+
+// 兼容旧导出名（语义 = CHAPTERS / 章内关卡）
+const TOPICS = CHAPTERS;
+
 // ============================================================================
-// PROGRESS MANAGEMENT
+// PROGRESS v2 + v1→v2 映射迁移
 // ============================================================================
 
 const DEFAULT_PROGRESS = {
-  unlockedLevels: ['eq-1'],
+  version: 2,
+  unlockedLevels: ['prep-1'],
   completedLevels: [],
   scores: {},
-  badges: []
+  badges: [],
+  archived: {}
 };
 
+// 旧主题前缀 → 行前关卡（bh 与 ad 并集映射到 prep-3）
+function mapOldLevelId(oldId) {
+  if (/^eq/.test(oldId)) return 'prep-1';
+  if (/^sf/.test(oldId)) return 'prep-2';
+  if (/^(bh|ad)/.test(oldId)) return 'prep-3';
+  return null;
+}
+
 /**
- * Get all topics with their current status
- * @returns {Array} Topics with status
+ * v1→v2 进度迁移（纯函数，不触碰存储与积分）。
+ * - completedLevels：旧 id 按前缀映射去重，v2 只含新 id（称号刻度不被旧 id 顶爆）
+ * - unlockedLevels：按线性链重建（首个未完成关及其全部前驱）
+ * - v1 分数/徽章/完成列表原样移入 archived（附 migratedAt），不删
+ * - 行前三关全完成时补发 prep-master 徽章条目，但不发积分（历史等价积分已发放）
+ * - 幂等：v2 输入原样返回
+ * @param {object} stored 存储读出的进度（v1 或 v2）
+ * @returns {object} v2 进度
  */
+function migrateProgress(stored) {
+  if (!stored || typeof stored !== 'object' || stored.version === 2) {
+    return stored && stored.version === 2 ? stored : { ...DEFAULT_PROGRESS, archived: {} };
+  }
+
+  const completedSet = new Set();
+  (stored.completedLevels || []).forEach((oldId) => {
+    const mapped = mapOldLevelId(oldId);
+    if (mapped) completedSet.add(mapped);
+  });
+  const completedLevels = LINEAR_CHAIN.filter(id => completedSet.has(id));
+
+  const firstUncompleted = LINEAR_CHAIN.find(id => !completedSet.has(id));
+  const unlockedLevels = firstUncompleted
+    ? LINEAR_CHAIN.slice(0, LINEAR_CHAIN.indexOf(firstUncompleted) + 1)
+    : [...LINEAR_CHAIN];
+
+  const badges = [];
+  const prepComplete = ['prep-1', 'prep-2', 'prep-3'].every(id => completedSet.has(id));
+  if (prepComplete) badges.push('prep-master'); // 补条目不发积分（历史等价积分已在旧键发放）
+
+  return {
+    version: 2,
+    unlockedLevels,
+    completedLevels,
+    scores: {},
+    badges,
+    archived: {
+      completedLevels: stored.completedLevels || [],
+      scores: stored.scores || {},
+      badges: stored.badges || [],
+      migratedAt: new Date().toISOString()
+    }
+  };
+}
+
+// ============================================================================
+// TOPICS / LEVELS 查询（签名与旧版一致）
+// ============================================================================
+
 function getTopics() {
   const progress = getProgress();
-  return TOPICS.map(topic => {
-    const topicLevels = LEVELS.filter(l => l.topicId === topic.id);
-    const completedCount = topicLevels.filter(l =>
+  return CHAPTERS.map(chapter => {
+    const chapterLevels = LEVELS.filter(l => l.chapterId === chapter.id);
+    const completedCount = chapterLevels.filter(l =>
       progress.completedLevels.includes(l.id)
     ).length;
 
-    // Determine status
     let status = 'locked';
-    if (completedCount === topicLevels.length) {
+    if (completedCount === chapterLevels.length) {
       status = 'completed';
-    } else if (completedCount > 0 || progress.unlockedLevels.includes(topicLevels[0]?.id)) {
+    } else if (completedCount > 0 || progress.unlockedLevels.includes(chapterLevels[0]?.id)) {
       status = 'unlocked';
     }
 
     return {
-      ...topic,
-      totalLevels: topicLevels.length,
+      ...chapter,
+      totalLevels: chapterLevels.length,
       completedLevels: completedCount,
       status: status
     };
   });
 }
 
-/**
- * Get single topic by ID
- * @param {string} topicId - Topic ID
- * @returns {Object|null} Topic object or null
- */
 function getTopicById(topicId) {
-  return TOPICS.find(t => t.id === topicId) || null;
+  return CHAPTERS.find(t => t.id === topicId) || null;
 }
 
-/**
- * Get all levels for a topic
- * @param {string} topicId - Topic ID
- * @returns {Array} Level array
- */
 function getLevelsByTopicId(topicId) {
   const progress = getProgress();
   return LEVELS
-    .filter(l => l.topicId === topicId)
+    .filter(l => l.chapterId === topicId)
     .map(level => ({
       ...level,
       isUnlocked: progress.unlockedLevels.includes(level.id),
@@ -565,11 +234,6 @@ function getLevelsByTopicId(topicId) {
     .sort((a, b) => a.order - b.order);
 }
 
-/**
- * Get single level by ID
- * @param {string} levelId - Level ID
- * @returns {Object|null} Level object or null
- */
 function getLevelById(levelId) {
   const progress = getProgress();
   const level = LEVELS.find(l => l.id === levelId);
@@ -583,42 +247,27 @@ function getLevelById(levelId) {
   };
 }
 
-/**
- * Get questions for a level
- * @param {string} levelId - Level ID
- * @returns {Array} Question array
- */
 function getQuestionsByLevelId(levelId) {
   const level = LEVELS.find(l => l.id === levelId);
   return level ? level.questions : [];
 }
 
-/**
- * Get next level in the same topic
- * @param {string} topicId - Topic ID
- * @param {number} currentOrder - Current level order
- * @returns {Object|null} Next level or null
- */
 function getNextLevel(topicId, currentOrder) {
-  const topicLevels = LEVELS
-    .filter(l => l.topicId === topicId)
+  const chapterLevels = LEVELS
+    .filter(l => l.chapterId === topicId)
     .sort((a, b) => a.order - b.order);
 
-  const nextLevel = topicLevels.find(l => l.order === currentOrder + 1);
+  const nextLevel = chapterLevels.find(l => l.order === currentOrder + 1);
   return nextLevel || null;
 }
 
-/**
- * Calculate score for a level based on answers
- * @param {string} levelId - Level ID
- * @param {Array} answers - User's answers array (indexed by question order)
- * @returns {number} Score (0-100)
- */
+// ============================================================================
+// 计分与完成（机制照旧，id 空间换新）
+// ============================================================================
+
 function calculateScore(levelId, answers) {
   const level = LEVELS.find(l => l.id === levelId);
   if (!level) return 0;
-
-  console.log('calculateScore:', { levelId, answers, questionsCount: level.questions.length });
 
   let correctCount = 0;
   const totalQuestions = level.questions.length;
@@ -626,27 +275,20 @@ function calculateScore(levelId, answers) {
   for (let i = 0; i < totalQuestions; i++) {
     const question = level.questions[i];
     const userAnswer = answers[i];
-    console.log('Question', i, ':', question.type, userAnswer);
-
     if (userAnswer === undefined || userAnswer === null) continue;
 
     let isCorrect = false;
 
     switch (question.type) {
-      case 'choice':
-        // For choice, userAnswer is the selected option ID (A, B, C)
+      case 'choice': {
         const correctOption = question.options.find(o => o.isCorrect);
-        console.log('Correct option:', correctOption);
         isCorrect = correctOption && correctOption.id === userAnswer;
         break;
-
+      }
       case 'sort':
-        // For sort, userAnswer is array of option texts in user's order
         isCorrect = JSON.stringify(userAnswer) === JSON.stringify(question.correctOrder);
         break;
-
       case 'fill':
-        // For fill, userAnswer is the filled text
         isCorrect = userAnswer.toString().trim() === question.correctAnswer.toString().trim();
         break;
     }
@@ -657,62 +299,49 @@ function calculateScore(levelId, answers) {
     }
   }
 
-  console.log('correctCount:', correctCount, 'total:', totalQuestions);
   return correctCount;
 }
 
-/**
- * Complete a level and update progress
- * @param {string} levelId - Level ID
- * @param {number} score - Achieved score
- * @returns {Object} Update result with next level info
- */
 function completeLevel(levelId, score) {
   const progress = getProgress();
 
-  // Ensure arrays exist
   if (!progress.completedLevels) progress.completedLevels = [];
   if (!progress.unlockedLevels) progress.unlockedLevels = [];
   if (!progress.scores) progress.scores = {};
 
-  // Add to completed levels if not already
   if (!progress.completedLevels.includes(levelId)) {
     progress.completedLevels.push(levelId);
     pointsSystem.addPoints(`level:${levelId}`, 20);
   }
 
-  // Save score (keep best score)
   const currentBest = progress.scores[levelId] || 0;
   if (score > currentBest) {
     progress.scores[levelId] = score;
   }
 
-  // Unlock next level
   const level = LEVELS.find(l => l.id === levelId);
   let nextLevelId = null;
 
   if (level) {
-    const nextLevel = getNextLevel(level.topicId, level.order);
+    const nextLevel = getNextLevel(level.chapterId, level.order);
     if (nextLevel && !progress.unlockedLevels.includes(nextLevel.id)) {
       progress.unlockedLevels.push(nextLevel.id);
       nextLevelId = nextLevel.id;
     }
 
-    // Also unlock first level of next topic if this is the last level
     if (!nextLevel) {
-      const currentTopic = TOPICS.find(t => t.id === level.topicId);
-      if (currentTopic) {
-        const nextTopic = TOPICS.find(t => t.order === currentTopic.order + 1);
-        if (nextTopic && !progress.unlockedLevels.includes(nextTopic.levels[0])) {
-          progress.unlockedLevels.push(nextTopic.levels[0]);
-          nextLevelId = nextTopic.levels[0];
+      const currentChapter = CHAPTERS.find(t => t.id === level.chapterId);
+      if (currentChapter) {
+        const nextChapter = CHAPTERS.find(t => t.order === currentChapter.order + 1);
+        if (nextChapter && !progress.unlockedLevels.includes(nextChapter.levels[0])) {
+          progress.unlockedLevels.push(nextChapter.levels[0]);
+          nextLevelId = nextChapter.levels[0];
         }
 
-        // Check if all levels of current topic are completed to grant badge
-        const topicLevels = LEVELS.filter(l => l.topicId === level.topicId);
-        const allTopicCompleted = topicLevels.every(l => progress.completedLevels.includes(l.id));
-        if (allTopicCompleted) {
-          const badgeKey = `${level.topicId}-master`;
+        const chapterLevels = LEVELS.filter(l => l.chapterId === level.chapterId);
+        const allChapterCompleted = chapterLevels.every(l => progress.completedLevels.includes(l.id));
+        if (allChapterCompleted) {
+          const badgeKey = `${level.chapterId}-master`;
           if (!progress.badges) progress.badges = [];
           if (!progress.badges.includes(badgeKey)) {
             progress.badges.push(badgeKey);
@@ -736,23 +365,21 @@ function completeLevel(levelId, score) {
   };
 }
 
-/**
- * Get user progress
- * @returns {Object} Progress object
- */
+// ============================================================================
+// 进度读写（读时惰性迁移）
+// ============================================================================
+
 function getProgress() {
   try {
     const stored = wx.getStorageSync(STORAGE_KEY);
     if (stored) {
-      const scores = stored.scores || {};
-      const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+      const progress = stored.version === 2 ? stored : migrateProgress(stored);
+      if (progress !== stored) saveProgress(progress); // 迁移结果写回
+      const scores = progress.scores || {};
       return {
         ...DEFAULT_PROGRESS,
-        ...stored,
-        completedLevels: stored.completedLevels || [],
-        unlockedLevels: stored.unlockedLevels || [],
-        scores: scores,
-        totalScore: totalScore
+        ...progress,
+        totalScore: Object.values(scores).reduce((a, b) => a + b, 0)
       };
     }
   } catch (e) {
@@ -761,10 +388,6 @@ function getProgress() {
   return { ...DEFAULT_PROGRESS, totalScore: 0 };
 }
 
-/**
- * Save user progress
- * @param {Object} progress - Progress object to save
- */
 function saveProgress(progress) {
   try {
     wx.setStorageSync(STORAGE_KEY, progress);
@@ -775,14 +398,14 @@ function saveProgress(progress) {
 
 /**
  * 按已完成关卡数计算观鸟称号（纯函数，不读存储，供多个页面共用）
- * 阈值：>=12 大师 / >=8 专家 / >=4 学者 / 否则学徒
+ * 阈值：>=13 大师 / >=9 专家 / >=5 学者 / 否则学徒（总关卡 13）
  * @param {number} completedCount - 已完成关卡数
  * @returns {{title: string, level: number, icon: string}} 称号信息
  */
 function getRankTitle(completedCount) {
-  if (completedCount >= 12) return { title: '观鸟大师', level: 4, icon: '👑' };
-  if (completedCount >= 8) return { title: '观鸟专家', level: 3, icon: '🎖️' };
-  if (completedCount >= 4) return { title: '观鸟学者', level: 2, icon: '📚' };
+  if (completedCount >= 13) return { title: '观鸟大师', level: 4, icon: '👑' };
+  if (completedCount >= 9) return { title: '观鸟专家', level: 3, icon: '🎖️' };
+  if (completedCount >= 5) return { title: '观鸟学者', level: 2, icon: '📚' };
   return { title: '观鸟学徒', level: 1, icon: '🎓' };
 }
 
@@ -793,6 +416,9 @@ function getRankTitle(completedCount) {
 module.exports = {
   TOPICS,
   LEVELS,
+  CHAPTERS,
+  BIRD_IMAGE_MAP,
+  migrateProgress,
   getTopics,
   getTopicById,
   getLevelsByTopicId,
