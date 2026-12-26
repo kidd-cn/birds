@@ -21,9 +21,11 @@ Component({
     onConfirm() {
       const { inputValue, question } = this.data;
       if (!inputValue.trim()) return;
-      const isCorrect = question.alternatives
-        ? question.alternatives.includes(inputValue.trim())
-        : inputValue.trim().toLowerCase() === question.correctAnswer.toLowerCase();
+      // 判分口径与 school-data.calculateScore 完全一致：
+      // [correctAnswer, ...alternatives] 逐项 trim 后做精确匹配
+      const accepted = [question.correctAnswer, ...(question.alternatives || [])]
+        .map(s => String(s).trim());
+      const isCorrect = accepted.includes(inputValue.trim());
       this.setData({
         answered: true,
         isCorrect

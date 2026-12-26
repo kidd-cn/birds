@@ -133,6 +133,21 @@ it('topic-detail：进章轮换锚定点并展示本次研学地点（题池化 
     .toContain(topicPage.data.anchorSpot);
 });
 
+it('topic-detail：onLoad+onShow 只轮换一次，返回章页（再 onShow）不换锚，多次进章走遍点池（终审 Critical 1）', () => {
+  const pool = ['深圳湾公园', '华侨城国家湿地公园', '福田红树林生态公园', '内伶仃福田国家级自然保护区'];
+  const seen = [];
+  for (let i = 0; i < 4; i++) {
+    const p = createPageInstance(capturePage('miniprogram/pages/birding-school/topic-detail/topic-detail'));
+    p.onLoad({ topicId: 'hab-wetland' });
+    p.onShow(); // 微信进入页面必触发 onShow
+    expect(p.data.anchorSpot).toBe(pool[i]);
+    p.onShow(); // 从关卡返回再触发 onShow：不换锚
+    expect(p.data.anchorSpot).toBe(pool[i]);
+    seen.push(p.data.anchorSpot);
+  }
+  expect(new Set(seen).size).toBe(4);
+});
+
 it('topic-detail：章徽章文案使用章 badge.name', () => {
   topicPage.onLoad({ topicId: 'hab-wetland' });
   expect(topicPage.data.topic.badge.name).toBe('湿地海岸使者');
@@ -154,4 +169,40 @@ it('progress-map：容器高度容纳 6 章节点，连接线 5 条（终审 Cri
 it('topic-detail：章图标用章自身 icon（终审 Important 4）', () => {
   topicPage.onLoad({ topicId: 'hab-wetland' });
   expect(topicPage.data.topic.icon).toBe('🌊');
+});
+
+it('level-card 不再展示 12 题池总量，改为每次 3 题（终审 Important 8）', () => {
+  const wxml = fs.readFileSync(path.resolve(REPO, 'miniprogram/components/level-card/level-card.wxml'), 'utf8');
+  expect(wxml).not.toContain('level.questions.length');
+  expect(wxml).toContain('每次 3 题');
+});
+
+it('关卡页抽样 3 题并按抽中题计分（Review Focus 1 端到端，终审 Important 5）', () => {
+  levelPage.onLoad({ levelId: 'hab-wetland-1' });
+  expect(levelPage.data.questions).toHaveLength(3);
+  const drawnIds = levelPage.data.questions.map(q => q.id);
+  answerThrough(levelPage);
+  expect(levelPage.data.completed).toBe(true);
+  expect(levelPage.data.correctCount).toBe(3);
+  const keys = Object.keys(wx.getStorageSync('points-system').earnedKeys);
+  drawnIds.forEach(id => expect(keys).toContain('question:' + id));
+});
+
+it('非默认锚定点：关卡锚、抽样变体与 goToSpot 均用当前锚（终审 Important 5 / Review Focus 4）', () => {
+  wx.setStorageSync('birding-school-progress', {
+    version: 2,
+    unlockedLevels: ['prep-1', 'prep-2', 'prep-3', 'hab-wetland-1', 'hab-wetland-2'],
+    completedLevels: ['prep-1', 'prep-2', 'prep-3'],
+    scores: {}, badges: [], archived: {},
+    lastSpot: { 'hab-wetland': '华侨城国家湿地公园' }
+  });
+  levelPage.onLoad({ levelId: 'hab-wetland-1' });
+  expect(levelPage.data.level.anchorSpot).toBe('华侨城国家湿地公园');
+  const variant = levelPage.data.questions.find(q => q.id.includes('-spot-'));
+  expect(variant).toBeTruthy();
+  expect(variant.id.startsWith('hab-wetland-spot-oct-')).toBe(true);
+  answerThrough(levelPage);
+  expect(levelPage.data.anchorSpot).toBe('华侨城国家湿地公园');
+  levelPage.goToSpot();
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: expect.stringContaining(encodeURIComponent('华侨城国家湿地公园')) });
 });

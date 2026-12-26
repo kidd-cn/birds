@@ -259,8 +259,23 @@ describe('题池抽样 + 计分纯函数（题池化 Task 1）', () => {
   it('包装层：按 levelId 抽样并把最近题 id 写入 school-recent-questions', () => {
     schoolData.sampleLevelQuestions('prep-1', 3, stubRng);
     const recent = wx.getStorageSync('school-recent-questions');
-    expect(recent['prep-1']).toHaveLength(3);
-    schoolData.sampleLevelQuestions('prep-1', 3, stubRng); // 二次调用不抛错（池 3 → 回退）
+    expect(recent['prep-1'].pool).toHaveLength(3);
+    schoolData.sampleLevelQuestions('prep-1', 3, stubRng); // 二次调用不抛错
+  });
+
+  it('连续两次抽样互不重复（含点位变体，终审 Important 3）', () => {
+    wx.setStorageSync('birding-school-progress', {
+      version: 2, unlockedLevels: schoolData.LEVELS.map(l => l.id), completedLevels: [], scores: {}, badges: [],
+      lastSpot: { 'hab-wetland': '深圳湾公园' }
+    });
+    const first = schoolData.sampleLevelQuestions('hab-wetland-1', 3, stubRng);
+    const second = schoolData.sampleLevelQuestions('hab-wetland-1', 3, stubRng);
+    expect(first).toHaveLength(3);
+    expect(second).toHaveLength(3);
+    const ids1 = new Set(first.map(q => q.id));
+    second.forEach(q => expect(ids1.has(q.id)).toBe(false));
+    // 连续 3 次变体不重复（2 个变体交替）
+    expect(first.filter(q => q.id.startsWith('hab-wetland-spot-')).length).toBe(1);
   });
 
   it('计分纯函数：只按传入题计分；填空 alternatives 计对（口径统一）', () => {
@@ -273,11 +288,11 @@ describe('题池抽样 + 计分纯函数（题池化 Task 1）', () => {
     expect(schoolData.calculateScore([choice], [undefined])).toBe(0);
   });
 
-  it('数据收紧：hab-wetland-2-q3 不再接受 10；hab-reservoir-2-q3 仅接受 翠鸟', () => {
-    const wet = schoolData.getQuestionsByLevelId('hab-wetland-2').find(q => q.type === 'fill');
-    expect(wet.alternatives).not.toContain('10');
-    const res = schoolData.getQuestionsByLevelId('hab-reservoir-2').find(q => q.type === 'fill');
-    expect(res.alternatives).not.toContain('雀');
+  it('数据收紧：hab-reservoir-2-q3 仅接受 翠鸟；hab-wetland-2-q3 已因点位事实归位重写（终审 Important 2）', () => {
+    const res = schoolData.getQuestionsByLevelId('hab-reservoir-2').find(q => q.id === 'hab-reservoir-2-q3');
+    expect(res.alternatives).toEqual(['翠鸟']);
+    const wet = schoolData.getQuestionsByLevelId('hab-wetland-2').find(q => q.id === 'hab-wetland-2-q3');
+    expect(wet.correctAnswer).toBe('朝鲜'); // 重写为非点位事实，不再有宽松 alternatives
   });
 });
 
@@ -346,9 +361,36 @@ describe('锚定点轮换 + 变体区（题池化 Task 2）', () => {
     delete schoolData.SPOT_QUESTIONS['hab-wetland'];
   });
 
-  it('prep 关抽样不含变体（无点池）', () => {
-    const drawn = schoolData.sampleLevelQuestions('prep-1');
-    drawn.forEach(q => expect(q.source).not.toBe('spot-tip'));
+  it('prep 关抽样只来自 prep 池且不含变体（非空断言，终审 Important 5）', () => {
+    const poolIds = new Set(schoolData.getQuestionsByLevelId('prep-1').map(q => q.id));
+    const drawn = schoolData.sampleLevelQuestions('prep-1', 3, () => 0);
+    expect(drawn).toHaveLength(3);
+    drawn.forEach(q => expect(poolIds.has(q.id)).toBe(true));
+  });
+
+  it('schema 守卫：鸟题 bird ∈ SIBIAO_BIRDS 且栖息地或点特色种匹配所在章（终审 Important 5）', () => {
+    const { SIBIAO_BIRDS } = require('../../miniprogram/utils/shenzhenBirds');
+    const { SHENZHEN_BIRDING_SPOTS } = require('../../miniprogram/utils/birdingSpots');
+    const byName = Object.fromEntries(SIBIAO_BIRDS.map(b => [b.name, b]));
+    const CH_HAB = {
+      'hab-wetland': '湿地海岸', 'hab-mangrove': '红树林', 'hab-reservoir': '水库湖泊',
+      'hab-forest': '山地林区', 'hab-park': '城市公园绿地'
+    };
+    Object.entries(CH_HAB).forEach(([ch, hab]) => {
+      const chapter = schoolData.getTopicById(ch);
+      const spotSpecial = new Set();
+      chapter.spotPool.forEach(sn => {
+        const s = SHENZHEN_BIRDING_SPOTS.find(x => x.name === sn);
+        (s && s.special_species || []).forEach(b => spotSpecial.add(b));
+      });
+      schoolData.getLevelsByTopicId(ch).forEach(level => {
+        schoolData.getQuestionsByLevelId(level.id).forEach(q => {
+          if (q.bird === null) return; // 点位/综合题
+          expect(byName[q.bird]).toBeTruthy();
+          expect((byName[q.bird].habitats || []).includes(hab) || spotSpecial.has(q.bird)).toBe(true);
+        });
+      });
+    });
   });
 
   it('生境关 anchorSpot 动态 = 当前锚（getLevelById/getLevelsByTopicId）', () => {
@@ -494,5 +536,52 @@ describe('内容批 3：城市公园（题池化 Task 5）', () => {
         allStems.add(q.text);
       }));
     });
+  });
+});
+
+
+describe('终审修复守卫：选项均衡 + UI 文案（Important 7/8）', () => {
+  it('生境选择题正解位置分布均衡（不再固定 A）', () => {
+    const all = [];
+    ['hab-wetland', 'hab-mangrove', 'hab-reservoir', 'hab-forest', 'hab-park'].forEach(ch => {
+      schoolData.getLevelsByTopicId(ch).forEach(l => schoolData.getQuestionsByLevelId(l.id).forEach(q => { if (q.type === 'choice') all.push(q); }));
+    });
+    Object.values(schoolData.SPOT_QUESTIONS).forEach(spots => Object.values(spots).forEach(qs => qs.forEach(q => { if (q.type === 'choice') all.push(q); })));
+    expect(all.length).toBeGreaterThan(100);
+    const pos = {};
+    all.forEach(q => { const idx = q.options.findIndex(o => o.isCorrect); pos[idx] = (pos[idx] || 0) + 1; });
+    const maxShare = Math.max(...Object.values(pos)) / all.length;
+    expect(maxShare).toBeLessThan(0.6);
+  });
+
+  it('章节描述与关卡名不写死默认观鸟点（锚点轮换下文案保持中性）', () => {
+    const spots = ['深圳湾', '福田红树林', '西丽湖', '仙湖', '洪湖'];
+    schoolData.TOPICS.forEach(topic => {
+      expect(topic.description).not.toContain('锚定');
+      spots.forEach(s => expect(topic.description).not.toContain(s));
+    });
+    schoolData.LEVELS.forEach(level => spots.forEach(s => expect(level.name).not.toContain(s)));
+  });
+});
+
+
+describe('点位分层守卫（终审 Important 2）', () => {
+  it('多点章通用池不引用具体观鸟点（点位事实只经变体入场）', () => {
+    const { SHENZHEN_BIRDING_SPOTS } = require('../../miniprogram/utils/birdingSpots');
+    const spotNames = SHENZHEN_BIRDING_SPOTS.map(s => s.name);
+    ['hab-wetland', 'hab-mangrove', 'hab-reservoir', 'hab-park'].forEach(ch => {
+      schoolData.getLevelsByTopicId(ch).forEach(level => {
+        schoolData.getQuestionsByLevelId(level.id).forEach(q => {
+          const hay = q.text + ' ' + (q.explanation || '');
+          spotNames.forEach(n => expect(hay.includes(n)).toBe(false));
+        });
+      });
+    });
+  });
+
+  it('每个点位变体只引用该点事实（福田红树林 fn-2 不再出现内伶仃）', () => {
+    const fn2 = schoolData.SPOT_QUESTIONS['hab-mangrove']['福田红树林生态公园'].find(q => q.id === 'hab-mangrove-spot-fn-2');
+    expect(fn2.text).not.toContain('内伶仃');
+    expect(fn2.text + fn2.explanation).toContain('福田红树林');
   });
 });

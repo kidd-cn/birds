@@ -2,7 +2,7 @@
   <view class="level-number">{{level.order}}</view>
   <view class="level-info">
     <text class="level-name">{{level.name}}</text>
-    <text class="level-count">{{level.questions.length}} 题</text>
+    <text class="level-count">每次 3 题</text>
   </view>
   <view class="level-status-icon">
     <text wx:if="{{!level.unlocked}}">🔒</text>

@@ -9,6 +9,9 @@ Page({
 
   onLoad(options) {
     const { topicId } = options;
+    // 进章只轮换一次锚定点（onShow 每次触发都跑 loadTopic，不能在那里轮换——
+    // 否则进入页面 onLoad+onShow 会连跳两个点，从关卡返回也会换锚）
+    schoolData.resolveAnchor(topicId);
     this.loadTopic(topicId);
   },
 
@@ -36,8 +39,8 @@ Page({
       title: topic.name
     });
 
-    // 进章即轮换锚定点（持久化到 progress.lastSpot），章内两关共享本次研学地点
-    const anchorSpot = schoolData.resolveAnchor(topicId) || '';
+    // 只读当前锚（本次进章已在 onLoad 解析并持久化，章内两关共享）
+    const anchorSpot = schoolData.currentAnchor(topicId) || '';
     this.setData({ topic, levels, anchorSpot });
   },
 
