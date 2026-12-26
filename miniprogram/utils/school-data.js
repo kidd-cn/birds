@@ -194,16 +194,389 @@ const LEVELS = [
       }
     ]
   },
-  { id: 'hab-wetland-1', chapterId: 'hab-wetland', name: '深圳湾·冬候鸟的餐桌', order: 1, anchorSpot: '深圳湾公园', questions: [] },
-  { id: 'hab-wetland-2', chapterId: 'hab-wetland', name: '深圳湾·辨认水鸟', order: 2, anchorSpot: '深圳湾公园', questions: [] },
-  { id: 'hab-mangrove-1', chapterId: 'hab-mangrove', name: '福田红树林·保护区的明星', order: 1, anchorSpot: '福田红树林生态公园', questions: [] },
-  { id: 'hab-mangrove-2', chapterId: 'hab-mangrove', name: '福田红树林·过客与留居', order: 2, anchorSpot: '福田红树林生态公园', questions: [] },
-  { id: 'hab-reservoir-1', chapterId: 'hab-reservoir', name: '西丽湖·水面游泳好手', order: 1, anchorSpot: '西丽湖', questions: [] },
-  { id: 'hab-reservoir-2', chapterId: 'hab-reservoir', name: '西丽湖·岸边守望者', order: 2, anchorSpot: '西丽湖', questions: [] },
-  { id: 'hab-forest-1', chapterId: 'hab-forest', name: '仙湖·林间枝头（上）', order: 1, anchorSpot: '仙湖植物园', questions: [] },
-  { id: 'hab-forest-2', chapterId: 'hab-forest', name: '仙湖·林间枝头（下）', order: 2, anchorSpot: '仙湖植物园', questions: [] },
-  { id: 'hab-park-1', chapterId: 'hab-park', name: '洪湖·荷塘边的邻居（上）', order: 1, anchorSpot: '洪湖公园', questions: [] },
-  { id: 'hab-park-2', chapterId: 'hab-park', name: '洪湖·荷塘边的邻居（下）', order: 2, anchorSpot: '洪湖公园', questions: [] }
+  {
+    id: 'hab-wetland-1', chapterId: 'hab-wetland', name: '深圳湾·冬候鸟的餐桌', order: 1, anchorSpot: '深圳湾公园',
+    questions: [
+      {
+        id: 'hab-wetland-1-q1', type: 'choice', bird: '黑脸琵鹭', source: 'image-feature',
+        text: '图中水鸟的喙长直扁平、先端膨大呈琵琶状，眼部周围连成一片黑色裸区——它是谁？',
+        image: BIRD_IMAGE_MAP['黑脸琵鹭'],
+        options: [
+          { id: 'A', text: '黑脸琵鹭', isCorrect: true },
+          { id: 'B', text: '大白鹭', isCorrect: false },
+          { id: 'C', text: '苍鹭', isCorrect: false },
+          { id: 'D', text: '反嘴鹬', isCorrect: false }
+        ],
+        explanation: '黑脸琵鹭是全球濒危物种、深圳湾的明星冬候鸟。它喙呈琵琶状、面部黑色裸区连成一体，也因此得名"黑脸"。'
+      },
+      {
+        id: 'hab-wetland-1-q2', type: 'choice', bird: '反嘴鹬', source: 'spot-special',
+        text: '反嘴鹬在浅水中怎样觅食？', image: null,
+        options: [
+          { id: 'A', text: '用上翘的长嘴在浅水中左右扫动滤食', isCorrect: true },
+          { id: 'B', text: '潜入水下追逐鱼群', isCorrect: false },
+          { id: 'C', text: '从高空直扎入水中', isCorrect: false },
+          { id: 'D', text: '头朝下倒立在水中滤食', isCorrect: false }
+        ],
+        explanation: '反嘴鹬的嘴细长而上翘，觅食时像小扫把一样在浅水中左右扫动，滤食小型甲壳类和水生昆虫。'
+      },
+      {
+        id: 'hab-wetland-1-q3', type: 'choice', bird: '红嘴鸥', source: 'spot-special',
+        text: '深圳湾上成群盘旋、体形像鸽子的小水鸟，观鸟人俗称它"水鸽子"——它是谁？', image: null,
+        options: [
+          { id: 'A', text: '红嘴鸥', isCorrect: true },
+          { id: 'B', text: '针尾鸭', isCorrect: false },
+          { id: 'C', text: '黑脸琵鹭', isCorrect: false },
+          { id: 'D', text: '苍鹭', isCorrect: false }
+        ],
+        explanation: '红嘴鸥体形和毛色都与鸽子相似，嘴和脚皆呈红色，是深圳湾冬季最热闹的客人。'
+      }
+    ]
+  },
+  {
+    id: 'hab-wetland-2', chapterId: 'hab-wetland', name: '深圳湾·辨认水鸟', order: 2, anchorSpot: '深圳湾公园',
+    questions: [
+      {
+        id: 'hab-wetland-2-q1', type: 'choice', bird: '针尾鸭', source: 'image-feature',
+        text: '图中鸭科水鸟的尾羽长而尖、形似针状，它的名字由此而来——它是谁？',
+        image: BIRD_IMAGE_MAP['针尾鸭'],
+        options: [
+          { id: 'A', text: '针尾鸭', isCorrect: true },
+          { id: 'B', text: '绿翅鸭', isCorrect: false },
+          { id: 'C', text: '琵嘴鸭', isCorrect: false },
+          { id: 'D', text: '赤颈鸭', isCorrect: false }
+        ],
+        explanation: '针尾鸭因尾羽长而尖、形似针状而得名，冬季在深圳湾等水域越冬。'
+      },
+      {
+        id: 'hab-wetland-2-q2', type: 'choice', bird: '针尾鸭', source: 'spot-special',
+        text: '针尾鸭主要以什么为食？', image: null,
+        options: [
+          { id: 'A', text: '水生植物', isCorrect: true },
+          { id: 'B', text: '小型鱼类', isCorrect: false },
+          { id: 'C', text: '花蜜和昆虫', isCorrect: false },
+          { id: 'D', text: '小型鼠类和鸟蛋', isCorrect: false }
+        ],
+        explanation: '针尾鸭主要以水生植物为食，繁殖期也会取食其他水生动物。'
+      },
+      {
+        id: 'hab-wetland-2-q3', type: 'fill', bird: '黑脸琵鹭', source: 'spot-special',
+        text: '填空：深圳湾观鸟最佳季节是每年___月至次年3月，低潮位时水鸟集中在滩涂觅食',
+        correctAnswer: '11',
+        alternatives: ['10', '11', '12', '1'],
+        explanation: '深圳湾每年11月至次年3月最佳，低潮位（潮汐1.2米以下）时滩涂视野开阔、水鸟集中。',
+        image: null
+      }
+    ]
+  },
+  {
+    id: 'hab-mangrove-1', chapterId: 'hab-mangrove', name: '福田红树林·保护区的明星', order: 1, anchorSpot: '福田红树林生态公园',
+    questions: [
+      {
+        id: 'hab-mangrove-1-q1', type: 'choice', bird: '黄胸鹀', source: 'spot-special',
+        text: '在福田红树林生态公园能观察到的黄胸鹀（俗称禾花雀），是国家几级保护动物？', image: null,
+        options: [
+          { id: 'A', text: '一级', isCorrect: true },
+          { id: 'B', text: '二级', isCorrect: false },
+          { id: 'C', text: '三级', isCorrect: false },
+          { id: 'D', text: '无官方保护级别', isCorrect: false }
+        ],
+        explanation: '黄胸鹀是国家一级保护动物、极危物种，因过度捕捉数量锐减，迁徙季节经停深圳。'
+      },
+      {
+        id: 'hab-mangrove-1-q2', type: 'choice', bird: '白肩雕', source: 'image-feature',
+        text: '图中大型猛禽肩部带白色羽斑，在森林高大树木上营巢——它是谁？',
+        image: BIRD_IMAGE_MAP['白肩雕'],
+        options: [
+          { id: 'A', text: '白肩雕', isCorrect: true },
+          { id: 'B', text: '黑鸢', isCorrect: false },
+          { id: 'C', text: '蛇雕', isCorrect: false },
+          { id: 'D', text: '赤腹鹰', isCorrect: false }
+        ],
+        explanation: '白肩雕因肩部白色羽斑得名，是国家一级保护动物，冬季在深圳偶有记录。'
+      },
+      {
+        id: 'hab-mangrove-1-q3', type: 'choice', bird: '黑翅长脚鹬', source: 'spot-special',
+        text: '黑翅长脚鹬两脚特长、喙黑色细长笔直，它的别名是？', image: null,
+        options: [
+          { id: 'A', text: '红腿娘子', isCorrect: true },
+          { id: 'B', text: '水鸽子', isCorrect: false },
+          { id: 'C', text: '老等', isCorrect: false },
+          { id: 'D', text: '雪客', isCorrect: false }
+        ],
+        explanation: '黑翅长脚鹬别名"红腿娘子"、"高跷鸻"——红色的长腿像踩高跷一样在浅水中行走。'
+      }
+    ]
+  },
+  {
+    id: 'hab-mangrove-2', chapterId: 'hab-mangrove', name: '福田红树林·过客与留居', order: 2, anchorSpot: '福田红树林生态公园',
+    questions: [
+      {
+        id: 'hab-mangrove-2-q1', type: 'choice', bird: '弯嘴滨鹬', source: 'image-feature',
+        text: '图中鹬类的喙细长、明显向下弯曲，它是谁？',
+        image: BIRD_IMAGE_MAP['弯嘴滨鹬'],
+        options: [
+          { id: 'A', text: '弯嘴滨鹬', isCorrect: true },
+          { id: 'B', text: '反嘴鹬', isCorrect: false },
+          { id: 'C', text: '黑翅长脚鹬', isCorrect: false },
+          { id: 'D', text: '青脚鹬', isCorrect: false }
+        ],
+        explanation: '弯嘴滨鹬是小型涉禽，喙细长且明显向下弯曲，在深圳多为迁徙过境的旅鸟。'
+      },
+      {
+        id: 'hab-mangrove-2-q2', type: 'choice', bird: '白肩雕', source: 'spot-special',
+        text: '白肩雕通常在哪里营巢？', image: null,
+        options: [
+          { id: 'A', text: '森林中高大树木上', isCorrect: true },
+          { id: 'B', text: '芦苇丛深处', isCorrect: false },
+          { id: 'C', text: '悬崖岩壁缝隙', isCorrect: false },
+          { id: 'D', text: '房屋屋檐下', isCorrect: false }
+        ],
+        explanation: '白肩雕繁殖期营巢于森林中高大树木上，窝卵数2-3枚，雌雄亲鸟轮流孵化。'
+      },
+      {
+        id: 'hab-mangrove-2-q3', type: 'choice', bird: '黄胸鹀', source: 'spot-special',
+        text: '黄胸鹀非繁殖期（迁徙和冬季）的集群有什么特点？', image: null,
+        options: [
+          { id: 'A', text: '集成数百至数千只大群', isCorrect: true },
+          { id: 'B', text: '严格单独活动', isCorrect: false },
+          { id: 'C', text: '只以雌雄成对活动', isCorrect: false },
+          { id: 'D', text: '固定三只一组', isCorrect: false }
+        ],
+        explanation: '黄胸鹀非繁殖期集成数百至数千只大群，最多可达7000只，迁徙季覆盖华南。'
+      }
+    ]
+  },
+  {
+    id: 'hab-reservoir-1', chapterId: 'hab-reservoir', name: '西丽湖·水面游泳好手', order: 1, anchorSpot: '西丽湖',
+    questions: [
+      {
+        id: 'hab-reservoir-1-q1', type: 'choice', bird: '小䴙䴘', source: 'image-feature',
+        text: '图中水鸟体形圆胖、尾短不显，善于潜水，俗称"水葫芦"——它是谁？',
+        image: BIRD_IMAGE_MAP['小䴙䴘'],
+        options: [
+          { id: 'A', text: '小䴙䴘', isCorrect: true },
+          { id: 'B', text: '凤头䴙䴘', isCorrect: false },
+          { id: 'C', text: '白胸苦恶鸟', isCorrect: false },
+          { id: 'D', text: '普通翠鸟', isCorrect: false }
+        ],
+        explanation: '小䴙䴘是水库湖泊常见的小型游禽，受惊时会瞬间潜水消失，俗称"水葫芦"。'
+      },
+      {
+        id: 'hab-reservoir-1-q2', type: 'choice', bird: '夜鹭', source: 'spot-special',
+        text: '夜鹭的得名源于什么？', image: null,
+        options: [
+          { id: 'A', text: '多在晨昏和夜间活动', isCorrect: true },
+          { id: 'B', text: '羽毛颜色像夜空', isCorrect: false },
+          { id: 'C', text: '来自一首古诗词', isCorrect: false },
+          { id: 'D', text: '鸣声像夜莺', isCorrect: false }
+        ],
+        explanation: '夜鹭白天隐蔽休息，晨昏和夜间才出来觅食，"夜"字正是它作息的写照。'
+      },
+      {
+        id: 'hab-reservoir-1-q3', type: 'choice', bird: '白胸翡翠', source: 'spot-special',
+        text: '白胸翡翠还有什么别名？', image: null,
+        options: [
+          { id: 'A', text: '白喉翠鸟', isCorrect: true },
+          { id: 'B', text: '水葫芦', isCorrect: false },
+          { id: 'C', text: '红腿娘子', isCorrect: false },
+          { id: 'D', text: '长尾山鹊', isCorrect: false }
+        ],
+        explanation: '白胸翡翠别名"白喉翠鸟"，胸部纯白，是深圳水域色彩最艳的翡翠之一。'
+      }
+    ]
+  },
+  {
+    id: 'hab-reservoir-2', chapterId: 'hab-reservoir', name: '西丽湖·岸边守望者', order: 2, anchorSpot: '西丽湖',
+    questions: [
+      {
+        id: 'hab-reservoir-2-q1', type: 'choice', bird: '夜鹭', source: 'spot-special',
+        text: '夜鹭一窝通常产几枚卵？', image: null,
+        options: [
+          { id: 'A', text: '3-8枚', isCorrect: true },
+          { id: 'B', text: '1枚', isCorrect: false },
+          { id: 'C', text: '9-10枚', isCorrect: false },
+          { id: 'D', text: '12枚以上', isCorrect: false }
+        ],
+        explanation: '夜鹭窝卵数3-8枚，常在近水的树上集群营巢，形成"鹭巢林"。'
+      },
+      {
+        id: 'hab-reservoir-2-q2', type: 'choice', bird: '夜鹭', source: 'spot-special',
+        text: '在西丽湖观鸟，正确的做法是？', image: null,
+        options: [
+          { id: 'A', text: '仅在开放碧道观鸟，不进入水源保护区', isCorrect: true },
+          { id: 'B', text: '进入水源保护区近距离观察', isCorrect: false },
+          { id: 'C', text: '划船到湖心看鸟巢', isCorrect: false },
+          { id: 'D', text: '夜间带强光灯探湖', isCorrect: false }
+        ],
+        explanation: '西丽湖是水源保护区：观鸟请在开放碧道进行，不进入保护区和管理设施。'
+      },
+      {
+        id: 'hab-reservoir-2-q3', type: 'fill', bird: '白胸翡翠', source: 'spot-special',
+        text: '填空：白胸翡翠的别名是"白喉___"',
+        correctAnswer: '翠鸟',
+        alternatives: ['翠鸟', '雀', '鹊', '鸥'],
+        explanation: '白胸翡翠别名"白喉翠鸟"，颏喉和胸部的纯白色是它的标志。',
+        image: null
+      }
+    ]
+  },
+  {
+    id: 'hab-forest-1', chapterId: 'hab-forest', name: '仙湖·林间枝头（上）', order: 1, anchorSpot: '仙湖植物园',
+    questions: [
+      {
+        id: 'hab-forest-1-q1', type: 'choice', bird: '叉尾太阳鸟', source: 'image-feature',
+        text: '图中雄鸟喉胸绛红、中央尾羽针状延长如燕尾，它是谁？',
+        image: BIRD_IMAGE_MAP['叉尾太阳鸟'],
+        options: [
+          { id: 'A', text: '叉尾太阳鸟', isCorrect: true },
+          { id: 'B', text: '暗绿绣眼鸟', isCorrect: false },
+          { id: 'C', text: '赤红山椒鸟', isCorrect: false },
+          { id: 'D', text: '红耳鹎', isCorrect: false }
+        ],
+        explanation: '叉尾太阳鸟是深圳最小的鸟之一，雄鸟喉胸绛红，中央尾羽延长似燕尾，故别名"燕尾太阳鸟"。'
+      },
+      {
+        id: 'hab-forest-1-q2', type: 'choice', bird: '叉尾太阳鸟', source: 'spot-special',
+        text: '叉尾太阳鸟主要以什么为食？', image: null,
+        options: [
+          { id: 'A', text: '花蜜和其他植物分泌物', isCorrect: true },
+          { id: 'B', text: '小型鱼类', isCorrect: false },
+          { id: 'C', text: '谷物种子', isCorrect: false },
+          { id: 'D', text: '鼠类和鸟蛋', isCorrect: false }
+        ],
+        explanation: '叉尾太阳鸟主食花蜜，常悬停在花前取食，被称为"东方蜂鸟"，兼食昆虫。'
+      },
+      {
+        id: 'hab-forest-1-q3', type: 'choice', bird: '赤红山椒鸟', source: 'spot-special',
+        text: '哪种林鸟雄鸟腰羽赤红、常成小群在树冠活动，俗名"红十字鸟"？', image: null,
+        options: [
+          { id: 'A', text: '赤红山椒鸟', isCorrect: true },
+          { id: 'B', text: '红耳鹎', isCorrect: false },
+          { id: 'C', text: '朱背啄花鸟', isCorrect: false },
+          { id: 'D', text: '红嘴蓝鹊', isCorrect: false }
+        ],
+        explanation: '赤红山椒鸟雄鸟腰和尾上覆羽赤红色，成群飞行时像树冠间撒落的红色"山椒"。'
+      }
+    ]
+  },
+  {
+    id: 'hab-forest-2', chapterId: 'hab-forest', name: '仙湖·林间枝头（下）', order: 2, anchorSpot: '仙湖植物园',
+    questions: [
+      {
+        id: 'hab-forest-2-q1', type: 'choice', bird: '红嘴蓝鹊', source: 'spot-special',
+        text: '红嘴蓝鹊还有什么别名？', image: null,
+        options: [
+          { id: 'A', text: '长尾山鹊', isCorrect: true },
+          { id: 'B', text: '水骆驼', isCorrect: false },
+          { id: 'C', text: '老等', isCorrect: false },
+          { id: 'D', text: '黑面鹭', isCorrect: false }
+        ],
+        explanation: '红嘴蓝鹊别名"长尾山鹊"，尾羽极长，飞行姿态飘逸，鸦科中难得的艳色。'
+      },
+      {
+        id: 'hab-forest-2-q2', type: 'choice', bird: '朱背啄花鸟', source: 'image-feature',
+        text: '图中雄鸟体型小巧，顶冠、背及腰呈猩红色——它是谁？',
+        image: BIRD_IMAGE_MAP['朱背啄花鸟'],
+        options: [
+          { id: 'A', text: '朱背啄花鸟', isCorrect: true },
+          { id: 'B', text: '赤红山椒鸟', isCorrect: false },
+          { id: 'C', text: '叉尾太阳鸟', isCorrect: false },
+          { id: 'D', text: '红耳鹎', isCorrect: false }
+        ],
+        explanation: '朱背啄花鸟体长仅9厘米左右，雄鸟背腰猩红色，常光顾寄生植物丰富的林园。'
+      },
+      {
+        id: 'hab-forest-2-q3', type: 'choice', bird: '叉尾太阳鸟', source: 'spot-special',
+        text: '仙湖植物园的观鸟贴士建议什么时间观察林鸟？', image: null,
+        options: [
+          { id: 'A', text: '清晨，鸟鸣最活跃', isCorrect: true },
+          { id: 'B', text: '正午烈日下', isCorrect: false },
+          { id: 'C', text: '深夜', isCorrect: false },
+          { id: 'D', text: '下雨天', isCorrect: false }
+        ],
+        explanation: '仙湖贴士：观察林鸟建议清晨前往，鸟鸣最活跃；山林蚊虫多，记得带驱蚊用品。'
+      }
+    ]
+  },
+  {
+    id: 'hab-park-1', chapterId: 'hab-park', name: '洪湖·荷塘边的邻居（上）', order: 1, anchorSpot: '洪湖公园',
+    questions: [
+      {
+        id: 'hab-park-1-q1', type: 'choice', bird: '普通翠鸟', source: 'image-feature',
+        text: '图中鸟背体蓝绿色，常停在水边枝头伺机捕鱼，它是谁？',
+        image: BIRD_IMAGE_MAP['普通翠鸟'],
+        options: [
+          { id: 'A', text: '普通翠鸟', isCorrect: true },
+          { id: 'B', text: '白胸翡翠', isCorrect: false },
+          { id: 'C', text: '蓝翡翠', isCorrect: false },
+          { id: 'D', text: '暗绿绣眼鸟', isCorrect: false }
+        ],
+        explanation: '普通翠鸟是洪湖荷塘的常客，捕鱼时如箭入水，身影一闪就是一道蓝光。'
+      },
+      {
+        id: 'hab-park-1-q2', type: 'choice', bird: '普通翠鸟', source: 'spot-special',
+        text: '普通翠鸟主要以什么为食？', image: null,
+        options: [
+          { id: 'A', text: '小鱼', isCorrect: true },
+          { id: 'B', text: '水草种子', isCorrect: false },
+          { id: 'C', text: '花蜜', isCorrect: false },
+          { id: 'D', text: '鼠类和鸟蛋', isCorrect: false }
+        ],
+        explanation: '普通翠鸟是捕鱼高手，主要以小鱼为食，常守定水边枝头，伺机箭式入水。'
+      },
+      {
+        id: 'hab-park-1-q3', type: 'choice', bird: '暗绿绣眼鸟', source: 'habitat',
+        text: '城市公园绿地里常见的小巧群鸟，眼周有白色眼圈像绣了一圈——它的别名是？', image: null,
+        options: [
+          { id: 'A', text: '绣眼', isCorrect: true },
+          { id: 'B', text: '水葫芦', isCorrect: false },
+          { id: 'C', text: '高髻冠', isCorrect: false },
+          { id: 'D', text: '燕尾太阳鸟', isCorrect: false }
+        ],
+        explanation: '暗绿绣眼鸟别名"绣眼"，白色的眼圈像刺绣一圈，城市公园绿地里成小群活动。'
+      }
+    ]
+  },
+  {
+    id: 'hab-park-2', chapterId: 'hab-park', name: '洪湖·荷塘边的邻居（下）', order: 2, anchorSpot: '洪湖公园',
+    questions: [
+      {
+        id: 'hab-park-2-q1', type: 'choice', bird: '红耳鹎', source: 'image-feature',
+        text: '图中鸟头顶有高耸的黑色冠羽、耳后具红色斑块，它是谁？',
+        image: BIRD_IMAGE_MAP['红耳鹎'],
+        options: [
+          { id: 'A', text: '红耳鹎', isCorrect: true },
+          { id: 'B', text: '白头鹎', isCorrect: false },
+          { id: 'C', text: '暗绿绣眼鸟', isCorrect: false },
+          { id: 'D', text: '珠颈斑鸠', isCorrect: false }
+        ],
+        explanation: '红耳鹎别名"高髻冠"——黑色冠羽像发髻，耳后红斑是其"红耳"名称的由来。'
+      },
+      {
+        id: 'hab-park-2-q2', type: 'choice', bird: '红耳鹎', source: 'habitat',
+        text: '红耳鹎在深圳属于哪种居留型？', image: null,
+        options: [
+          { id: 'A', text: '留鸟', isCorrect: true },
+          { id: 'B', text: '冬候鸟', isCorrect: false },
+          { id: 'C', text: '夏候鸟', isCorrect: false },
+          { id: 'D', text: '旅鸟', isCorrect: false }
+        ],
+        explanation: '红耳鹎是华南城市绿地的常见留鸟，一年四季都能在公园里见到。'
+      },
+      {
+        id: 'hab-park-2-q3', type: 'choice', bird: '普通翠鸟', source: 'spot-special',
+        text: '在洪湖公园观鸟，贴士推荐怎么做？', image: null,
+        options: [
+          { id: 'A', text: '沿湖步道定点静观，水鸟多在荷叶边缘出没', isCorrect: true },
+          { id: 'B', text: '投喂食物引鸟靠近', isCorrect: false },
+          { id: 'C', text: '下水接近水鸟拍摄', isCorrect: false },
+          { id: 'D', text: '夜间用手电照鸟', isCorrect: false }
+        ],
+        explanation: '洪湖贴士：沿湖步道定点静观，夏荷冬鸟各有看点；不投喂，保持湖面清洁。'
+      }
+    ]
+  }
 ];
 
 // 线性解锁链（LEVELS 定义顺序即链序）

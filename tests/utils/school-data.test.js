@@ -118,6 +118,89 @@ describe('称号刻度', () => {
   });
 });
 
+describe('生境研学内容（Task 3，roster 18 种）', () => {
+  const HAB_IDS = ['hab-wetland', 'hab-mangrove', 'hab-reservoir', 'hab-forest', 'hab-park'];
+  const EXPECTED_ROSTER = [
+    '黑脸琵鹭', '反嘴鹬', '红嘴鸥', '针尾鸭',
+    '黄胸鹀', '白肩雕', '黑翅长脚鹬', '弯嘴滨鹬',
+    '夜鹭', '白胸翡翠', '小䴙䴘',
+    '赤红山椒鸟', '叉尾太阳鸟', '红嘴蓝鹊', '朱背啄花鸟',
+    '普通翠鸟', '暗绿绣眼鸟', '红耳鹎'
+  ];
+
+  it('hab 五章各 2 关、每关 3 题，共 30 题', () => {
+    let total = 0;
+    HAB_IDS.forEach(chapterId => {
+      const levels = schoolData.getLevelsByTopicId(chapterId);
+      expect(levels).toHaveLength(2);
+      levels.forEach(level => {
+        const qs = schoolData.getQuestionsByLevelId(level.id);
+        expect(qs).toHaveLength(3);
+        total += qs.length;
+      });
+    });
+    expect(total).toBe(30);
+  });
+
+  it('roster 18 种跨章不重复，每题 bird ∈ roster', () => {
+    const birds = [];
+    HAB_IDS.forEach(chapterId => {
+      schoolData.getLevelsByTopicId(chapterId).forEach(level => {
+        schoolData.getQuestionsByLevelId(level.id).forEach(q => birds.push(q.bird));
+      });
+    });
+    expect([...new Set(birds)].sort()).toEqual([...EXPECTED_ROSTER].sort());
+  });
+
+  it('每题 source ∈ {spot-special, habitat, image-feature}（Review Focus 4）', () => {
+    HAB_IDS.forEach(chapterId => {
+      schoolData.getLevelsByTopicId(chapterId).forEach(level => {
+        schoolData.getQuestionsByLevelId(level.id).forEach(q => {
+          expect(['spot-special', 'habitat', 'image-feature']).toContain(q.source);
+          expect(q.bird).toBeTruthy();
+        });
+      });
+    });
+  });
+
+  it('看图题：每章 ≥1 道，image 与 BIRD_IMAGE_MAP[bird] 一致且非空', () => {
+    HAB_IDS.forEach(chapterId => {
+      const imageQs = [];
+      schoolData.getLevelsByTopicId(chapterId).forEach(level => {
+        schoolData.getQuestionsByLevelId(level.id).forEach(q => {
+          if (q.source === 'image-feature') {
+            imageQs.push(q);
+            expect(q.image).toBe(schoolData.BIRD_IMAGE_MAP[q.bird]);
+            expect(q.image).toMatch(/^https:\/\//);
+          }
+        });
+      });
+      expect(imageQs.length).toBeGreaterThanOrEqual(1);
+    });
+  });
+
+  it('居留型表述与 shenzhenBirds 结构化字段一致（机械断言）', () => {
+    const { SIBIAO_BIRDS } = require('../../miniprogram/utils/shenzhenBirds');
+    const residencyOf = Object.fromEntries(SIBIAO_BIRDS.map(b => [b.name, b.residency]));
+    const TERMS = ['留鸟', '冬候鸟', '夏候鸟', '旅鸟'];
+    HAB_IDS.forEach(chapterId => {
+      schoolData.getLevelsByTopicId(chapterId).forEach(level => {
+        schoolData.getQuestionsByLevelId(level.id).forEach(q => {
+          const residency = residencyOf[q.bird];
+          ['text', 'explanation'].forEach(field => {
+            const value = String(q[field] || '');
+            TERMS.forEach(term => {
+              if (value.includes(term)) {
+                expect(value.includes(residency)).toBe(true); // 题面提到居留型 → 必须与该鸟结构化居留型一致
+              }
+            });
+          });
+        });
+      });
+    });
+  });
+});
+
 describe('行前准备内容（Task 2，旧题精选）', () => {
   it('prep 三关各 3 题，question id 保留旧值，source=prep-legacy', () => {
     ['prep-1', 'prep-2', 'prep-3'].forEach(id => {
