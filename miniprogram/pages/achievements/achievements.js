@@ -9,8 +9,9 @@ Page({
     schoolCorrectTotal: 0,
     level: 1,
     completedLevels: 0,
-    totalTopics: 4,
-    totalBadges: 4
+    totalTopics: 6,
+    totalLevels: 13,
+    totalBadges: 10
   },
 
   onShow() {
@@ -34,14 +35,18 @@ Page({
       'advanced-master': { name: '进阶专家', icon: '✈️', desc: '基础课程·进阶篇（已归档）' }
     };
 
-    const badges = progress.badges.map(bid => badgeMap[bid] || { name: bid, icon: '🏅', desc: '' });
+    // 归档徽章（迁移老玩家的旧章徽章）+ 新章徽章合并上墙，老玩家徽章墙不缩水
+    const archivedBadges = (progress.archived && progress.archived.badges) || [];
+    const allBadgeKeys = [...archivedBadges, ...progress.badges];
+    const badges = allBadgeKeys.map(bid => badgeMap[bid] || { name: bid, icon: '🏅', desc: '' });
 
     // 称号计算（共用算法，见 school-data.getRankTitle）
     const rank = schoolData.getRankTitle(progress.completedLevels.length);
 
-    // 计算进度百分比
-    const totalLevels = 12; // 4 topics * 3 levels
-    const progressPercent = Math.round((progress.completedLevels.length / totalLevels) * 100);
+    // 进度分母按 v2 结构（13 关/6 章）派生
+    const totalLevels = schoolData.LEVELS.length;
+    const totalTopics = schoolData.TOPICS.length;
+    const progressPercent = Math.min(100, Math.round((progress.completedLevels.length / totalLevels) * 100));
 
     // 称号奖励：初始称号「观鸟学徒」不发分也不写 previous-title；
     // 仅升级到更高称号且与 previous-title 不同时发 50 分（老用户已领过的靠 dedup key 幂等）
@@ -57,6 +62,8 @@ Page({
       schoolCorrectTotal: progress.totalScore,
       level: rank.level,
       completedLevels: progress.completedLevels.length,
+      totalLevels,
+      totalTopics,
       totalBadges: Object.keys(badgeMap).length,
       progressPercent,
       currentPoints: pointsSystem.getCurrentPoints(),

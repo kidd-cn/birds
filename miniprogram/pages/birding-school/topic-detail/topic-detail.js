@@ -35,21 +35,9 @@ Page({
       title: topic.name
     });
 
-    this.setData({
-      topic: { ...topic, icon: this.getTopicEmoji(topic.id) },
-      levels
-    });
+    this.setData({ topic, levels });
   },
 
-  getTopicEmoji(topicId) {
-    const emojis = {
-      'equipment': '🔭',
-      'safety': '🛡️',
-      'behavior': '🍃',
-      'advanced': '✈️'
-    };
-    return emojis[topicId] || '📚';
-  },
 
   onLevelTap(e) {
     const { levelId } = e.detail;

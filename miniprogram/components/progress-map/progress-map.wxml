@@ -24,10 +24,12 @@
       <view class="line line-1"></view>
       <view class="line line-2"></view>
       <view class="line line-3"></view>
+      <view class="line line-4"></view>
+      <view class="line line-5"></view>
     </view>
   </view>
 
   <view class="progress-info">
-    <text class="total-progress">已完成 {{completedCount}} / {{totalCount}} 个主题</text>
+    <text class="total-progress">已完成 {{completedCount}} / {{totalCount}} 个章节</text>
   </view>
 </view>

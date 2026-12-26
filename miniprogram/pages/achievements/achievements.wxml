@@ -37,7 +37,7 @@
       <view class="stat-item">
         <view class="stat-ring">
           <text class="stat-value">{{completedLevels}}</text>
-          <text class="stat-max">/{{totalTopics * 3}}</text>
+          <text class="stat-max">/{{totalLevels}}</text>
         </view>
         <text class="stat-label">已完成关卡</text>
       </view>

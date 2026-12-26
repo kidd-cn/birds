@@ -115,13 +115,23 @@ it('口径分离：学堂答对数与积分分开展示', () => {
   expect(wxml).toContain('type="2d"');
 });
 
-it('badgeMap：新章徽章与归档旧徽章都渲染（终审口径）', () => {
+it('徽章墙：迁移老玩家的 4 枚归档徽章照常渲染 + 新章徽章（终审 Critical 1，迁移驱动）', () => {
+  // 真 v1 fixture：老玩家 12 关全完成、4 枚旧章徽章
   wx.setStorageSync('birding-school-progress', {
-    version: 2, unlockedLevels: [], completedLevels: [], scores: {},
-    badges: ['prep-master', 'equipment-master'], archived: {}
+    unlockedLevels: ['eq-1', 'eq-2', 'eq-3', 'sf-1', 'bh-1', 'bh-2', 'bh-3', 'ad-1', 'ad-2', 'ad-3'],
+    completedLevels: ['eq-1', 'eq-2', 'eq-3', 'sf-1', 'bh-1', 'bh-2', 'bh-3', 'ad-1', 'ad-2', 'ad-3'],
+    scores: {}, badges: ['equipment-master', 'safety-master', 'behavior-master', 'advanced-master']
   });
   page.onShow();
   const names = page.data.badges.map(b => b.name);
-  expect(names).toContain('行前准备达人');
-  expect(names).toContain('装备达人'); // 旧徽章归档渲染
+  ['装备达人', '安全卫士', '观鸟使者', '进阶专家', '行前准备达人'].forEach(n => expect(names).toContain(n));
+});
+
+it('进度分母与百分比按 13 关/6 章计，满进度恰好 100%（终审 Important 3）', () => {
+  const schoolData = loadModule('miniprogram/utils/school-data');
+  schoolData.LEVELS.forEach(l => schoolData.completeLevel(l.id, 3));
+  page.onShow();
+  expect(page.data.progressPercent).toBe(100);
+  expect(page.data.totalTopics).toBe(6);
+  expect(page.data.totalLevels).toBe(13);
 });

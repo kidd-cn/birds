@@ -98,3 +98,18 @@ it('topic-detail：章徽章文案使用章 badge.name', () => {
   expect(wxml).toContain('{{topic.badge.name}}');
   expect(wxml).not.toContain('达人" 徽章');
 });
+
+it('progress-map：容器高度容纳 6 章节点，连接线 5 条（终审 Critical 2）', () => {
+  const wxss = fs.readFileSync(path.resolve(REPO, 'miniprogram/components/progress-map/progress-map.wxss'), 'utf8');
+  const heightMatch = wxss.match(/\.progress-map\s*\{[^}]*height:\s*(\d+)rpx/);
+  expect(Number(heightMatch[1])).toBeGreaterThanOrEqual(1250); // 末章 top 1080 + 节点高度
+  const wxml = fs.readFileSync(path.resolve(REPO, 'miniprogram/components/progress-map/progress-map.wxml'), 'utf8');
+  [1, 2, 3, 4, 5].forEach(n => expect(wxml).toContain('line-' + n));
+  expect(wxss).toMatch(/\.line-4/);
+  expect(wxss).toMatch(/\.line-5/);
+});
+
+it('topic-detail：章图标用章自身 icon（终审 Important 4）', () => {
+  topicPage.onLoad({ topicId: 'hab-wetland' });
+  expect(topicPage.data.topic.icon).toBe('🌊');
+});
