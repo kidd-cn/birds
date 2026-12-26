@@ -91,8 +91,23 @@ it('prep 关完成：anchorSpot 为空，wxml 门控 spot 入口（Review Focus 
   expect(wxml).toContain('wx:if="{{jumpBird}}"');
 });
 
-it('章末关完成：继续下一关跨章直达下一章首关（真机 RC-1）', () => {
+it('章末关完成：继续下一关跨章直达下一章首关（真机 RC-1，全新完成）', () => {
   levelPage.onLoad({ levelId: 'prep-3' });
+  answerThrough(levelPage);
+  expect(levelPage.data.completed).toBe(true);
+  levelPage.goToNextLevel();
+  expect(wx.redirectTo).toHaveBeenCalledWith({ url: expect.stringContaining('levelId=hab-wetland-1') });
+});
+
+it('重玩已完成章末关：继续下一关仍按链位直达下一章首关（真机复现·迁移已完成态）', () => {
+  // 真机场景：迁移后行前 3 关 + hab-wetland-1 解锁均已成历史，用户重玩已完成章末关
+  wx.setStorageSync('birding-school-progress', {
+    version: 2,
+    unlockedLevels: ['prep-1', 'prep-2', 'prep-3', 'hab-wetland-1'],
+    completedLevels: ['prep-1', 'prep-2', 'prep-3'],
+    scores: {}, badges: ['prep-master'], archived: {}
+  });
+  levelPage.onLoad({ levelId: 'prep-3' }); // 重玩已完成关
   answerThrough(levelPage);
   expect(levelPage.data.completed).toBe(true);
   levelPage.goToNextLevel();

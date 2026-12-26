@@ -11,8 +11,7 @@ Page({
     correctCount: 0,
     showBadge: false,
     jumpBird: '',
-    anchorSpot: '',
-    nextLevelId: ''
+    anchorSpot: ''
   },
 
   onLoad(options) {
@@ -118,8 +117,6 @@ Page({
       accuracy: questions.length > 0 ? Math.round(correctCount / questions.length * 100) : 0,
       jumpBird: chapterBirds[0] || '',
       anchorSpot: this.data.level.anchorSpot || '',
-      // completeLevel 已算好跨章 nextLevelId（章末关 → 下一章首关），完成页直接可用
-      nextLevelId: progress.nextLevelId || ''
     });
   },
 
@@ -138,19 +135,19 @@ Page({
   },
 
   goToNextLevel() {
-    // 优先用 completeLevel 算好的跨章 nextLevelId（章末关直达下一章首关），
-    // 重玩已完成关时该值为空，回退章内查找
-    const { level, nextLevelId } = this.data;
-    const fallback = schoolData.getNextLevel(level.topicId, level.order);
-    const targetId = nextLevelId || (fallback && fallback.id);
+    // 按线性链位置取下一关：与解锁/完成状态无关——重玩已完成章末关同样跨章直达
+    // （completeLevel 的 nextLevelId 仅在新解锁时返回，重玩/迁移已完成态会拿不到）
+    const chain = schoolData.LEVELS;
+    const idx = chain.findIndex(l => l.id === this.data.levelId);
+    const next = idx >= 0 && idx + 1 < chain.length ? chain[idx + 1] : null;
 
-    if (targetId) {
+    if (next) {
       wx.redirectTo({
-        url: `/pages/birding-school/level-detail/level-detail?levelId=${targetId}`
+        url: `/pages/birding-school/level-detail/level-detail?levelId=${next.id}`
       });
     } else {
       wx.redirectTo({
-        url: `/pages/birding-school/topic-detail/topic-detail?topicId=${level.topicId}`
+        url: `/pages/birding-school/topic-detail/topic-detail?topicId=${this.data.level.topicId}`
       });
     }
   },
