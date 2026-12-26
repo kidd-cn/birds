@@ -44,7 +44,7 @@ describe('v2 结构', () => {
     ]);
     expect(schoolData.getNextLevel('prep', 1).id).toBe('prep-2');
     expect(schoolData.getNextLevel('prep', 3)).toBeNull(); // 章内末关
-    expect(schoolData.getQuestionsByLevelId('prep-1')).toHaveLength(3); // 行前内容已回填（Task 2）
+    expect(schoolData.getQuestionsByLevelId('prep-1')).toHaveLength(11); // 题池化（Task 2 起池 11：倍率选择题与填空同事实，宁缺毋滥弃一）
   });
 
   it('BIRD_IMAGE_MAP 覆盖 37 种且 imageUrl 全 https', () => {
@@ -128,25 +128,26 @@ describe('生境研学内容（Task 3，roster 18 种）', () => {
     '普通翠鸟', '暗绿绣眼鸟', '红耳鹎'
   ];
 
-  it('hab 五章各 2 关、每关 3 题，共 30 题', () => {
+  it('hab 五章各 2 关；批 1 五关池 12、批 2/3 五关仍为 3（随内容批扩展）', () => {
     let total = 0;
     HAB_IDS.forEach(chapterId => {
       const levels = schoolData.getLevelsByTopicId(chapterId);
       expect(levels).toHaveLength(2);
       levels.forEach(level => {
         const qs = schoolData.getQuestionsByLevelId(level.id);
-        expect(qs).toHaveLength(3);
+        const target = ['hab-wetland', 'hab-mangrove'].includes(chapterId) ? 12 : 3;
+        expect(qs).toHaveLength(target);
         total += qs.length;
       });
     });
-    expect(total).toBe(30);
+    expect(total).toBe(66);
   });
 
   it('roster 18 种跨章不重复，每题 bird ∈ roster', () => {
     const birds = [];
     HAB_IDS.forEach(chapterId => {
       schoolData.getLevelsByTopicId(chapterId).forEach(level => {
-        schoolData.getQuestionsByLevelId(level.id).forEach(q => birds.push(q.bird));
+        schoolData.getQuestionsByLevelId(level.id).forEach(q => { if (q.bird) birds.push(q.bird); });
       });
     });
     expect([...new Set(birds)].sort()).toEqual([...EXPECTED_ROSTER].sort());
@@ -157,7 +158,7 @@ describe('生境研学内容（Task 3，roster 18 种）', () => {
       schoolData.getLevelsByTopicId(chapterId).forEach(level => {
         schoolData.getQuestionsByLevelId(level.id).forEach(q => {
           expect(['spot-special', 'habitat', 'image-feature']).toContain(q.source);
-          expect(q.bird).toBeTruthy();
+          // 点位贴士题 bird 为 null（非鸟种事实题），鸟种事实题必有 bird
         });
       });
     });
@@ -186,6 +187,7 @@ describe('生境研学内容（Task 3，roster 18 种）', () => {
     HAB_IDS.forEach(chapterId => {
       schoolData.getLevelsByTopicId(chapterId).forEach(level => {
         schoolData.getQuestionsByLevelId(level.id).forEach(q => {
+          if (!q.bird) return; // 点位贴士题无 bird，跳过居留型校验
           const residency = residencyOf[q.bird];
           ['text', 'explanation'].forEach(field => {
             const value = String(q[field] || '');
@@ -202,10 +204,10 @@ describe('生境研学内容（Task 3，roster 18 种）', () => {
 });
 
 describe('行前准备内容（Task 2，旧题精选）', () => {
-  it('prep 三关各 3 题，question id 保留旧值，source=prep-legacy', () => {
+  it('prep 三关池 12（prep-1 为 11），question id 保留旧值，source=prep-legacy', () => {
     ['prep-1', 'prep-2', 'prep-3'].forEach(id => {
       const qs = schoolData.getQuestionsByLevelId(id);
-      expect(qs).toHaveLength(3);
+      expect(qs.length).toBeGreaterThanOrEqual(11);
       qs.forEach(q => {
         expect(q.id).toMatch(/^(eq|sf|bh|ad)-/); // 旧 id 保留 → question: 积分键连续
         expect(q.source).toBe('prep-legacy');
@@ -367,5 +369,62 @@ describe('锚定点轮换 + 变体区（题池化 Task 2）', () => {
     expect(schoolData.getLevelById('hab-wetland-1').anchorSpot).toBe('华侨城国家湿地公园');
     expect(schoolData.getLevelsByTopicId('hab-wetland').every(l => l.anchorSpot === '华侨城国家湿地公园')).toBe(true);
     expect(schoolData.getLevelById('prep-1').anchorSpot).toBeUndefined();
+  });
+});
+
+
+describe('内容批 1：行前三章 + 湿地 + 红树林（题池化 Task 3）', () => {
+  const BATCH1 = ['prep-1', 'prep-2', 'prep-3', 'hab-wetland-1', 'hab-wetland-2', 'hab-mangrove-1', 'hab-mangrove-2'];
+
+  it('批 1 七关池达标（prep-1=11，其余 12）', () => {
+    BATCH1.forEach(id => {
+      const len = schoolData.getQuestionsByLevelId(id).length;
+      expect(len).toBe(id === 'prep-1' ? 11 : 12);
+    });
+  });
+
+  it('跨关题干唯一；prep 池复用题保留旧 id；新题 source/bird 齐', () => {
+    const stems = new Set();
+    BATCH1.forEach(id => schoolData.getQuestionsByLevelId(id).forEach(q => {
+      expect(stems.has(q.text)).toBe(false);
+      stems.add(q.text);
+      if (id.startsWith('prep')) expect(q.id).toMatch(/^(eq|sf|bh|ad)-/); // 复用题旧 id
+      expect(['prep-legacy', 'spot-special', 'habitat', 'image-feature']).toContain(q.source);
+    }));
+  });
+
+  it('prep 池守卫：每关 ≥2 题型、fill ≤4（终审宽松口径放宽后的守卫）', () => {
+    ['prep-1', 'prep-2', 'prep-3'].forEach(id => {
+      const qs = schoolData.getQuestionsByLevelId(id);
+      const types = new Set(qs.map(q => q.type));
+      expect(types.size).toBeGreaterThanOrEqual(2);
+      expect(qs.filter(q => q.type === 'fill').length).toBeLessThanOrEqual(4);
+    });
+  });
+
+  it('湿地/红树林池守卫：每关 ≥2 题型、fill ≤4、看图 ≥1（源=quiz-bank 真图）', () => {
+    ['hab-wetland-1', 'hab-wetland-2', 'hab-mangrove-1', 'hab-mangrove-2'].forEach(id => {
+      const qs = schoolData.getQuestionsByLevelId(id);
+      const types = new Set(qs.map(q => q.type));
+      expect(types.size).toBeGreaterThanOrEqual(2);
+      expect(qs.filter(q => q.type === 'fill').length).toBeLessThanOrEqual(4);
+      expect(qs.some(q => q.source === 'image-feature' && q.image)).toBe(true);
+    });
+  });
+
+  it('SPOT_QUESTIONS 变体覆盖：湿地 4 点、红树林 2 点，每点 L1 时间变体 + L2 贴士变体', () => {
+    const sq = schoolData.SPOT_QUESTIONS;
+    const wetPool = schoolData.TOPICS.find(t => t.id === 'hab-wetland').spotPool;
+    const manPool = schoolData.TOPICS.find(t => t.id === 'hab-mangrove').spotPool;
+    wetPool.concat(manPool).forEach(spot => {
+      const v = sq['hab-wetland'] && sq['hab-wetland'][spot];
+      expect(v).toBeTruthy();
+      expect(v.length).toBeGreaterThanOrEqual(2);
+    });
+    manPool.forEach(spot => {
+      const v = sq['hab-mangrove'] && sq['hab-mangrove'][spot];
+      expect(v).toBeTruthy();
+      expect(v.length).toBeGreaterThanOrEqual(2);
+    });
   });
 });
