@@ -3,7 +3,8 @@ const schoolData = require('../../../utils/school-data');
 Page({
   data: {
     topic: {},
-    levels: []
+    levels: [],
+    anchorSpot: ''
   },
 
   onLoad(options) {
@@ -35,7 +36,9 @@ Page({
       title: topic.name
     });
 
-    this.setData({ topic, levels });
+    // 进章即轮换锚定点（持久化到 progress.lastSpot），章内两关共享本次研学地点
+    const anchorSpot = schoolData.resolveAnchor(topicId) || '';
+    this.setData({ topic, levels, anchorSpot });
   },
 
 

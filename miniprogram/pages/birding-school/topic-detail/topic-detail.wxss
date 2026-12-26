@@ -76,3 +76,9 @@
   font-size: 24rpx;
   color: var(--text-secondary);
 }
+.topic-anchor {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}

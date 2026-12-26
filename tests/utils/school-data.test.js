@@ -288,3 +288,84 @@ describe('题池抽样 + 计分纯函数（题池化 Task 1）', () => {
     expect(res.alternatives).not.toContain('雀');
   });
 });
+
+
+describe('锚定点轮换 + 变体区（题池化 Task 2）', () => {
+  const WET_POOL = ['深圳湾公园', '华侨城国家湿地公园', '福田红树林生态公园', '内伶仃福田国家级自然保护区'];
+
+  it('spotPool 决定表落地，prep 无点池', () => {
+    expect(schoolData.TOPICS.find(t => t.id === 'hab-wetland').spotPool).toEqual(WET_POOL);
+    expect(schoolData.TOPICS.find(t => t.id === 'hab-forest').spotPool).toEqual(['仙湖植物园']);
+    expect(schoolData.TOPICS.find(t => t.id === 'prep').spotPool).toBeUndefined();
+  });
+
+  it('轮换：seed lastSpot 后 resolve 选不同的点且 ∈ 池', () => {
+    wx.setStorageSync('birding-school-progress', {
+      version: 2, unlockedLevels: ['prep-1'], completedLevels: [], scores: {}, badges: [],
+      lastSpot: { 'hab-wetland': '深圳湾公园' }
+    });
+    const picked = schoolData.resolveAnchor('hab-wetland');
+    expect(picked).not.toBe('深圳湾公园');
+    expect(WET_POOL).toContain(picked);
+  });
+
+  it('连续 resolve 走完 4 点一圈前不重样', () => {
+    const seen = [];
+    for (let i = 0; i < 4; i++) {
+      const p = schoolData.resolveAnchor('hab-wetland');
+      expect(seen).not.toContain(p);
+      seen.push(p);
+      expect(WET_POOL).toContain(p);
+    }
+  });
+
+  it('单点池恒返回仙湖植物园（Review Focus 3）', () => {
+    for (let i = 0; i < 3; i++) expect(schoolData.resolveAnchor('hab-forest')).toBe('仙湖植物园');
+  });
+
+  it('resolve 后 lastSpot 持久化到 progress', () => {
+    const picked = schoolData.resolveAnchor('hab-wetland');
+    const stored = wx.getStorageSync('birding-school-progress');
+    expect(stored.lastSpot['hab-wetland']).toBe(picked);
+  });
+
+  it('currentAnchor 只读：无记录返回池首，不写 storage', () => {
+    const before = wx.getStorageSync('birding-school-progress');
+    expect(schoolData.currentAnchor('hab-wetland')).toBe('深圳湾公园');
+    expect(wx.getStorageSync('birding-school-progress')).toEqual(before);
+  });
+
+  it('变体入场：当前锚的变体进抽样、换锚后不进（Review Focus 4）', () => {
+    const variant = { id: 'hab-wetland-spot-szw-1', type: 'choice', bird: '黑脸琵鹭', source: 'spot-special', text: '深圳湾贴士题', image: null, options: [{ id: 'A', text: 'a', isCorrect: true }], explanation: 'x' };
+    schoolData.SPOT_QUESTIONS['hab-wetland'] = { '深圳湾公园': [variant] };
+    wx.setStorageSync('birding-school-progress', {
+      version: 2, unlockedLevels: schoolData.LEVELS.map(l => l.id), completedLevels: [], scores: {}, badges: [],
+      lastSpot: { 'hab-wetland': '深圳湾公园' }
+    });
+    const drawn = schoolData.sampleLevelQuestions('hab-wetland-1');
+    expect(drawn.some(q => q.id === 'hab-wetland-spot-szw-1')).toBe(true);
+    // 换锚到内伶仃：深圳湾变体不再入场（池只有 3 题也不该把它补回来）
+    wx.setStorageSync('birding-school-progress', {
+      version: 2, unlockedLevels: schoolData.LEVELS.map(l => l.id), completedLevels: [], scores: {}, badges: [],
+      lastSpot: { 'hab-wetland': '内伶仃福田国家级自然保护区' }
+    });
+    const drawn2 = schoolData.sampleLevelQuestions('hab-wetland-1');
+    expect(drawn2.some(q => q.id === 'hab-wetland-spot-szw-1')).toBe(false);
+    delete schoolData.SPOT_QUESTIONS['hab-wetland'];
+  });
+
+  it('prep 关抽样不含变体（无点池）', () => {
+    const drawn = schoolData.sampleLevelQuestions('prep-1');
+    drawn.forEach(q => expect(q.source).not.toBe('spot-tip'));
+  });
+
+  it('生境关 anchorSpot 动态 = 当前锚（getLevelById/getLevelsByTopicId）', () => {
+    wx.setStorageSync('birding-school-progress', {
+      version: 2, unlockedLevels: schoolData.LEVELS.map(l => l.id), completedLevels: [], scores: {}, badges: [],
+      lastSpot: { 'hab-wetland': '华侨城国家湿地公园' }
+    });
+    expect(schoolData.getLevelById('hab-wetland-1').anchorSpot).toBe('华侨城国家湿地公园');
+    expect(schoolData.getLevelsByTopicId('hab-wetland').every(l => l.anchorSpot === '华侨城国家湿地公园')).toBe(true);
+    expect(schoolData.getLevelById('prep-1').anchorSpot).toBeUndefined();
+  });
+});

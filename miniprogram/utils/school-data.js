@@ -47,6 +47,7 @@ const CHAPTERS = [
     order: 2,
     anchorSpot: '深圳湾公园',
     habitat: '湿地海岸',
+    spotPool: ['深圳湾公园', '华侨城国家湿地公园', '福田红树林生态公园', '内伶仃福田国家级自然保护区'],
     levels: ['hab-wetland-1', 'hab-wetland-2'],
     badge: { name: '湿地海岸使者', icon: '🌊' }
   },
@@ -58,6 +59,7 @@ const CHAPTERS = [
     order: 3,
     anchorSpot: '福田红树林生态公园',
     habitat: '红树林',
+    spotPool: ['福田红树林生态公园', '内伶仃福田国家级自然保护区'],
     levels: ['hab-mangrove-1', 'hab-mangrove-2'],
     badge: { name: '红树林卫士', icon: '🍃' }
   },
@@ -69,6 +71,7 @@ const CHAPTERS = [
     order: 4,
     anchorSpot: '西丽湖',
     habitat: '水库湖泊',
+    spotPool: ['西丽湖', '东湖公园', '铁岗水库', '九围湿地公园', '石岩湿地公园'],
     levels: ['hab-reservoir-1', 'hab-reservoir-2'],
     badge: { name: '水库湖泊观察员', icon: '💧' }
   },
@@ -80,6 +83,7 @@ const CHAPTERS = [
     order: 5,
     anchorSpot: '仙湖植物园',
     habitat: '山地林区',
+    spotPool: ['仙湖植物园'],
     levels: ['hab-forest-1', 'hab-forest-2'],
     badge: { name: '山林观鸟人', icon: '⛰️' }
   },
@@ -91,6 +95,7 @@ const CHAPTERS = [
     order: 6,
     anchorSpot: '洪湖公园',
     habitat: '城市公园绿地',
+    spotPool: ['洪湖公园', '东湖公园', '平峦山公园', '尖岗山公园'],
     levels: ['hab-park-1', 'hab-park-2'],
     badge: { name: '公园观鸟人', icon: '🏞️' }
   }
@@ -586,6 +591,45 @@ const LINEAR_CHAIN = LEVELS.map(l => l.id);
 const TOPICS = CHAPTERS;
 
 // ============================================================================
+// 锚定点轮换 + 观鸟点事实题变体区
+// ============================================================================
+
+// 观鸟点事实题变体：{ [chapterId]: { [spotName]: Question[] } }
+// 内容由题池批任务回填；抽样时仅当前锚定点的变体可入场
+const SPOT_QUESTIONS = {};
+
+/**
+ * 当前锚定点（只读，不写存储）：lastSpot 有记录且在池内则用之，否则池首。
+ * 无点池的章（prep）返回 null。
+ */
+function currentAnchor(chapterId) {
+  const chapter = CHAPTERS.find(c => c.id === chapterId);
+  if (!chapter || !Array.isArray(chapter.spotPool) || chapter.spotPool.length === 0) return null;
+  const last = (getProgress().lastSpot || {})[chapterId];
+  return chapter.spotPool.includes(last) ? last : chapter.spotPool[0];
+}
+
+/**
+ * 解析并轮换本章锚定点：按池序确定性轮转——本次 = 上次在池中的下一位，
+ * 走完一圈才回到起点（设计要求：一圈前不重样）。首访或上次已不在池内
+ * （点池调整）从池首开始。单点池恒返回该点（已知限制：其余点与研学鸟种
+ * 无库内交集）。持久化到 progress.lastSpot。
+ * @param {string} chapterId 章 id
+ * @returns {string|null} 本次锚定点名（无点池返回 null）
+ */
+function resolveAnchor(chapterId) {
+  const chapter = CHAPTERS.find(c => c.id === chapterId);
+  if (!chapter || !Array.isArray(chapter.spotPool) || chapter.spotPool.length === 0) return null;
+  const last = (getProgress().lastSpot || {})[chapterId];
+  const lastIdx = chapter.spotPool.indexOf(last);
+  const picked = chapter.spotPool[(lastIdx + 1) % chapter.spotPool.length];
+  const progress = getProgress();
+  progress.lastSpot = { ...(progress.lastSpot || {}), [chapterId]: picked };
+  saveProgress(progress);
+  return picked;
+}
+
+// ============================================================================
 // PROGRESS v2 + v1→v2 映射迁移
 // ============================================================================
 
@@ -688,12 +732,17 @@ function getLevelsByTopicId(topicId) {
   const progress = getProgress();
   return LEVELS
     .filter(l => l.topicId === topicId)
-    .map(level => ({
-      ...level,
-      isUnlocked: progress.unlockedLevels.includes(level.id),
-      isCompleted: progress.completedLevels.includes(level.id),
-      score: progress.scores[level.id] || null
-    }))
+    .map(level => {
+      const base = {
+        ...level,
+        isUnlocked: progress.unlockedLevels.includes(level.id),
+        isCompleted: progress.completedLevels.includes(level.id),
+        score: progress.scores[level.id] || null
+      };
+      const anchor = currentAnchor(level.topicId);
+      if (anchor) base.anchorSpot = anchor; // 生境章锚定点轮换：动态覆盖
+      return base;
+    })
     .sort((a, b) => a.order - b.order);
 }
 
@@ -702,12 +751,15 @@ function getLevelById(levelId) {
   const level = LEVELS.find(l => l.id === levelId);
   if (!level) return null;
 
-  return {
+  const result = {
     ...level,
     isUnlocked: progress.unlockedLevels.includes(levelId),
     isCompleted: progress.completedLevels.includes(levelId),
     score: progress.scores[levelId] || null
   };
+  const anchor = currentAnchor(level.topicId);
+  if (anchor) result.anchorSpot = anchor; // 生境章锚定点轮换：动态覆盖
+  return result;
 }
 
 function getQuestionsByLevelId(levelId) {
@@ -837,12 +889,24 @@ function sampleLevelQuestions(levelId, count = 3, rng = Math.random) {
   const pool = level ? level.questions : [];
   const recentMap = readRecentMap();
   const recentIds = Array.isArray(recentMap[levelId]) ? recentMap[levelId] : [];
-  const drawn = sampleQuestions(pool, count, rng, recentIds);
-  if (drawn.length > 0) {
-    recentMap[levelId] = drawn.map(q => q.id).slice(-3);
+
+  // 生境章：当前锚定点的观鸟点事实题变体入场 1 道，其余名额给鸟种题池
+  const chapter = CHAPTERS.find(c => c.id === (level && level.topicId));
+  const spot = chapter && currentAnchor(chapter.id);
+  const variants = spot && SPOT_QUESTIONS[chapter.id] && SPOT_QUESTIONS[chapter.id][spot]
+    ? SPOT_QUESTIONS[chapter.id][spot] : [];
+  const variant = variants.length
+    ? variants[Math.floor(rng() * variants.length)]
+    : null;
+  const poolCount = variant ? Math.max(1, count - 1) : count;
+
+  const drawn = sampleQuestions(pool, poolCount, rng, recentIds);
+  const result = variant ? [...drawn, variant] : drawn;
+  if (result.length > 0) {
+    recentMap[levelId] = result.map(q => q.id).slice(-3);
     writeRecentMap(recentMap);
   }
-  return drawn;
+  return result;
 }
 
 function completeLevel(levelId, score) {
@@ -974,5 +1038,8 @@ module.exports = {
   completeLevel,
   getProgress,
   saveProgress,
-  getRankTitle
+  getRankTitle,
+  SPOT_QUESTIONS,
+  resolveAnchor,
+  currentAnchor
 };

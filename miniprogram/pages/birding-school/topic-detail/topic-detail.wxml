@@ -4,6 +4,7 @@
     <view class="topic-info">
       <text class="topic-name">{{topic.name}}</text>
       <text class="topic-desc">{{topic.description}}</text>
+      <text class="topic-anchor" wx:if="{{anchorSpot}}">📍 本次研学地点：{{anchorSpot}}</text>
     </view>
   </view>
 

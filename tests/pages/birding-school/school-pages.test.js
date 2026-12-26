@@ -125,6 +125,14 @@ it('school-home 继续研学入口：有进度显示下一关名，全完成隐�
   expect(wxml).toContain('wx:if="{{resumeLevel}}"');
 });
 
+it('topic-detail：进章轮换锚定点并展示本次研学地点（题池化 Task 2）', () => {
+  const wxml = readWxml('topic-detail/topic-detail.wxml');
+  expect(wxml).toContain('本次研学地点');
+  topicPage.onLoad({ topicId: 'hab-wetland' });
+  expect(['深圳湾公园', '华侨城国家湿地公园', '福田红树林生态公园', '内伶仃福田国家级自然保护区'])
+    .toContain(topicPage.data.anchorSpot);
+});
+
 it('topic-detail：章徽章文案使用章 badge.name', () => {
   topicPage.onLoad({ topicId: 'hab-wetland' });
   expect(topicPage.data.topic.badge.name).toBe('湿地海岸使者');
