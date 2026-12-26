@@ -101,9 +101,99 @@ const CHAPTERS = [
 // ============================================================================
 
 const LEVELS = [
-  { id: 'prep-1', chapterId: 'prep', name: '观鸟装备', order: 1, questions: [] },
-  { id: 'prep-2', chapterId: 'prep', name: '户外与湿地安全', order: 2, questions: [] },
-  { id: 'prep-3', chapterId: 'prep', name: '文明观鸟与记录', order: 3, questions: [] },
+  {
+    id: 'prep-1', chapterId: 'prep', name: '观鸟装备', order: 1,
+    questions: [
+      {
+        id: 'eq-1-q1', type: 'choice', text: '观鸟时，双筒望远镜放大倍率多少合适？', image: null,
+        options: [
+          { id: 'A', text: '5-8倍', isCorrect: true },
+          { id: 'B', text: '20-30倍', isCorrect: false },
+          { id: 'C', text: '50倍以上', isCorrect: false }
+        ],
+        explanation: '5-8倍最适合观鸟手持使用，视野大且稳定',
+        source: 'prep-legacy'
+      },
+      {
+        id: 'eq-1-q2', type: 'sort', text: '将望远镜使用步骤按正确顺序排列',
+        options: ['调整眼罩', '调节焦距', '对准目标', '取下镜头盖'],
+        correctOrder: ['取下镜头盖', '调整眼罩', '对准目标', '调节焦距'],
+        source: 'prep-legacy'
+      },
+      {
+        id: 'eq-3-q2', type: 'choice', text: '观鸟时，以下哪种装备不是必需的？', image: null,
+        options: [
+          { id: 'A', text: '望远镜', isCorrect: false },
+          { id: 'B', text: '相机', isCorrect: true },
+          { id: 'C', text: '鸟类图鉴或App', isCorrect: false }
+        ],
+        explanation: '望远镜是观鸟的核心装备，而相机是可选的记录工具',
+        source: 'prep-legacy'
+      }
+    ]
+  },
+  {
+    id: 'prep-2', chapterId: 'prep', name: '户外与湿地安全', order: 2,
+    questions: [
+      {
+        id: 'sf-1-q1', type: 'choice', text: '观鸟时，以下哪种做法不利于安全？', image: null,
+        options: [
+          { id: 'A', text: '结伴而行', isCorrect: false },
+          { id: 'B', text: '单独进入偏远湿地', isCorrect: true },
+          { id: 'C', text: '告知家人行程', isCorrect: false }
+        ],
+        explanation: '单独进入偏远地区存在安全风险，应结伴而行并告知行程',
+        source: 'prep-legacy'
+      },
+      {
+        id: 'sf-2-q1', type: 'choice', text: '在湿地区域观鸟，以下哪种行为最危险？', image: null,
+        options: [
+          { id: 'A', text: '沿着栈道行走', isCorrect: false },
+          { id: 'B', text: '远离水域警戒线', isCorrect: false },
+          { id: 'C', text: '为了近距离观鸟越过警戒线', isCorrect: true }
+        ],
+        explanation: '湿地地形复杂，越过警戒线可能陷入危险，应遵守规定',
+        source: 'prep-legacy'
+      },
+      {
+        id: 'sf-2-q2', type: 'sort', text: '湿地观鸟安全装备准备排序',
+        options: ['穿着防滑鞋', '携带防水袋', '准备防晒用品', '告知行程'],
+        correctOrder: ['告知行程', '穿着防滑鞋', '携带防水袋', '准备防晒用品'],
+        source: 'prep-legacy'
+      }
+    ]
+  },
+  {
+    id: 'prep-3', chapterId: 'prep', name: '文明观鸟与记录', order: 3,
+    questions: [
+      {
+        id: 'bh-1-q1', type: 'choice', text: '观鸟时，以下哪种行为是正确的？', image: null,
+        options: [
+          { id: 'A', text: '大声喧哗吸引鸟类注意', isCorrect: false },
+          { id: 'B', text: '保持安静，不干扰鸟类正常活动', isCorrect: true },
+          { id: 'C', text: '投喂食物吸引鸟类靠近', isCorrect: false }
+        ],
+        explanation: '文明观鸟应保持安静，不干扰鸟类的自然行为和正常活动',
+        source: 'prep-legacy'
+      },
+      {
+        id: 'bh-1-q2', type: 'sort', text: '观鸟行为准则排序（从重要到次要）',
+        options: ['不投喂食物', '不追逐鸟类', '保持安静', '不破坏栖息地'],
+        correctOrder: ['不破坏栖息地', '不追逐鸟类', '不投喂食物', '保持安静'],
+        source: 'prep-legacy'
+      },
+      {
+        id: 'ad-1-q2', type: 'choice', text: '记录鸟类观察时，最重要的是记录什么？', image: null,
+        options: [
+          { id: 'A', text: '鸟类的颜色', isCorrect: false },
+          { id: 'B', text: '观察时间、地点和数量', isCorrect: true },
+          { id: 'C', text: '鸟类的体重', isCorrect: false }
+        ],
+        explanation: '时间、地点和数量是科学观鸟记录的核心数据',
+        source: 'prep-legacy'
+      }
+    ]
+  },
   { id: 'hab-wetland-1', chapterId: 'hab-wetland', name: '深圳湾·冬候鸟的餐桌', order: 1, anchorSpot: '深圳湾公园', questions: [] },
   { id: 'hab-wetland-2', chapterId: 'hab-wetland', name: '深圳湾·辨认水鸟', order: 2, anchorSpot: '深圳湾公园', questions: [] },
   { id: 'hab-mangrove-1', chapterId: 'hab-mangrove', name: '福田红树林·保护区的明星', order: 1, anchorSpot: '福田红树林生态公园', questions: [] },

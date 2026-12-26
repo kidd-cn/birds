@@ -118,6 +118,26 @@ describe('称号刻度', () => {
   });
 });
 
+describe('行前准备内容（Task 2，旧题精选）', () => {
+  it('prep 三关各 3 题，question id 保留旧值，source=prep-legacy', () => {
+    ['prep-1', 'prep-2', 'prep-3'].forEach(id => {
+      const qs = schoolData.getQuestionsByLevelId(id);
+      expect(qs).toHaveLength(3);
+      qs.forEach(q => {
+        expect(q.id).toMatch(/^(eq|sf|bh|ad)-/); // 旧 id 保留 → question: 积分键连续
+        expect(q.source).toBe('prep-legacy');
+      });
+    });
+  });
+
+  it('prep 题型覆盖：每关至少两种题型', () => {
+    ['prep-1', 'prep-2', 'prep-3'].forEach(id => {
+      const types = new Set(schoolData.getQuestionsByLevelId(id).map(q => q.type));
+      expect(types.size).toBeGreaterThanOrEqual(2);
+    });
+  });
+});
+
 describe('completeLevel 机制（新 id 端到端）', () => {
   it('首通发 level: 键 +20，章完成铸 badge: 键 +30 并跨章解锁', () => {
     wx.setStorageSync('birding-school-progress', schoolData.migrateProgress({
