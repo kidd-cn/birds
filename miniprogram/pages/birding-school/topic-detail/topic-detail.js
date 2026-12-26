@@ -8,10 +8,11 @@ Page({
   },
 
   onLoad(options) {
-    const { topicId } = options;
+    const { topicId, keepAnchor } = options;
     // 进章只轮换一次锚定点（onShow 每次触发都跑 loadTopic，不能在那里轮换——
-    // 否则进入页面 onLoad+onShow 会连跳两个点，从关卡返回也会换锚）
-    schoolData.resolveAnchor(topicId);
+    // 否则进入页面 onLoad+onShow 会连跳两个点，从关卡返回也会换锚）。
+    // keepAnchor=1：从关卡完成页「查看主题进度」redirectTo 返回本章，不换锚，保证章内两关共享
+    if (!keepAnchor) schoolData.resolveAnchor(topicId);
     this.loadTopic(topicId);
   },
 

@@ -206,3 +206,11 @@ it('非默认锚定点：关卡锚、抽样变体与 goToSpot 均用当前锚（
   levelPage.goToSpot();
   expect(wx.navigateTo).toHaveBeenCalledWith({ url: expect.stringContaining(encodeURIComponent('华侨城国家湿地公园')) });
 });
+
+it('从关卡返回章页（keepAnchor）不轮换锚（Critical 1 延续）', () => {
+  topicPage.onLoad({ topicId: 'hab-wetland' });
+  const first = topicPage.data.anchorSpot;
+  const p2 = createPageInstance(capturePage('miniprogram/pages/birding-school/topic-detail/topic-detail'));
+  p2.onLoad({ topicId: 'hab-wetland', keepAnchor: '1' });
+  expect(p2.data.anchorSpot).toBe(first);
+});

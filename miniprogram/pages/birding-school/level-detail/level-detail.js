@@ -155,8 +155,9 @@ Page({
   },
 
   goToTopic() {
+    // keepAnchor=1：从关卡回到本章不重新轮换锚定点（章内两关共享本次研学地点）
     wx.redirectTo({
-      url: `/pages/birding-school/topic-detail/topic-detail?topicId=${this.data.level.topicId}`
+      url: `/pages/birding-school/topic-detail/topic-detail?topicId=${this.data.level.topicId}&keepAnchor=1`
     });
   },
 
