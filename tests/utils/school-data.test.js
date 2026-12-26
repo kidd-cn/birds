@@ -237,3 +237,54 @@ describe('completeLevel 机制（新 id 端到端）', () => {
     expect(ps.earnedKeys['badge:prep-master']).toBeTruthy(); // 新铸章 +30
   });
 });
+
+
+describe('题池抽样 + 计分纯函数（题池化 Task 1）', () => {
+  const POOL6 = [
+    { id: 'q1', type: 'choice', text: '题一', options: [{ id: 'A', text: 'a', isCorrect: true }, { id: 'B', text: 'b', isCorrect: false }], explanation: 'x' },
+    { id: 'q2', type: 'choice', text: '题二', options: [{ id: 'A', text: 'a', isCorrect: true }, { id: 'B', text: 'b', isCorrect: false }], explanation: 'x' },
+    { id: 'q3', type: 'choice', text: '题三', options: [{ id: 'A', text: 'a', isCorrect: true }, { id: 'B', text: 'b', isCorrect: false }], explanation: 'x' },
+    { id: 'q4', type: 'choice', text: '题四', options: [{ id: 'A', text: 'a', isCorrect: true }, { id: 'B', text: 'b', isCorrect: false }], explanation: 'x' },
+    { id: 'q5', type: 'fill', text: '填空：深圳湾最佳季是每年___月', correctAnswer: '11', alternatives: ['12', '1'] },
+    { id: 'q6', type: 'fill', text: '填空：白胸翡翠别名是白喉___', correctAnswer: '翠鸟', alternatives: [] }
+  ];
+  const stubRng = () => 0;
+
+  it('纯抽样：排除 recentIds 后抽 3（pool 6 剔 2 剩 4 可抽）', () => {
+    const { sampleQuestions } = schoolData;
+    const drawn = sampleQuestions(POOL6, 3, stubRng, ['q1', 'q2']);
+    expect(drawn).toHaveLength(3);
+    drawn.forEach(q => expect(['q1', 'q2']).not.toContain(q.id));
+  });
+
+  it('纯抽样：池不足 count 时全量回退（Review Focus 2）', () => {
+    const { sampleQuestions } = schoolData;
+    const small = POOL6.slice(0, 2);
+    expect(schoolData.sampleQuestions(small, 3, stubRng, [])).toHaveLength(2);
+    expect(schoolData.sampleQuestions(small, 3, stubRng, ['q1', 'q2'])).toHaveLength(2); // 排除后 0 可抽 → 全量回退
+  });
+
+  it('包装层：按 levelId 抽样并把最近题 id 写入 school-recent-questions', () => {
+    schoolData.sampleLevelQuestions('prep-1', 3, stubRng);
+    const recent = wx.getStorageSync('school-recent-questions');
+    expect(recent['prep-1']).toHaveLength(3);
+    schoolData.sampleLevelQuestions('prep-1', 3, stubRng); // 二次调用不抛错（池 3 → 回退）
+  });
+
+  it('计分纯函数：只按传入题计分；填空 alternatives 计对（口径统一）', () => {
+    const fillAlt = { id: 'f', type: 'fill', text: '填空：最佳季', correctAnswer: '11', alternatives: ['12', '1'] };
+    expect(schoolData.calculateScore([fillAlt], ['12'])).toBe(1); // alternatives 计对（Review Focus 5）
+    expect(schoolData.calculateScore([fillAlt], ['10'])).toBe(0);
+    const choice = { id: 'c', type: 'choice', text: '题', options: [{ id: 'A', text: 'a', isCorrect: true }, { id: 'B', text: 'b', isCorrect: false }] };
+    expect(schoolData.calculateScore([choice], ['A'])).toBe(1);
+    expect(schoolData.calculateScore([choice], ['B'])).toBe(0);
+    expect(schoolData.calculateScore([choice], [undefined])).toBe(0);
+  });
+
+  it('数据收紧：hab-wetland-2-q3 不再接受 10；hab-reservoir-2-q3 仅接受 翠鸟', () => {
+    const wet = schoolData.getQuestionsByLevelId('hab-wetland-2').find(q => q.type === 'fill');
+    expect(wet.alternatives).not.toContain('10');
+    const res = schoolData.getQuestionsByLevelId('hab-reservoir-2').find(q => q.type === 'fill');
+    expect(res.alternatives).not.toContain('雀');
+  });
+});

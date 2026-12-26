@@ -27,7 +27,8 @@ Page({
       wx.navigateBack();
       return;
     }
-    const questions = schoolData.getQuestionsByLevelId(levelId);
+    // 题池抽样：每次进入从该关题池随机抽 3 题（近期去重）
+    const questions = schoolData.sampleLevelQuestions(levelId);
 
     wx.setNavigationBarTitle({
       title: level.name
@@ -96,7 +97,8 @@ Page({
   completeLevel() {
     const { levelId, answers, questions } = this.data;
     console.log('completeLevel called:', { levelId, answers });
-    const correctCount = schoolData.calculateScore(levelId, answers);
+    // 计分按当次抽中的题目（展示与计分一致）
+    const correctCount = schoolData.calculateScore(questions, answers);
     console.log('correctCount:', correctCount);
     const progress = schoolData.completeLevel(levelId, correctCount);
 

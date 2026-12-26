@@ -263,7 +263,7 @@ const LEVELS = [
         id: 'hab-wetland-2-q3', type: 'fill', bird: '黑脸琵鹭', source: 'spot-special',
         text: '填空：深圳湾观鸟最佳季节是每年___月至次年3月，低潮位时水鸟集中在滩涂觅食',
         correctAnswer: '11',
-        alternatives: ['10', '11', '12', '1'],
+        alternatives: ['11', '12', '1'],
         explanation: '深圳湾每年11月至次年3月最佳，低潮位（潮汐1.2米以下）时滩涂视野开阔、水鸟集中。',
         image: null
       }
@@ -415,7 +415,7 @@ const LEVELS = [
         id: 'hab-reservoir-2-q3', type: 'fill', bird: '白胸翡翠', source: 'spot-special',
         text: '填空：白胸翡翠的别名是"白喉___"',
         correctAnswer: '翠鸟',
-        alternatives: ['翠鸟', '雀', '鹊', '鸥'],
+        alternatives: ['翠鸟'],
         explanation: '白胸翡翠别名"白喉翠鸟"，颏喉和胸部的纯白色是它的标志。',
         image: null
       }
@@ -728,17 +728,22 @@ function getNextLevel(topicId, currentOrder) {
 // 计分与完成（机制照旧，id 空间换新）
 // ============================================================================
 
-function calculateScore(levelId, answers) {
-  const level = LEVELS.find(l => l.id === levelId);
-  if (!level) return 0;
-
+/**
+ * 按当次抽中的题目数组计分（纯函数，不读存储；页面把 sampleLevelQuestions
+ * 的结果传进来，保证展示与计分完全一致）。
+ * 填空判分与 quiz-fill 组件同口径：正确答案或 alternatives（trim 后）任一命中即对。
+ * 答对一题发 question:<id> +5（终身一次，由 points-system 去重）。
+ * @param {Array} questions 当次抽中的题目
+ * @param {Array} answers 用户答案（按题目顺序）
+ * @returns {number} 答对题数
+ */
+function calculateScore(questions, answers) {
+  const list = Array.isArray(questions) ? questions : [];
   let correctCount = 0;
-  const totalQuestions = level.questions.length;
 
-  for (let i = 0; i < totalQuestions; i++) {
-    const question = level.questions[i];
+  list.forEach((question, i) => {
     const userAnswer = answers[i];
-    if (userAnswer === undefined || userAnswer === null) continue;
+    if (userAnswer === undefined || userAnswer === null) return;
 
     let isCorrect = false;
 
@@ -751,18 +756,93 @@ function calculateScore(levelId, answers) {
       case 'sort':
         isCorrect = JSON.stringify(userAnswer) === JSON.stringify(question.correctOrder);
         break;
-      case 'fill':
-        isCorrect = userAnswer.toString().trim() === question.correctAnswer.toString().trim();
+      case 'fill': {
+        const input = String(userAnswer).trim();
+        const accepted = [question.correctAnswer, ...(question.alternatives || [])]
+          .map(s => String(s).trim());
+        isCorrect = accepted.includes(input);
         break;
+      }
     }
 
     if (isCorrect) {
       correctCount++;
       pointsSystem.addPoints(`question:${question.id}`, 5);
     }
-  }
+  });
 
   return correctCount;
+}
+
+// ============================================================================
+// 题池抽样（近期去重）
+// ============================================================================
+
+const RECENT_KEY = 'school-recent-questions';
+
+function fisherYates(list, rng) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+/**
+ * 纯抽样：从题池抽 count 题，排除 recentIds（近期出过的题）；
+ * 排除后剩余不足 count 时全量回退（宁可重题不空转）。
+ * @param {Array} pool 题池（该关 questions）
+ * @param {number} [count=3]
+ * @param {() => number} [rng=Math.random]
+ * @param {string[]} [recentIds=[]] 近期出过的题 id
+ * @returns {Array} 浅拷贝题目数组
+ */
+function sampleQuestions(pool, count = 3, rng = Math.random, recentIds = []) {
+  const src = Array.isArray(pool) ? pool : [];
+  if (src.length === 0) return [];
+  const n = Math.max(1, Math.min(count, src.length));
+  const recent = new Set((Array.isArray(recentIds) ? recentIds : []).filter(id => typeof id === 'string'));
+  const fresh = src.filter(q => q && !recent.has(q.id));
+  const source = fresh.length >= n ? fresh : src;
+  return fisherYates(source, rng).slice(0, n);
+}
+
+function readRecentMap() {
+  try {
+    const stored = wx.getStorageSync(RECENT_KEY);
+    return stored && typeof stored === 'object' ? stored : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function writeRecentMap(map) {
+  try {
+    wx.setStorageSync(RECENT_KEY, map);
+  } catch (e) {
+    // 存储异常静默：仅损失近期去重记忆
+  }
+}
+
+/**
+ * 按关抽样（存储包装层）：读该关题池与近期记录 → 纯抽样 → 写回最近记录。
+ * @param {string} levelId 关卡 id
+ * @param {number} [count=3]
+ * @param {() => number} [rng=Math.random]
+ * @returns {Array} 浅拷贝题目数组
+ */
+function sampleLevelQuestions(levelId, count = 3, rng = Math.random) {
+  const level = LEVELS.find(l => l.id === levelId);
+  const pool = level ? level.questions : [];
+  const recentMap = readRecentMap();
+  const recentIds = Array.isArray(recentMap[levelId]) ? recentMap[levelId] : [];
+  const drawn = sampleQuestions(pool, count, rng, recentIds);
+  if (drawn.length > 0) {
+    recentMap[levelId] = drawn.map(q => q.id).slice(-3);
+    writeRecentMap(recentMap);
+  }
+  return drawn;
 }
 
 function completeLevel(levelId, score) {
@@ -889,6 +969,8 @@ module.exports = {
   getQuestionsByLevelId,
   getNextLevel,
   calculateScore,
+  sampleQuestions,
+  sampleLevelQuestions,
   completeLevel,
   getProgress,
   saveProgress,
