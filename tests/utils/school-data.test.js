@@ -44,7 +44,7 @@ describe('v2 结构', () => {
     ]);
     expect(schoolData.getNextLevel('prep', 1).id).toBe('prep-2');
     expect(schoolData.getNextLevel('prep', 3)).toBeNull(); // 章内末关
-    expect(schoolData.getQuestionsByLevelId('prep-1')).toEqual([]); // 内容 Task 2/3 回填
+    expect(schoolData.getQuestionsByLevelId('prep-1')).toHaveLength(3); // 行前内容已回填（Task 2）
   });
 
   it('BIRD_IMAGE_MAP 覆盖 37 种且 imageUrl 全 https', () => {
