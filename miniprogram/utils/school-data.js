@@ -2534,66 +2534,66 @@ const LEVELS = [
             "explanation": "小白鹭繁殖期集中在3-7月，每次产卵3-5枚，由雌雄轮流孵卵约23天。"
       },
       {
-            "id": "hab-reservoir-1-q11",
-            "type": "choice",
-            "bird": "白胸苦恶鸟",
-            "source": "spot-special",
-            "text": "白胸苦恶鸟主要以什么为食？",
-            "image": null,
-            "options": [
-                  {
-                        "id": "A",
-                        "text": "农业害虫",
-                        "isCorrect": true
-                  },
-                  {
-                        "id": "B",
-                        "text": "花蜜",
-                        "isCorrect": false
-                  },
-                  {
-                        "id": "C",
-                        "text": "谷物种子",
-                        "isCorrect": false
-                  },
-                  {
-                        "id": "D",
-                        "text": "小型鼠类",
-                        "isCorrect": false
-                  }
-            ],
-            "explanation": "白胸苦恶鸟主要以农业害虫为食，是对农作物友好的益鸟。"
+        "id": "hab-reservoir-1-q11",
+        "type": "choice",
+        "bird": "白胸苦恶鸟",
+        "source": "habitat",
+        "text": "白胸苦恶鸟在深圳属于哪种居留型？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "留鸟",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "冬候鸟",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "夏候鸟",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "旅鸟",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "白胸苦恶鸟是深圳的留鸟，栖息于湿地海岸、水库湖泊等生境；在农田活动时主要以农业害虫为食。"
       },
       {
-            "id": "hab-reservoir-1-q12",
-            "type": "choice",
-            "bird": null,
-            "source": "spot-special",
-            "text": "西丽湖观鸟什么时间水鸟较活跃？",
-            "image": null,
-            "options": [
-                  {
-                        "id": "A",
-                        "text": "清晨和冬季；迁徙季可留意林缘过境鸟",
-                        "isCorrect": true
-                  },
-                  {
-                        "id": "B",
-                        "text": "正午暴晒时",
-                        "isCorrect": false
-                  },
-                  {
-                        "id": "C",
-                        "text": "深夜",
-                        "isCorrect": false
-                  },
-                  {
-                        "id": "D",
-                        "text": "刮台风时",
-                        "isCorrect": false
-                  }
-            ],
-            "explanation": "西丽湖贴士：清晨和冬季水鸟活动较活跃，迁徙季可留意林缘过境鸟。"
+        "id": "hab-reservoir-1-q12",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "西丽湖贴士提醒，迁徙季在水边可以留意什么？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "林缘过境鸟",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "高山雪线上的猛禽",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "深海海鸟",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "沙漠鸟类",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "西丽湖贴士：清晨和冬季水鸟活动较活跃；迁徙季可留意林缘过境鸟。"
       }
     ]
   },
@@ -2788,128 +2788,128 @@ const LEVELS = [
             "explanation": "小䴙䴘建造浮巢，材料是水生植物的叶子，能随水位上涨漂起，帮助卵孵化。"
       },
       {
-            "id": "hab-reservoir-2-q9",
-            "type": "choice",
-            "bird": "白胸苦恶鸟",
-            "source": "spot-special",
-            "text": "白胸苦恶鸟主要以什么为食？",
-            "image": null,
-            "options": [
-                  {
-                        "id": "A",
-                        "text": "农业害虫",
-                        "isCorrect": true
-                  },
-                  {
-                        "id": "B",
-                        "text": "花蜜",
-                        "isCorrect": false
-                  },
-                  {
-                        "id": "C",
-                        "text": "谷物种子",
-                        "isCorrect": false
-                  },
-                  {
-                        "id": "D",
-                        "text": "小型鼠类",
-                        "isCorrect": false
-                  }
-            ],
-            "explanation": "白胸苦恶鸟主要以农业害虫为食，是湿地里的\"除虫小帮手\"。"
+        "id": "hab-reservoir-2-q9",
+        "type": "choice",
+        "bird": "白胸苦恶鸟",
+        "source": "spot-special",
+        "text": "白胸苦恶鸟主要以什么为食？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "农业害虫",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "花蜜",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "谷物种子",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "小型鼠类",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "「白胸苦恶鸟在农田活动时主要以农业害虫为食，对农业虫害的防治有一定益处。」虽然也取食少量农作物，但所占比例较少。"
       },
       {
-            "id": "hab-reservoir-2-q10",
-            "type": "choice",
-            "bird": null,
-            "source": "spot-special",
-            "text": "在铁岗水库观鸟，正确的做法是？",
-            "image": null,
-            "options": [
-                  {
-                        "id": "A",
-                        "text": "只在开放公共区域观鸟，严禁进入水库管理区、下水或投喂",
-                        "isCorrect": true
-                  },
-                  {
-                        "id": "B",
-                        "text": "进入管理区近距离观察",
-                        "isCorrect": false
-                  },
-                  {
-                        "id": "C",
-                        "text": "下水游泳接近水鸟",
-                        "isCorrect": false
-                  },
-                  {
-                        "id": "D",
-                        "text": "投喂吸引水鸟",
-                        "isCorrect": false
-                  }
-            ],
-            "explanation": "铁岗水库贴士：只在开放公共区域观鸟，严禁进入水库管理区、下水或投喂。"
+        "id": "hab-reservoir-2-q10",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "铁岗水库贴士：观鸟时严禁做什么？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "进入水库管理区、下水或投喂",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "在开放公共区域观鸟",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "用望远镜远距离观察",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "沿开放步道行走",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "铁岗水库贴士：只在开放公共区域观鸟，严禁进入水库管理区、下水或投喂。"
       },
       {
-            "id": "hab-reservoir-2-q11",
-            "type": "choice",
-            "bird": null,
-            "source": "spot-special",
-            "text": "在九围湿地公园观鸟的正确方式是？",
-            "image": null,
-            "options": [
-                  {
-                        "id": "A",
-                        "text": "沿开放栈道观鸟，勿下水、垂钓或进入水源保护区",
-                        "isCorrect": true
-                  },
-                  {
-                        "id": "B",
-                        "text": "下水接近水鸟",
-                        "isCorrect": false
-                  },
-                  {
-                        "id": "C",
-                        "text": "夜间垂钓观鸟",
-                        "isCorrect": false
-                  },
-                  {
-                        "id": "D",
-                        "text": "进入水源保护区",
-                        "isCorrect": false
-                  }
-            ],
-            "explanation": "九围湿地贴士：沿开放栈道观鸟，勿下水、垂钓或进入水源保护区域。"
+        "id": "hab-reservoir-2-q11",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "九围湿地公园贴士：观鸟时应遵循什么？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "沿开放栈道观鸟，勿下水、垂钓或进入水源保护区",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "可随意下水拍照",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "可进入水源保护区",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "可在栈道外垂钓",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "九围湿地贴士：沿开放栈道观鸟，勿下水、垂钓或进入水源保护区域。"
       },
       {
-            "id": "hab-reservoir-2-q12",
-            "type": "choice",
-            "bird": null,
-            "source": "spot-special",
-            "text": "在东湖公园观鸟，贴士建议怎么做？",
-            "image": null,
-            "options": [
-                  {
-                        "id": "A",
-                        "text": "沿湖边绿道行走观察，注意湖区蚊虫防护",
-                        "isCorrect": true
-                  },
-                  {
-                        "id": "B",
-                        "text": "翻越围栏到湖心",
-                        "isCorrect": false
-                  },
-                  {
-                        "id": "C",
-                        "text": "投喂聚集鸟群",
-                        "isCorrect": false
-                  },
-                  {
-                        "id": "D",
-                        "text": "夜间探湖",
-                        "isCorrect": false
-                  }
-            ],
-            "explanation": "东湖贴士：建议沿湖边绿道行走观察，湖区蚊虫较多，注意做好防护措施。"
+        "id": "hab-reservoir-2-q12",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "东湖公园贴士建议怎样观察鸟类？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "沿湖边绿道行走，动静结合观察",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "翻越围栏到湖心",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "投喂聚集鸟群",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "夜间探湖",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "东湖贴士：建议沿湖边绿道行走，动静结合观察鸟类；湖区蚊虫较多注意防护。"
       }
     ]
   },
@@ -3612,7 +3612,7 @@ const LEVELS = [
             "bird": "普通翠鸟",
             "source": "image-feature",
             "text": "图中鸟背体蓝绿色，常停在水边枝头伺机捕鱼，它是谁？",
-            image: BIRD_IMAGE_MAP['普通翠鸟'],
+            "image": "https://bkimg.cdn.bcebos.com/pic/bf096b63f6246b600c3351a2b2a10d4c510fd8f904e9?x-bce-process=image/format,f_auto/resize,w_480",
             "options": [
                   {
                         "id": "A",
@@ -3637,7 +3637,7 @@ const LEVELS = [
             ],
             "explanation": "普通翠鸟是洪湖荷塘的常客，捕鱼时如箭入水，身影一闪就是一道蓝光。"
       },
-            {
+      {
             "id": "hab-park-1-q2",
             "type": "choice",
             "bird": "普通翠鸟",
@@ -3668,7 +3668,7 @@ const LEVELS = [
             ],
             "explanation": "普通翠鸟是捕鱼高手，主要以小鱼为食，常守定水边枝头，伺机箭式入水。"
       },
-            {
+      {
             "id": "hab-park-1-q3",
             "type": "choice",
             "bird": "暗绿绣眼鸟",
@@ -3698,6 +3698,243 @@ const LEVELS = [
                   }
             ],
             "explanation": "暗绿绣眼鸟别名\"绣眼\"，白色的眼圈像刺绣一圈，城市公园绿地里成小群活动。"
+      },
+      {
+            "id": "hab-park-1-q4",
+            "type": "choice",
+            "bird": "红耳鹎",
+            "source": "spot-special",
+            "text": "红耳鹎通常在哪里营巢？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "灌丛、竹林和果树等低矮树上",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "悬崖岩壁缝隙",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "房屋屋檐下",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "树洞中",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "红耳鹎繁殖期营巢于灌丛、竹林和果树等低矮树上，用草茎、苔藓等编成杯状巢。"
+      },
+      {
+            "id": "hab-park-1-q5",
+            "type": "choice",
+            "bird": "暗绿绣眼鸟",
+            "source": "image-feature",
+            "text": "图中小鸟通体橄榄绿、眼周有一圈白色眼圈——它是谁？",
+            image: BIRD_IMAGE_MAP['暗绿绣眼鸟'],
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "暗绿绣眼鸟",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "红耳鹎",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "白头鹎",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "珠颈斑鸠",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "暗绿绣眼鸟白色的眼圈像刺绣一圈，体色橄榄绿，是城市公园树冠层的常客。"
+      },
+      {
+            "id": "hab-park-1-q6",
+            "type": "choice",
+            "bird": "白头鹎",
+            "source": "habitat",
+            "text": "白头鹎最显著的识别特征是什么？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "头顶黑色、枕部白色",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "通体雪白",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "尾羽赤红",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "喙大如琵琶",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "白头鹎头顶黑色、枕部白色，在深圳的城市绿地中广泛分布，是市民常见的伴生鸟类。"
+      },
+      {
+            "id": "hab-park-1-q7",
+            "type": "choice",
+            "bird": "普通翠鸟",
+            "source": "spot-special",
+            "text": "普通翠鸟捕鱼时的典型方式是？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "从水边枝头箭式俯冲入水",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "潜入水底追逐鱼群",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "用长嘴在泥中左右扫动",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "高空盘旋后直扎入水",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "普通翠鸟常停在水边枝头，发现小鱼后箭式俯冲入水捕食。"
+      },
+      {
+            "id": "hab-park-1-q8",
+            "type": "fill",
+            "bird": "乌鸫",
+            "source": "habitat",
+            "text": "填空：乌鸫在深圳属于___，一年四季都能见到",
+            "image": null,
+            "correctAnswer": "留鸟",
+            "explanation": "乌鸫是深圳的留鸟，栖息于城市公园绿地与山地林区。"
+      },
+      {
+            "id": "hab-park-1-q9",
+            "type": "choice",
+            "bird": null,
+            "source": "habitat",
+            "text": "以下哪种鸟是深圳城市公园绿地的常见鸟？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "珠颈斑鸠",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "卷羽鹈鹕",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "东方白鹳",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "黑脸琵鹭",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "珠颈斑鸠是城市公园绿地的常见留鸟；其余三种主要栖息于湿地海岸。"
+      },
+      {
+            "id": "hab-park-1-q10",
+            "type": "choice",
+            "bird": "暗绿绣眼鸟",
+            "source": "habitat",
+            "text": "暗绿绣眼鸟在深圳常见于哪类生境？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "城市公园绿地、山地林区",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "深海海面",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "沙漠戈壁",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "高山雪线",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "暗绿绣眼鸟栖息于城市公园绿地与山地林区，是深圳的常见留鸟。"
+      },
+      {
+            "id": "hab-park-1-q11",
+            "type": "fill",
+            "bird": "树麻雀",
+            "source": "habitat",
+            "text": "填空：树麻雀在深圳属于___，常见于城市公园绿地",
+            "image": null,
+            "correctAnswer": "留鸟",
+            "explanation": "树麻雀是深圳的留鸟，是城市公园绿地最常见的伴生鸟类之一。"
+      },
+      {
+            "id": "hab-park-1-q12",
+            "type": "choice",
+            "bird": "普通翠鸟",
+            "source": "habitat",
+            "text": "普通翠鸟在深圳可出现在哪些生境？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "水库湖泊、湿地海岸、城市公园绿地",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "仅在高山雪线",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "仅在沙漠",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "仅在深海",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "普通翠鸟是深圳的留鸟，栖息于水库湖泊、湿地海岸与城市公园绿地。"
       }
     ]
   },
@@ -3709,7 +3946,7 @@ const LEVELS = [
             "bird": "红耳鹎",
             "source": "image-feature",
             "text": "图中鸟头顶有高耸的黑色冠羽、耳后具红色斑块，它是谁？",
-            image: BIRD_IMAGE_MAP['红耳鹎'],
+            "image": "https://bkimg.cdn.bcebos.com/pic/34fae6cd7b899e51aac737264aa7d933c8950db2?x-bce-process=image/format,f_auto/resize,w_480",
             "options": [
                   {
                         "id": "A",
@@ -3734,7 +3971,7 @@ const LEVELS = [
             ],
             "explanation": "红耳鹎别名\"高髻冠\"——黑色冠羽像发髻，耳后红斑是其\"红耳\"名称的由来。"
       },
-            {
+      {
             "id": "hab-park-2-q2",
             "type": "choice",
             "bird": "红耳鹎",
@@ -3765,7 +4002,7 @@ const LEVELS = [
             ],
             "explanation": "红耳鹎是华南城市绿地的常见留鸟，一年四季都能在公园里见到。"
       },
-            {
+      {
             "id": "hab-park-2-q3",
             "type": "choice",
             "bird": "普通翠鸟",
@@ -3795,6 +4032,243 @@ const LEVELS = [
                   }
             ],
             "explanation": "洪湖贴士：沿湖步道定点静观，夏荷冬鸟各有看点；不投喂，保持湖面清洁。"
+      },
+      {
+            "id": "hab-park-2-q4",
+            "type": "choice",
+            "bird": null,
+            "source": "spot-special",
+            "text": "东湖公园的生态特色是什么？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "城市湖泊湿地，淡水咸水交汇，芦苇群落",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "高山草甸",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "沙漠绿洲",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "红海滩",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "东湖公园是城市湖泊湿地，淡水咸水交汇，有芦苇群落，属梧桐山风景区组成部分。"
+      },
+      {
+            "id": "hab-park-2-q5",
+            "type": "choice",
+            "bird": null,
+            "source": "spot-special",
+            "text": "平峦山公园的生态特色是什么？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "城市近郊山林，邻近铁岗水库",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "滨海红树林",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "沙漠绿洲",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "高山苔原",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "平峦山公园是城市近郊山林，邻近铁岗水库，适合观察林鸟。"
+      },
+      {
+            "id": "hab-park-2-q6",
+            "type": "choice",
+            "bird": null,
+            "source": "spot-special",
+            "text": "尖岗山公园的生态特色是什么？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "包含山地林地、生态湿地和登山栈道",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "高山草甸",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "珊瑚礁",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "沙漠绿洲",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "尖岗山公园包含山地林地、生态湿地和登山栈道，可同时观察林鸟与水鸟。"
+      },
+      {
+            "id": "hab-park-2-q7",
+            "type": "choice",
+            "bird": "红耳鹎",
+            "source": "habitat",
+            "text": "红耳鹎在深圳可出现在哪些生境？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "城市公园绿地、山地林区",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "深海",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "沙漠",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "高山雪线",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "红耳鹎栖息于城市公园绿地与山地林区，是深圳的常见留鸟。"
+      },
+      {
+            "id": "hab-park-2-q8",
+            "type": "choice",
+            "bird": "白头鹎",
+            "source": "habitat",
+            "text": "白头鹎在深圳属于哪种居留型？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "留鸟",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "冬候鸟",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "夏候鸟",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "旅鸟",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "白头鹎是深圳的留鸟，在城市绿地中广泛分布。"
+      },
+      {
+            "id": "hab-park-2-q9",
+            "type": "choice",
+            "bird": "乌鸫",
+            "source": "habitat",
+            "text": "乌鸫在深圳常见于哪些生境？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "城市公园绿地、山地林区",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "红树林滩涂",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "深海",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "高山雪线",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "乌鸫栖息于城市公园绿地与山地林区，是深圳的常见留鸟。"
+      },
+      {
+            "id": "hab-park-2-q10",
+            "type": "choice",
+            "bird": null,
+            "source": "spot-special",
+            "text": "洪湖公园的生态特色是什么？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "城市荷塘湿地，淡水水鸟经典观测点，夏荷冬鸟各有看点",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "高山草甸",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "沙漠绿洲",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "红海滩",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "洪湖公园是城市荷塘湿地，淡水水鸟经典观测点，夏荷冬鸟各有看点。"
+      },
+      {
+            "id": "hab-park-2-q11",
+            "type": "fill",
+            "bird": "暗绿绣眼鸟",
+            "source": "habitat",
+            "text": "填空：暗绿绣眼鸟因眼周白色___而得名\"绣眼\"",
+            "image": null,
+            "correctAnswer": "眼圈",
+            "explanation": "暗绿绣眼鸟眼周有一圈白色眼圈，像刺绣一圈，因而得名\"绣眼\"。"
+      },
+      {
+            "id": "hab-park-2-q12",
+            "type": "fill",
+            "bird": "白头鹎",
+            "source": "habitat",
+            "text": "填空：白头鹎在深圳的城市绿地中___分布，是市民常见的伴生鸟类",
+            "image": null,
+            "correctAnswer": "广泛",
+            "explanation": "白头鹎头顶黑色、枕部白色，在深圳的城市绿地中广泛分布，是市民常见的伴生鸟类。"
       }
     ]
   }
@@ -4647,6 +5121,264 @@ const SPOT_QUESTIONS = {
         ],
         "explanation": "仙湖贴士：观察林鸟建议清晨前往，鸟鸣最活跃；注意防滑并携带驱蚊用品。",
         "__flavor": "L2"
+      }
+    ]
+  },
+  "hab-park": {
+    "洪湖公园": [
+      {
+        "id": "hab-park-spot-hh-1",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "洪湖公园观鸟的最佳时间是什么？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "清晨最佳",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "正午暴晒时",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "深夜",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "暴雨天气",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "洪湖贴士：全年可观，夏季荷塘水鸟活跃，冬季候鸟增加；清晨最佳。"
+      },
+      {
+        "id": "hab-park-spot-hh-2",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "洪湖公园观鸟的贴士是什么？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "沿湖步道定点静观，水鸟多在荷叶边缘出没，不投喂",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "投喂食物吸引水鸟",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "下水接近水鸟",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "大声喧哗召唤鸟类",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "洪湖贴士：沿湖步道定点静观；水鸟多在荷叶边缘出没；不投喂，保持湖面清洁。"
+      }
+    ],
+    "东湖公园": [
+      {
+        "id": "hab-park-spot-dh-1",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "东湖公园什么时候观鸟最佳？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "冬季候鸟越冬期，清晨和傍晚为觅食高峰",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "正午",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "深夜",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "暴雨天",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "东湖贴士：冬季（11月-次年3月）候鸟越冬期水鸟数量增加；清晨和傍晚为觅食活动高峰期。"
+      },
+      {
+        "id": "hab-park-spot-dh-2",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "东湖公园观鸟的贴士是什么？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "沿湖边绿道行走，注意蚊虫防护，保持湖水清洁",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "翻越围栏下水",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "投喂聚集鸟群",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "夜间探湖",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "东湖贴士：建议沿湖边绿道行走，动静结合；湖区蚊虫较多注意防护；保持湖水清洁。"
+      }
+    ],
+    "平峦山公园": [
+      {
+        "id": "hab-park-spot-pls-1",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "平峦山公园什么时候观鸟更合适？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "春秋迁徙季和清晨",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "正午",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "深夜",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "暴雨天",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "平峦山贴士：全年可观察留鸟；春秋迁徙季和清晨更适合观鸟。"
+      },
+      {
+        "id": "hab-park-spot-pls-2",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "平峦山公园观鸟的贴士是什么？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "沿开放步道慢行，山脊注意防晒，不播放鸟鸣引鸟",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "播放鸟鸣引鸟靠近",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "翻越步道深入山林",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "正午在山脊暴晒观察",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "平峦山贴士：沿开放步道慢行，山脊处注意防晒；不要播放鸟鸣引鸟。"
+      }
+    ],
+    "尖岗山公园": [
+      {
+        "id": "hab-park-spot-jgs-1",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "尖岗山公园什么时候林鸟活动较活跃？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "清晨；冬季可留意湿地水鸟",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "正午",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "深夜",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "暴雨天",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "尖岗山贴士：清晨林鸟活动较活跃；冬季可留意湿地水鸟。"
+      },
+      {
+        "id": "hab-park-spot-jgs-2",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "尖岗山公园观鸟的贴士是什么？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "沿开放步道观鸟，避免靠近鸟巢或湿地浅滩，保持安静",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "靠近鸟巢拍雏鸟",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "进入湿地浅滩",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "大声喧哗",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "尖岗山贴士：沿开放步道观鸟，避免靠近鸟巢或湿地浅滩；保持安静。"
       }
     ]
   }

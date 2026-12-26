@@ -128,19 +128,18 @@ describe('生境研学内容（Task 3，roster 18 种）', () => {
     '普通翠鸟', '暗绿绣眼鸟', '红耳鹎'
   ];
 
-  it('hab 五章各 2 关；批 1/2 七关池 12、批 3（城市公园）两关仍为 3（随内容批扩展）', () => {
+  it('hab 五章各 2 关；五关池全部到位 12（题池化完成）', () => {
     let total = 0;
     HAB_IDS.forEach(chapterId => {
       const levels = schoolData.getLevelsByTopicId(chapterId);
       expect(levels).toHaveLength(2);
       levels.forEach(level => {
         const qs = schoolData.getQuestionsByLevelId(level.id);
-        const target = ['hab-wetland', 'hab-mangrove', 'hab-reservoir', 'hab-forest'].includes(chapterId) ? 12 : 3;
-        expect(qs).toHaveLength(target);
+        expect(qs).toHaveLength(12);
         total += qs.length;
       });
     });
-    expect(total).toBe(102);
+    expect(total).toBe(120);
   });
 
 
@@ -452,5 +451,48 @@ describe('内容批 2：水库 + 山地（题池化 Task 4）', () => {
     const sq = schoolData.SPOT_QUESTIONS;
     expect(sq['hab-wetland']['深圳湾公园'].length).toBeGreaterThanOrEqual(2);
     expect(sq['hab-mangrove']['内伶仃福田国家级自然保护区'].length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+
+describe('内容批 3：城市公园（题池化 Task 5）', () => {
+  it('批 3 两关池 = 12', () => {
+    ['hab-park-1', 'hab-park-2'].forEach(id => {
+      expect(schoolData.getQuestionsByLevelId(id)).toHaveLength(12);
+    });
+  });
+
+  it('批 3 关卡题型 ≥2、fill ≤4、看图 ≥1', () => {
+    ['hab-park-1', 'hab-park-2'].forEach(id => {
+      const qs = schoolData.getQuestionsByLevelId(id);
+      const types = new Set(qs.map(q => q.type));
+      expect(types.size).toBeGreaterThanOrEqual(2);
+      expect(qs.filter(q => q.type === 'fill').length).toBeLessThanOrEqual(4);
+      expect(qs.some(q => q.source === 'image-feature' && q.image)).toBe(true);
+    });
+  });
+
+  it('SPOT_QUESTIONS 覆盖：洪湖/东湖/平峦山/尖岗山各 ≥2 道', () => {
+    const sq = schoolData.SPOT_QUESTIONS;
+    ['洪湖公园', '东湖公园', '平峦山公园', '尖岗山公园'].forEach(spot => {
+      expect(sq['hab-park'] && sq['hab-park'][spot]).toBeTruthy();
+      expect(sq['hab-park'][spot].length).toBeGreaterThanOrEqual(2);
+    });
+  });
+
+  it('全库题干唯一（13 关池 + 点位变体区均不重复）', () => {
+    const allStems = new Set();
+    schoolData.LEVELS.forEach(level => {
+      schoolData.getQuestionsByLevelId(level.id).forEach(q => {
+        expect(allStems.has(q.text)).toBe(false);
+        allStems.add(q.text);
+      });
+    });
+    Object.values(schoolData.SPOT_QUESTIONS).forEach(spots => {
+      Object.values(spots).forEach(qs => qs.forEach(q => {
+        expect(allStems.has(q.text)).toBe(false);
+        allStems.add(q.text);
+      }));
+    });
   });
 });
