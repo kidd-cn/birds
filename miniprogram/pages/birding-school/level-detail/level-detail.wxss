@@ -239,6 +239,18 @@
   gap: 16rpx;
 }
 
+.jump-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.jump-section .action-btn.secondary {
+  width: 100%;
+  max-width: none;
+}
+
 .action-btn {
   display: flex;
   align-items: center;

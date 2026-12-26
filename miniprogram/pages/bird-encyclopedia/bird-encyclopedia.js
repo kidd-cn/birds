@@ -60,6 +60,20 @@ Page({
     }
   },
 
+  onShow() {
+    // 学堂完成页一次性交接：pendingEncyclopediaSpecies（鸟种名契约，remove-before-use）
+    try {
+      const pending = wx.getStorageSync('pendingEncyclopediaSpecies');
+      if (pending) {
+        wx.removeStorageSync('pendingEncyclopediaSpecies');
+        const species = this.resolveSharedSpecies({ species: pending });
+        if (species) this.openSpeciesDetail(species);
+      }
+    } catch (e) {
+      // 存储异常静默：不影响图鉴正常装载
+    }
+  },
+
   /**
    * 分享卡深链参数解析：species 白名单校验（严格命中鸟种名单、长度 ≤ 12），
    * 畸形编码/非法值一律拒绝——与地图页同一份校验口径

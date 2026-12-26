@@ -6,11 +6,12 @@ Page({
     topics: [],
     totalCompleted: 0,
     totalTopics: 0,
-    currentPoints: 0
+    currentPoints: 0,
+    rank: { title: '观鸟学徒', level: 1, icon: '🎓' }
   },
 
   onLoad() {
-    // 主题列表统一由 onShow 加载，避免进入页面时 onLoad 与 onShow 重复加载
+    // 章节列表统一由 onShow 加载，避免进入页面时 onLoad 与 onShow 重复加载
   },
 
   onShow() {
@@ -18,6 +19,7 @@ Page({
   },
 
   loadTopics() {
+    const progress = schoolData.getProgress();
     const topics = schoolData.getTopics();
     const completed = topics.filter(t => t.status === 'completed').length;
 
@@ -26,9 +28,10 @@ Page({
         ...t,
         position: this.getTopicPosition(t.order)
       })),
-      totalCompleted: completed,
-      totalTopics: topics.length,
-      currentPoints: pointsSystem.getCurrentPoints()
+      totalCompleted: progress.completedLevels.length,
+      totalTopics: schoolData.LEVELS.length,
+      currentPoints: pointsSystem.getCurrentPoints(),
+      rank: schoolData.getRankTitle(progress.completedLevels.length)
     });
   },
 
@@ -37,7 +40,9 @@ Page({
       { top: 80, left: 75 },
       { top: 280, left: 280 },
       { top: 480, left: 75 },
-      { top: 680, left: 280 }
+      { top: 680, left: 280 },
+      { top: 880, left: 75 },
+      { top: 1080, left: 280 }
     ];
     return positions[order - 1] || { top: 80, left: 75 };
   },

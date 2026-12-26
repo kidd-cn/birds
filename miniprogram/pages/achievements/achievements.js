@@ -20,12 +20,18 @@ Page({
   loadAchievements() {
     const progress = schoolData.getProgress();
 
-    // 徽章映射
+    // 徽章映射：6 个研学章 + 4 个基础课程归档章
     const badgeMap = {
-      'equipment-master': { name: '装备达人', icon: '🔭', desc: '完成装备篇' },
-      'safety-master': { name: '安全卫士', icon: '🛡️', desc: '完成安全篇' },
-      'behavior-master': { name: '观鸟使者', icon: '🍃', desc: '完成行为篇' },
-      'advanced-master': { name: '进阶专家', icon: '✈️', desc: '完成进阶篇' }
+      'prep-master': { name: '行前准备达人', icon: '🎒', desc: '完成行前准备' },
+      'hab-wetland-master': { name: '湿地海岸使者', icon: '🌊', desc: '完成湿地海岸研学' },
+      'hab-mangrove-master': { name: '红树林卫士', icon: '🍃', desc: '完成红树林研学' },
+      'hab-reservoir-master': { name: '水库湖泊观察员', icon: '💧', desc: '完成水库湖泊研学' },
+      'hab-forest-master': { name: '山林观鸟人', icon: '⛰️', desc: '完成山地林区研学' },
+      'hab-park-master': { name: '公园观鸟人', icon: '🏞️', desc: '完成城市公园绿地研学' },
+      'equipment-master': { name: '装备达人', icon: '🔭', desc: '基础课程·装备篇（已归档）' },
+      'safety-master': { name: '安全卫士', icon: '🛡️', desc: '基础课程·安全篇（已归档）' },
+      'behavior-master': { name: '观鸟使者', icon: '🍃', desc: '基础课程·行为篇（已归档）' },
+      'advanced-master': { name: '进阶专家', icon: '✈️', desc: '基础课程·进阶篇（已归档）' }
     };
 
     const badges = progress.badges.map(bid => badgeMap[bid] || { name: bid, icon: '🏅', desc: '' });

@@ -20,7 +20,7 @@
   </view>
 
   <view class="reward-section">
-    <text class="reward-title">🎁 主题奖励</text>
-    <text class="reward-desc">完成全部关卡解锁 "{{topic.name}}达人" 徽章</text>
+    <text class="reward-title">🎁 章节奖励</text>
+    <text class="reward-desc">完成全部关卡解锁 "{{topic.badge.name}}" 徽章</text>
   </view>
 </view>

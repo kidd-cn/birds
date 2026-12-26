@@ -84,10 +84,22 @@
         <view class="badge-content">
           <text class="badge-icon">🏅</text>
           <view class="badge-info">
-            <text class="badge-title">主题徽章解锁！</text>
-            <text class="badge-desc">{{topic.name}}达人</text>
+            <text class="badge-title">章节徽章解锁！</text>
+            <text class="badge-desc">{{topic.badge.name}}</text>
           </view>
         </view>
+      </view>
+
+      <!-- 联动跳转：看真鸟 / 看观鸟点（prep 关两者皆无，整块隐藏） -->
+      <view class="jump-section" wx:if="{{jumpBird || anchorSpot}}">
+        <button class="action-btn secondary" wx:if="{{jumpBird}}" bindtap="goToEncyclopedia">
+          <text class="btn-icon">🔍</text>
+          <text>去图鉴看{{jumpBird}}</text>
+        </button>
+        <button class="action-btn secondary" wx:if="{{anchorSpot}}" bindtap="goToSpot">
+          <text class="btn-icon">📍</text>
+          <text>去地图看{{anchorSpot}}</text>
+        </button>
       </view>
 
       <!-- 操作按钮 -->

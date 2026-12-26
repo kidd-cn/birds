@@ -4,15 +4,15 @@
   </view>
   <view class="header">
     <text class="title">观鸟学堂</text>
-    <text class="subtitle">与自然相处的正确价值观</text>
+    <text class="subtitle">深圳观鸟研学——认识身边的鸟与观鸟点</text>
     <view class="progress-badge">
-      <text class="progress-text">{{totalCompleted}}/{{totalTopics}} 主题已完成</text>
+      <text class="progress-text">{{rank.icon}} {{rank.title}} · {{totalCompleted}}/{{totalTopics}} 关已完成</text>
     </view>
   </view>
 
   <progress-map topics="{{topics}}" bind:topicTap="onTopicTap" />
 
   <view class="tip-section">
-    <text class="tip-text">💡 完成全部 12 关可解锁「观鸟大师」称号</text>
+    <text class="tip-text">💡 完成全部 13 关可解锁「观鸟大师」称号</text>
   </view>
 </view>

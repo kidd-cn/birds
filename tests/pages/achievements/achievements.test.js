@@ -41,9 +41,9 @@ it('首次进入不发称号奖励', () => {
   expect(ps.getTotalEarned()).toBe(0);
 });
 
-it('completedLevels 达 4 时升至学者并发 50 分，再次 onShow 不重复', () => {
+it('completedLevels 达 5 时升至学者并发 50 分，再次 onShow 不重复（v2 刻度）', () => {
   const schoolData = loadModule('miniprogram/utils/school-data');
-  ['eq-1', 'eq-2', 'eq-3', 'sf-1'].forEach(id => schoolData.completeLevel(id, 3));
+  ['prep-1', 'prep-2', 'prep-3', 'hab-wetland-1', 'hab-wetland-2'].forEach(id => schoolData.completeLevel(id, 3));
   const before = ps.getTotalEarned();
   page.onShow();
   expect(page.data.titles[0]).toBe('观鸟学者');
@@ -113,4 +113,15 @@ it('口径分离：学堂答对数与积分分开展示', () => {
   expect(wxml).toContain('schoolCorrectTotal');
   expect(wxml).not.toContain('createCanvasContext');
   expect(wxml).toContain('type="2d"');
+});
+
+it('badgeMap：新章徽章与归档旧徽章都渲染（终审口径）', () => {
+  wx.setStorageSync('birding-school-progress', {
+    version: 2, unlockedLevels: [], completedLevels: [], scores: {},
+    badges: ['prep-master', 'equipment-master'], archived: {}
+  });
+  page.onShow();
+  const names = page.data.badges.map(b => b.name);
+  expect(names).toContain('行前准备达人');
+  expect(names).toContain('装备达人'); // 旧徽章归档渲染
 });

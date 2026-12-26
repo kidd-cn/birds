@@ -9,7 +9,9 @@ Page({
     answers: [],
     completed: false,
     correctCount: 0,
-    showBadge: false
+    showBadge: false,
+    jumpBird: '',
+    anchorSpot: ''
   },
 
   onLoad(options) {
@@ -102,12 +104,33 @@ Page({
     const allCompleted = topicLevels.every(l => progress.completedLevels.includes(l.id));
     const showBadge = allCompleted;
 
+    // 完成页联动：本章 roster 首鸟 → 去图鉴；锚定点 → 去地图（prep 关两者皆无）
+    const chapter = schoolData.getTopicById(this.data.level.topicId);
+    const chapterBirds = [...new Set((chapter ? chapter.levels : [])
+      .flatMap(id => schoolData.getQuestionsByLevelId(id).map(q => q.bird).filter(Boolean)))];
+
     this.setData({
       completed: true,
       correctCount,
       showBadge,
       totalScore: progress.totalScore,
-      accuracy: questions.length > 0 ? Math.round(correctCount / questions.length * 100) : 0
+      accuracy: questions.length > 0 ? Math.round(correctCount / questions.length * 100) : 0,
+      jumpBird: chapterBirds[0] || '',
+      anchorSpot: this.data.level.anchorSpot || ''
+    });
+  },
+
+  // 图鉴是 tab 页：switchTab 不带参数，鸟种经一次性 storage 契约交接（图鉴 onShow 消费）
+  goToEncyclopedia() {
+    if (!this.data.jumpBird) return;
+    wx.setStorageSync('pendingEncyclopediaSpecies', this.data.jumpBird);
+    wx.switchTab({ url: '/pages/bird-encyclopedia/bird-encyclopedia' });
+  },
+
+  goToSpot() {
+    if (!this.data.anchorSpot) return;
+    wx.navigateTo({
+      url: '/pages/birding-spots/birding-spots?spot=' + encodeURIComponent(this.data.anchorSpot)
     });
   },
 

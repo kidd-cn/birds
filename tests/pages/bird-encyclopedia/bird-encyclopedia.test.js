@@ -276,3 +276,12 @@ it('终审:tab 标题与导航绿对齐(图鉴 #1e6b45,与我的页一致)', () 
   expect(json.navigationBarTitleText).toBe('图鉴');
   expect(json.navigationBarBackgroundColor).toBe('#1e6b45');
 });
+
+it('onShow 消费 pendingEncyclopediaSpecies：弹该种详情并移除键（学堂完成页一次性交接）', () => {
+  wx.setStorageSync('pendingEncyclopediaSpecies', '黑脸琵鹭');
+  page.onShow();
+  expect(page.data.showDetail).toBe(true);
+  const name = page.data.currentBird.species || page.data.currentBird.name;
+  expect(name).toBe('黑脸琵鹭');
+  expect(wx.getStorageSync('pendingEncyclopediaSpecies')).toBeFalsy(); // 一次性消费
+});

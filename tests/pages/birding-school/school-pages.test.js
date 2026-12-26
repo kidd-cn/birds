@@ -1,12 +1,28 @@
 const fs = require('fs'), path = require('path');
 const { installWxMock, capturePage, createPageInstance } = require('../../helpers/wx-mock');
-let wx, levelPage, homePage;
+let wx, levelPage, homePage, topicPage;
+const REPO = path.resolve(__dirname, '../../..');
+const readWxml = (p) => fs.readFileSync(path.resolve(REPO, 'miniprogram/pages/birding-school', p), 'utf8');
 beforeEach(() => {
   jest.useFakeTimers(); wx = installWxMock();
   levelPage = createPageInstance(capturePage('miniprogram/pages/birding-school/level-detail/level-detail'));
   homePage = createPageInstance(capturePage('miniprogram/pages/birding-school/school-home/school-home'));
+  topicPage = createPageInstance(capturePage('miniprogram/pages/birding-school/topic-detail/topic-detail'));
 });
 afterEach(() => jest.useRealTimers());
+
+// 逐题作答并推进（choice 传正确项 id，sort 传正确序，fill 传正确答案）
+const answerThrough = (page) => {
+  const qs = page.data.questions;
+  qs.forEach((q, i) => {
+    let answer;
+    if (q.type === 'choice') answer = q.options.find(o => o.isCorrect).id;
+    else if (q.type === 'sort') answer = q.correctOrder;
+    else answer = q.correctAnswer;
+    page.onQuestionAnswer({ detail: { answer } });
+    jest.advanceTimersByTime(800);
+  });
+};
 
 it('无效 levelId 时提示并返回，不抛错', () => {
   expect(() => levelPage.onLoad({ levelId: 'no-such-level' })).not.toThrow();
@@ -15,7 +31,7 @@ it('无效 levelId 时提示并返回，不抛错', () => {
 });
 
 it('800ms 切题延迟内重复收到 answer 事件只推进一题；onUnload 清理定时器', () => {
-  levelPage.onLoad({ levelId: 'eq-1' });
+  levelPage.onLoad({ levelId: 'prep-1' });
   levelPage.onQuestionAnswer({ detail: { answer: 'A' } });
   levelPage.onQuestionAnswer({ detail: { answer: 'B' } });
   jest.advanceTimersByTime(800);
@@ -28,18 +44,57 @@ it('800ms 切题延迟内重复收到 answer 事件只推进一题；onUnload �
 });
 
 it('level-detail 定义 onImageError，题图加载失败时隐藏该图而不是换成鸟类照片', () => {
-  levelPage.onLoad({ levelId: 'eq-1' });
+  levelPage.onLoad({ levelId: 'prep-1' });
   levelPage.setData({ 'questions[0].image': '/images/broken.jpg' });
   expect(typeof levelPage.onImageError).toBe('function');
   levelPage.onImageError();
   expect(levelPage.data.questions[0].image).toBeNull();
 });
 
-it('school-home：只在 onShow 加载，不与 onLoad 重复；提示文案为「观鸟大师」', () => {
+it('school-home：6 章卡片、称号展示与 13 关文案', () => {
   const spy = jest.spyOn(homePage, 'loadTopics');
   homePage.onLoad(); homePage.onShow();
   expect(spy).toHaveBeenCalledTimes(1);
-  const wxml = fs.readFileSync(path.resolve(__dirname, '../../../miniprogram/pages/birding-school/school-home/school-home.wxml'), 'utf8');
-  expect(wxml).toContain('完成全部 12 关可解锁「观鸟大师」称号');
-  expect(wxml).not.toContain('观鸟学者');
+  expect(homePage.data.topics).toHaveLength(6);
+  expect(homePage.data.rank.title).toBe('观鸟学徒');
+  const positions = homePage.data.topics.map(t => `${t.position.top},${t.position.left}`);
+  expect(new Set(positions).size).toBe(6); // 6 个位置互不重叠
+  const wxml = readWxml('school-home/school-home.wxml');
+  expect(wxml).toContain('完成全部 13 关可解锁「观鸟大师」称号');
+  expect(wxml).toContain('{{rank.icon}}');
+  expect(wxml).toContain('{{rank.title}}');
+});
+
+it('生境关完成页：anchorSpot 与 jumpBird 就位，跳转拼 URL 参数', () => {
+  levelPage.onLoad({ levelId: 'hab-wetland-1' });
+  answerThrough(levelPage);
+  expect(levelPage.data.completed).toBe(true);
+  expect(levelPage.data.anchorSpot).toBe('深圳湾公园');
+  expect(levelPage.data.jumpBird).toBe('黑脸琵鹭');
+  levelPage.goToSpot();
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: expect.stringContaining('/pages/birding-spots/birding-spots?spot=') });
+  expect(wx.navigateTo).toHaveBeenCalledWith({ url: expect.stringContaining(encodeURIComponent('深圳湾公园')) });
+  levelPage.goToEncyclopedia();
+  // 图鉴是 tab 页：switchTab 不带参数，走一次性 storage 契约（pendingEncyclopediaSpecies）
+  expect(wx.switchTab).toHaveBeenCalledWith({ url: '/pages/bird-encyclopedia/bird-encyclopedia' });
+  expect(wx.getStorageSync('pendingEncyclopediaSpecies')).toBe('黑脸琵鹭');
+});
+
+it('prep 关完成：anchorSpot 为空，wxml 门控 spot 入口（Review Focus 5）', () => {
+  levelPage.onLoad({ levelId: 'prep-1' });
+  answerThrough(levelPage);
+  expect(levelPage.data.completed).toBe(true);
+  expect(levelPage.data.anchorSpot).toBe('');
+  expect(levelPage.data.jumpBird).toBe(''); // prep 无 roster 鸟
+  const wxml = readWxml('level-detail/level-detail.wxml');
+  expect(wxml).toContain('wx:if="{{anchorSpot}}"');
+  expect(wxml).toContain('wx:if="{{jumpBird}}"');
+});
+
+it('topic-detail：章徽章文案使用章 badge.name', () => {
+  topicPage.onLoad({ topicId: 'hab-wetland' });
+  expect(topicPage.data.topic.badge.name).toBe('湿地海岸使者');
+  const wxml = readWxml('topic-detail/topic-detail.wxml');
+  expect(wxml).toContain('{{topic.badge.name}}');
+  expect(wxml).not.toContain('达人" 徽章');
 });
