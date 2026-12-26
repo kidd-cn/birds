@@ -2250,7 +2250,7 @@ const LEVELS = [
             "bird": "小䴙䴘",
             "source": "image-feature",
             "text": "图中水鸟体形圆胖、尾短不显，善于潜水，俗称\"水葫芦\"——它是谁？",
-            image: BIRD_IMAGE_MAP['小䴙䴘'],
+            "image": "https://bkimg.cdn.bcebos.com/pic/5d6034a85edf8db1cb13cb110a79ca54564e9258de36?x-bce-process=image/format,f_auto/resize,w_480",
             "options": [
                   {
                         "id": "A",
@@ -2275,7 +2275,7 @@ const LEVELS = [
             ],
             "explanation": "小䴙䴘是水库湖泊常见的小型游禽，受惊时会瞬间潜水消失，俗称\"水葫芦\"。"
       },
-            {
+      {
             "id": "hab-reservoir-1-q2",
             "type": "choice",
             "bird": "夜鹭",
@@ -2306,7 +2306,7 @@ const LEVELS = [
             ],
             "explanation": "夜鹭白天隐蔽休息，晨昏和夜间才出来觅食，\"夜\"字正是它作息的写照。"
       },
-            {
+      {
             "id": "hab-reservoir-1-q3",
             "type": "choice",
             "bird": "白胸翡翠",
@@ -2336,6 +2336,264 @@ const LEVELS = [
                   }
             ],
             "explanation": "白胸翡翠别名\"白喉翠鸟\"，胸部纯白，是深圳水域色彩最艳的翡翠之一。"
+      },
+      {
+            "id": "hab-reservoir-1-q4",
+            "type": "choice",
+            "bird": "夜鹭",
+            "source": "spot-special",
+            "text": "夜鹭白天通常在哪里休息？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "隐蔽在林间休息，晨昏和夜间才出来觅食",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "一直在水面游动",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "站在最显眼的枝头",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "钻进水里睡觉",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "夜鹭白天隐蔽在林间休息，晨昏和夜间才外出觅食——所以白天见到它多半在打盹。"
+      },
+      {
+            "id": "hab-reservoir-1-q5",
+            "type": "choice",
+            "bird": "苍鹭",
+            "source": "spot-special",
+            "text": "苍鹭还有什么别名？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "老等、青庄",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "水鸽子",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "高髻冠",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "红腿娘子",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "苍鹭别名\"老等\"——常静立水边一动不动等鱼游近，\"等\"功了得。"
+      },
+      {
+            "id": "hab-reservoir-1-q6",
+            "type": "choice",
+            "bird": "大白鹭",
+            "source": "spot-special",
+            "text": "大白鹭还有什么别名？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "白庄、公子、白洼",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "黑面鹭",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "水骆驼",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "燕尾太阳鸟",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "大白鹭别名白庄、公子、白洼——通体乳白、体态优雅的大中型涉禽。"
+      },
+      {
+            "id": "hab-reservoir-1-q7",
+            "type": "choice",
+            "bird": "白胸翡翠",
+            "source": "image-feature",
+            "text": "图中翠鸟胸部纯白、背体蓝色艳丽——它是谁？",
+            image: BIRD_IMAGE_MAP['白胸翡翠'],
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "白胸翡翠",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "普通翠鸟",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "蓝翡翠",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "暗绿绣眼鸟",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "白胸翡翠别名白喉翠鸟，颏喉和胸部纯白，与普通翠鸟的小蓝身明显不同。"
+      },
+      {
+            "id": "hab-reservoir-1-q8",
+            "type": "choice",
+            "bird": "蓝翡翠",
+            "source": "spot-special",
+            "text": "蓝翡翠主要以什么为食？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "小鱼、虾、蟹、水生昆虫，也食小型蛙类和蜥蜴",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "谷物种子",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "花蜜",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "水草",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "蓝翡翠是肉食性翠鸟，主食小鱼虾蟹，也捕食小型蛙类和蜥蜴。"
+      },
+      {
+            "id": "hab-reservoir-1-q9",
+            "type": "choice",
+            "bird": "凤头䴙䴘",
+            "source": "spot-special",
+            "text": "凤头䴙䴘常出现在哪种水域？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "湖泊、水塘、沼泽和河口等开阔水面",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "高山雪线附近",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "茂密阔叶林深处",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "城市高楼之间",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "凤头䴙䴘成对或集成小群活动于开阔水面又长有芦苇水草的湖泊中，极善水性。"
+      },
+      {
+            "id": "hab-reservoir-1-q10",
+            "type": "fill",
+            "bird": "小白鹭",
+            "source": "spot-special",
+            "text": "填空：小白鹭繁殖期每次产卵___枚",
+            "image": null,
+            "correctAnswer": "3-5",
+            "explanation": "小白鹭繁殖期集中在3-7月，每次产卵3-5枚，由雌雄轮流孵卵约23天。"
+      },
+      {
+            "id": "hab-reservoir-1-q11",
+            "type": "choice",
+            "bird": "白胸苦恶鸟",
+            "source": "spot-special",
+            "text": "白胸苦恶鸟主要以什么为食？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "农业害虫",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "花蜜",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "谷物种子",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "小型鼠类",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "白胸苦恶鸟主要以农业害虫为食，是对农作物友好的益鸟。"
+      },
+      {
+            "id": "hab-reservoir-1-q12",
+            "type": "choice",
+            "bird": null,
+            "source": "spot-special",
+            "text": "西丽湖观鸟什么时间水鸟较活跃？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "清晨和冬季；迁徙季可留意林缘过境鸟",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "正午暴晒时",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "深夜",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "刮台风时",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "西丽湖贴士：清晨和冬季水鸟活动较活跃，迁徙季可留意林缘过境鸟。"
       }
     ]
   },
@@ -2372,7 +2630,7 @@ const LEVELS = [
             ],
             "explanation": "夜鹭窝卵数3-8枚，常在近水的树上集群营巢，形成\"鹭巢林\"。"
       },
-            {
+      {
             "id": "hab-reservoir-2-q2",
             "type": "choice",
             "bird": "夜鹭",
@@ -2403,7 +2661,7 @@ const LEVELS = [
             ],
             "explanation": "西丽湖是水源保护区：观鸟请在开放碧道进行，不进入保护区和管理设施。"
       },
-            {
+      {
             "id": "hab-reservoir-2-q3",
             "type": "fill",
             "bird": "白胸翡翠",
@@ -2415,6 +2673,243 @@ const LEVELS = [
             ],
             "explanation": "白胸翡翠别名\"白喉翠鸟\"，颏喉和胸部的纯白色是它的标志。",
             "image": null
+      },
+      {
+            "id": "hab-reservoir-2-q4",
+            "type": "fill",
+            "bird": "苍鹭",
+            "source": "spot-special",
+            "text": "填空：苍鹭的窝卵数为___枚，卵呈蓝绿色",
+            "image": null,
+            "correctAnswer": "3-6",
+            "explanation": "苍鹭窝卵数3-6枚，卵蓝绿色，孵化期约25天。"
+      },
+      {
+            "id": "hab-reservoir-2-q5",
+            "type": "fill",
+            "bird": "大白鹭",
+            "source": "spot-special",
+            "text": "填空：大白鹭的窝卵数为___枚",
+            "image": null,
+            "correctAnswer": "3-4",
+            "explanation": "大白鹭窝卵数3-4枚，雌雄亲鸟共同孵卵育雏。"
+      },
+      {
+            "id": "hab-reservoir-2-q6",
+            "type": "choice",
+            "bird": "苍鹭",
+            "source": "image-feature",
+            "text": "图中大型涉禽灰身白腹、头顶两侧有黑色辫状羽冠——它是谁？",
+            image: BIRD_IMAGE_MAP['苍鹭'],
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "苍鹭",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "大白鹭",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "夜鹭",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "池鹭",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "苍鹭过眼纹黑色、黑色羽冠如辫子，是\"守株待兔\"式捕鱼的高手。"
+      },
+      {
+            "id": "hab-reservoir-2-q7",
+            "type": "choice",
+            "bird": "小白鹭",
+            "source": "image-feature",
+            "text": "图中白鹭体羽全白、腿黑色、趾黄绿色——它是谁？",
+            image: BIRD_IMAGE_MAP['小白鹭'],
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "小白鹭",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "大白鹭",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "夜鹭",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "苍鹭",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "小白鹭通体乳白、黑嘴黑腿黄脚趾，繁殖期还有两条辫状饰羽。"
+      },
+      {
+            "id": "hab-reservoir-2-q8",
+            "type": "choice",
+            "bird": "小䴙䴘",
+            "source": "spot-special",
+            "text": "小䴙䴘的巢有什么特别之处？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "建造浮巢，材料是水生植物的叶子，能随水位涨落漂起",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "在悬崖峭壁筑巢",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "占用其他鸟的旧巢",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "在沙地上挖浅坑",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "小䴙䴘建造浮巢，材料是水生植物的叶子，能随水位上涨漂起，帮助卵孵化。"
+      },
+      {
+            "id": "hab-reservoir-2-q9",
+            "type": "choice",
+            "bird": "白胸苦恶鸟",
+            "source": "spot-special",
+            "text": "白胸苦恶鸟主要以什么为食？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "农业害虫",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "花蜜",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "谷物种子",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "小型鼠类",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "白胸苦恶鸟主要以农业害虫为食，是湿地里的\"除虫小帮手\"。"
+      },
+      {
+            "id": "hab-reservoir-2-q10",
+            "type": "choice",
+            "bird": null,
+            "source": "spot-special",
+            "text": "在铁岗水库观鸟，正确的做法是？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "只在开放公共区域观鸟，严禁进入水库管理区、下水或投喂",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "进入管理区近距离观察",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "下水游泳接近水鸟",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "投喂吸引水鸟",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "铁岗水库贴士：只在开放公共区域观鸟，严禁进入水库管理区、下水或投喂。"
+      },
+      {
+            "id": "hab-reservoir-2-q11",
+            "type": "choice",
+            "bird": null,
+            "source": "spot-special",
+            "text": "在九围湿地公园观鸟的正确方式是？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "沿开放栈道观鸟，勿下水、垂钓或进入水源保护区",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "下水接近水鸟",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "夜间垂钓观鸟",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "进入水源保护区",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "九围湿地贴士：沿开放栈道观鸟，勿下水、垂钓或进入水源保护区域。"
+      },
+      {
+            "id": "hab-reservoir-2-q12",
+            "type": "choice",
+            "bird": null,
+            "source": "spot-special",
+            "text": "在东湖公园观鸟，贴士建议怎么做？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "沿湖边绿道行走观察，注意湖区蚊虫防护",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "翻越围栏到湖心",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "投喂聚集鸟群",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "夜间探湖",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "东湖贴士：建议沿湖边绿道行走观察，湖区蚊虫较多，注意做好防护措施。"
       }
     ]
   },
@@ -2426,7 +2921,7 @@ const LEVELS = [
             "bird": "叉尾太阳鸟",
             "source": "image-feature",
             "text": "图中雄鸟喉胸绛红、中央尾羽针状延长如燕尾，它是谁？",
-            image: BIRD_IMAGE_MAP['叉尾太阳鸟'],
+            "image": "https://bkimg.cdn.bcebos.com/pic/5366d0160924ab188ffb15e033fae6cd7a890b73?x-bce-process=image/format,f_auto/resize,w_480",
             "options": [
                   {
                         "id": "A",
@@ -2451,7 +2946,7 @@ const LEVELS = [
             ],
             "explanation": "叉尾太阳鸟是深圳最小的鸟之一，雄鸟喉胸绛红，中央尾羽延长似燕尾，故别名\"燕尾太阳鸟\"。"
       },
-            {
+      {
             "id": "hab-forest-1-q2",
             "type": "choice",
             "bird": "叉尾太阳鸟",
@@ -2482,7 +2977,7 @@ const LEVELS = [
             ],
             "explanation": "叉尾太阳鸟主食花蜜，常悬停在花前取食，被称为\"东方蜂鸟\"，兼食昆虫。"
       },
-            {
+      {
             "id": "hab-forest-1-q3",
             "type": "choice",
             "bird": "赤红山椒鸟",
@@ -2512,6 +3007,287 @@ const LEVELS = [
                   }
             ],
             "explanation": "赤红山椒鸟雄鸟腰和尾上覆羽赤红色，成群飞行时像树冠间撒落的红色\"山椒\"。"
+      },
+      {
+            "id": "hab-forest-1-q4",
+            "type": "choice",
+            "bird": "红耳鹎",
+            "source": "spot-special",
+            "text": "红耳鹎还有什么别名？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "高髻冠",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "长尾山鹊",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "绣眼",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "水骆驼",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "红耳鹎别名\"高髻冠\"——黑色冠羽高高耸起像发髻。"
+      },
+      {
+            "id": "hab-forest-1-q5",
+            "type": "choice",
+            "bird": "暗绿绣眼鸟",
+            "source": "spot-special",
+            "text": "暗绿绣眼鸟还有什么别名？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "绣眼",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "燕尾太阳鸟",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "高髻冠",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "黑面鹭",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "暗绿绣眼鸟别名\"绣眼\"——白色眼圈像绣了一圈线。"
+      },
+      {
+            "id": "hab-forest-1-q6",
+            "type": "choice",
+            "bird": "黑鸢",
+            "source": "spot-special",
+            "text": "黑鸢主要以什么为食？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "食性很广：小鸟、鼠类、蛙、鱼、昆虫甚至动物腐尸",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "只吃花蜜",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "只吃谷物",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "只吃水草",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "黑鸢是适应性极强的猛禽，食性极广，也常在城市上空盘旋觅食。"
+      },
+      {
+            "id": "hab-forest-1-q7",
+            "type": "fill",
+            "bird": "池鹭",
+            "source": "spot-special",
+            "text": "填空：池鹭主要以小鱼、蛙类和___为食",
+            "image": null,
+            "correctAnswer": "昆虫",
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "小鱼、蛙类和昆虫",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "花蜜",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "谷物草籽",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "松果",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "池鹭常在稻田、池塘边守候，主要以小鱼、蛙类和昆虫为食。"
+      },
+      {
+            "id": "hab-forest-1-q8",
+            "type": "choice",
+            "bird": "赤红山椒鸟",
+            "source": "image-feature",
+            "text": "图中雄鸟腰羽赤红、成小群在树冠活动——它是谁？",
+            image: BIRD_IMAGE_MAP['赤红山椒鸟'],
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "赤红山椒鸟",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "朱背啄花鸟",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "红耳鹎",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "叉尾太阳鸟",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "赤红山椒鸟雄鸟腰羽赤红色，成群翻飞时如树冠间跳动的\"红色山椒\"。"
+      },
+      {
+            "id": "hab-forest-1-q9",
+            "type": "choice",
+            "bird": "叉尾太阳鸟",
+            "source": "spot-special",
+            "text": "叉尾太阳鸟还有什么别名？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "燕尾太阳鸟",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "水葫芦",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "老等",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "黑面鹭",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "叉尾太阳鸟中央尾羽似燕尾，别名\"燕尾太阳鸟\"，也因吸食花蜜被称为\"东方蜂鸟\"。"
+      },
+      {
+            "id": "hab-forest-1-q10",
+            "type": "fill",
+            "bird": "红嘴蓝鹊",
+            "source": "spot-special",
+            "text": "填空：红嘴蓝鹊主要以___和植物果实与种子为食",
+            "image": null,
+            "correctAnswer": "昆虫",
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "昆虫和植物果实与种子",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "只吃小鱼",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "只吃花蜜",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "谷物和菜叶",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "红嘴蓝鹊食性较杂，主要以昆虫和植物果实与种子为食。"
+      },
+      {
+            "id": "hab-forest-1-q11",
+            "type": "choice",
+            "bird": "池鹭",
+            "source": "spot-special",
+            "text": "池鹭通常在哪里营巢？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "水域附近高大树木的树梢或竹林上",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "沙地浅坑",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "悬崖缝隙",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "屋檐下",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "池鹭营巢于水域附近高大树木的树梢或竹林上，常成群营巢。"
+      },
+      {
+            "id": "hab-forest-1-q12",
+            "type": "choice",
+            "bird": "黑鸢",
+            "source": "habitat",
+            "text": "黑鸢在深圳属于哪种居留型？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "留鸟",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "冬候鸟",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "夏候鸟",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "旅鸟",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "黑鸢是深圳的留鸟，一年四季都能在城市上空见到它盘旋的身影。"
       }
     ]
   },
@@ -2548,13 +3324,13 @@ const LEVELS = [
             ],
             "explanation": "红嘴蓝鹊别名\"长尾山鹊\"，尾羽极长，飞行姿态飘逸，鸦科中难得的艳色。"
       },
-            {
+      {
             "id": "hab-forest-2-q2",
             "type": "choice",
             "bird": "朱背啄花鸟",
             "source": "image-feature",
             "text": "图中雄鸟体型小巧，顶冠、背及腰呈猩红色——它是谁？",
-            image: BIRD_IMAGE_MAP['朱背啄花鸟'],
+            "image": "https://bkimg.cdn.bcebos.com/pic/060828381f30e924fd5860d941086e061c95f75e?x-bce-process=image/format,f_auto/resize,w_480",
             "options": [
                   {
                         "id": "A",
@@ -2579,7 +3355,7 @@ const LEVELS = [
             ],
             "explanation": "朱背啄花鸟体长仅9厘米左右，雄鸟背腰猩红色，常光顾寄生植物丰富的林园。"
       },
-            {
+      {
             "id": "hab-forest-2-q3",
             "type": "choice",
             "bird": "叉尾太阳鸟",
@@ -2609,6 +3385,222 @@ const LEVELS = [
                   }
             ],
             "explanation": "仙湖贴士：观察林鸟建议清晨前往，鸟鸣最活跃；山林蚊虫多，记得带驱蚊用品。"
+      },
+      {
+            "id": "hab-forest-2-q4",
+            "type": "fill",
+            "bird": "池鹭",
+            "source": "spot-special",
+            "text": "填空：池鹭的繁殖期为每年的___月（填数字区间如3-7）",
+            "image": null,
+            "correctAnswer": "3-7",
+            "explanation": "池鹭繁殖期为每年的3-7月，常成群营巢。"
+      },
+      {
+            "id": "hab-forest-2-q5",
+            "type": "choice",
+            "bird": "红耳鹎",
+            "source": "spot-special",
+            "text": "红耳鹎主要以什么为食？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "植物性食物",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "小型鱼类",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "螺类",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "鸟蛋",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "红耳鹎主要以植物性食物为食，也捕食昆虫。"
+      },
+      {
+            "id": "hab-forest-2-q6",
+            "type": "choice",
+            "bird": "叉尾太阳鸟",
+            "source": "spot-special",
+            "text": "叉尾太阳鸟喜欢在什么样的树上活动？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "开花或有寄生植物的乔木树冠上",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "光秃秃的枯树",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "电线杆上",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "建筑外墙",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "叉尾太阳鸟活跃于开花或有寄生植物的乔木树冠上，边活动边发出尖细叫声。"
+      },
+      {
+            "id": "hab-forest-2-q7",
+            "type": "choice",
+            "bird": "朱背啄花鸟",
+            "source": "spot-special",
+            "text": "朱背啄花鸟频频光顾哪类植物？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "寄生植物丰富的林园",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "水生浮萍",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "农田稻谷",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "裸露岩石",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "朱背啄花鸟性活跃，频频光顾次生林、林园及人工林中的寄生植物。"
+      },
+      {
+            "id": "hab-forest-2-q8",
+            "type": "choice",
+            "bird": "暗绿绣眼鸟",
+            "source": "spot-special",
+            "text": "暗绿绣眼鸟主要以什么为食？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "昆虫和植物果实与种子",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "小鱼",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "鼠类",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "鸟蛋",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "暗绿绣眼鸟以昆虫和植物果实与种子为食，常在树冠层小群穿梭。"
+      },
+      {
+            "id": "hab-forest-2-q9",
+            "type": "fill",
+            "bird": null,
+            "source": "spot-special",
+            "text": "填空：仙湖植物园秋季（9-11月）候鸟___过境",
+            "image": null,
+            "correctAnswer": "南迁",
+            "explanation": "仙湖贴士：春季3-5月候鸟迁徙经过，秋季9-11月候鸟南迁过境，全年留鸟可见。"
+      },
+      {
+            "id": "hab-forest-2-q10",
+            "type": "fill",
+            "bird": null,
+            "source": "spot-special",
+            "text": "填空：爬山观察林鸟时注意安全，穿___鞋",
+            "image": null,
+            "correctAnswer": "防滑",
+            "explanation": "仙湖贴士：爬山时注意安全，穿防滑鞋；山林蚊虫较多，建议携带驱蚊用品。"
+      },
+      {
+            "id": "hab-forest-2-q11",
+            "type": "choice",
+            "bird": "叉尾太阳鸟",
+            "source": "spot-special",
+            "text": "叉尾太阳鸟繁殖期有什么行为特点？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "善鸣唱，叫声尖细",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "完全静默无声",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "模仿猫叫",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "夜间鸣唱",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "叉尾太阳鸟常边活动边发出尖细叫声，繁殖期尤其善鸣唱。"
+      },
+      {
+            "id": "hab-forest-2-q12",
+            "type": "choice",
+            "bird": "黑鸢",
+            "source": "habitat",
+            "text": "黑鸢常出现在哪类环境？",
+            "image": null,
+            "options": [
+                  {
+                        "id": "A",
+                        "text": "山地林区、湿地海岸到城市上空都能见到",
+                        "isCorrect": true
+                  },
+                  {
+                        "id": "B",
+                        "text": "只在高雪山活动",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "C",
+                        "text": "只在地洞附近",
+                        "isCorrect": false
+                  },
+                  {
+                        "id": "D",
+                        "text": "只在内陆沙漠",
+                        "isCorrect": false
+                  }
+            ],
+            "explanation": "黑鸢生境适应力强，山地林区、湿地海岸到城市上空都有它盘旋的身影。"
       }
     ]
   },
@@ -3254,6 +4246,406 @@ const SPOT_QUESTIONS = {
           }
         ],
         "explanation": "保护区内严禁捕捉、干扰野生鸟类——观察和记录都请保持距离、安静进行。",
+        "__flavor": "L2"
+      }
+    ]
+  },
+  "hab-reservoir": {
+    "西丽湖": [
+      {
+        "id": "hab-reservoir-spot-xlh-1",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "西丽湖观鸟什么时间水鸟较活跃？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "清晨和冬季",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "正午暴晒时",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "深夜",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "刮台风时",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "西丽湖贴士：清晨和冬季水鸟活动较活跃；迁徙季可留意林缘过境鸟。",
+        "__flavor": "L1"
+      },
+      {
+        "id": "hab-reservoir-spot-xlh-2",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "在西丽湖观鸟，范围上应注意什么？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "仅在开放碧道观鸟",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "进入水源保护区",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "划船到湖心",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "随意穿越围栏",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "西丽湖贴士：仅在开放碧道观鸟，不进入水源保护区、管理设施或水面。",
+        "__flavor": "L2"
+      }
+    ],
+    "东湖公园": [
+      {
+        "id": "hab-reservoir-spot-dh-1",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "东湖公园观鸟的最佳时间是什么？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "冬季候鸟越冬期；清晨和傍晚为觅食高峰",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "正午",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "深夜",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "冬季夜间",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "东湖贴士：冬季（11月-次年3月）候鸟越冬期水鸟数量增加；清晨和傍晚为觅食活动高峰。",
+        "__flavor": "L1"
+      },
+      {
+        "id": "hab-reservoir-spot-dh-2",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "在东湖公园观鸟，贴士建议怎么做？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "沿湖边绿道行走，动静结合，注意蚊虫防护",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "翻越围栏下水",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "投喂聚集鸟群",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "夜间探湖",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "东湖贴士：建议沿湖边绿道行走；湖区蚊虫较多，注意防护；保持湖水清洁。",
+        "__flavor": "L2"
+      }
+    ],
+    "铁岗水库": [
+      {
+        "id": "hab-reservoir-spot-tg-1",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "铁岗水库观鸟什么时间合适？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "冬季水鸟较多；清晨适合观察岸边活动的鸟类",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "正午",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "深夜",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "雨季夜间",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "铁岗水库贴士：冬季水鸟较多；清晨适合观察岸边活动的鸟类。",
+        "__flavor": "L1"
+      },
+      {
+        "id": "hab-reservoir-spot-tg-2",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "在铁岗水库观鸟，正确的做法是？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "只在开放公共区域观鸟，严禁进入管理区、下水或投喂",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "进入管理区近距离观察",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "下水游泳接近水鸟",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "投喂吸引水鸟",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "铁岗水库贴士：只在开放公共区域观鸟，严禁进入水库管理区、下水或投喂。",
+        "__flavor": "L2"
+      }
+    ],
+    "九围湿地公园": [
+      {
+        "id": "hab-reservoir-spot-jw-1",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "九围湿地公园观鸟什么时间合适？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "秋冬季水鸟较多；清晨适合在观鸟屋静候",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "正午",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "深夜",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "暴雨天",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "九围湿地贴士：秋冬季水鸟较多；清晨适合在观鸟屋静候。",
+        "__flavor": "L1"
+      },
+      {
+        "id": "hab-reservoir-spot-jw-2",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "在九围湿地公园观鸟的正确方式是？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "沿开放栈道观鸟，勿下水、垂钓或进入水源保护区",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "下水接近水鸟",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "夜间垂钓观鸟",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "进入水源保护区",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "九围湿地贴士：沿开放栈道观鸟，勿下水、垂钓或进入水源保护区域。",
+        "__flavor": "L2"
+      }
+    ],
+    "石岩湿地公园": [
+      {
+        "id": "hab-reservoir-spot-sy-1",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "石岩湿地公园秋季可以留意什么？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "迁徙季的涉禽和林缘过境鸟",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "只有留鸟",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "只有猛禽",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "没有鸟类",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "石岩湿地贴士：秋冬季水鸟较多；迁徙季可留意涉禽和林缘过境鸟。",
+        "__flavor": "L1"
+      },
+      {
+        "id": "hab-reservoir-spot-sy-2",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "在石岩湿地公园观鸟的正确做法是？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "沿开放步道观察，不进入水源保护或生态保育区域；勿投喂",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "投喂吸引水鸟",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "进入生态保育区",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "驱赶水鸟起飞",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "石岩湿地贴士：沿开放步道观察，不进入水源保护或生态保育区域；勿投喂或惊扰鸟类。",
+        "__flavor": "L2"
+      }
+    ]
+  },
+  "hab-forest": {
+    "仙湖植物园": [
+      {
+        "id": "hab-forest-spot-xh-1",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "仙湖植物园春季可以看到什么候鸟现象？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "3-5月候鸟迁徙经过，林鸟繁殖期活跃",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "没有候鸟",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "只有冬候鸟",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "只有海洋鸟类",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "仙湖贴士：春季3-5月候鸟迁徙经过，林鸟繁殖期活跃；秋季9-11月候鸟南迁过境；全年留鸟可见。",
+        "__flavor": "L1"
+      },
+      {
+        "id": "hab-forest-spot-xh-2",
+        "type": "choice",
+        "bird": null,
+        "source": "spot-special",
+        "text": "仙湖植物园观察林鸟的贴士是什么？",
+        "image": null,
+        "options": [
+          {
+            "id": "A",
+            "text": "清晨前往，鸟鸣最活跃；注意防滑并携带驱蚊用品",
+            "isCorrect": true
+          },
+          {
+            "id": "B",
+            "text": "正午前往",
+            "isCorrect": false
+          },
+          {
+            "id": "C",
+            "text": "深夜前往",
+            "isCorrect": false
+          },
+          {
+            "id": "D",
+            "text": "雨天前往",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "仙湖贴士：观察林鸟建议清晨前往，鸟鸣最活跃；注意防滑并携带驱蚊用品。",
         "__flavor": "L2"
       }
     ]

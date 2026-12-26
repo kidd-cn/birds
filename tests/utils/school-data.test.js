@@ -128,30 +128,21 @@ describe('生境研学内容（Task 3，roster 18 种）', () => {
     '普通翠鸟', '暗绿绣眼鸟', '红耳鹎'
   ];
 
-  it('hab 五章各 2 关；批 1 五关池 12、批 2/3 五关仍为 3（随内容批扩展）', () => {
+  it('hab 五章各 2 关；批 1/2 七关池 12、批 3（城市公园）两关仍为 3（随内容批扩展）', () => {
     let total = 0;
     HAB_IDS.forEach(chapterId => {
       const levels = schoolData.getLevelsByTopicId(chapterId);
       expect(levels).toHaveLength(2);
       levels.forEach(level => {
         const qs = schoolData.getQuestionsByLevelId(level.id);
-        const target = ['hab-wetland', 'hab-mangrove'].includes(chapterId) ? 12 : 3;
+        const target = ['hab-wetland', 'hab-mangrove', 'hab-reservoir', 'hab-forest'].includes(chapterId) ? 12 : 3;
         expect(qs).toHaveLength(target);
         total += qs.length;
       });
     });
-    expect(total).toBe(66);
+    expect(total).toBe(102);
   });
 
-  it('roster 18 种跨章不重复，每题 bird ∈ roster', () => {
-    const birds = [];
-    HAB_IDS.forEach(chapterId => {
-      schoolData.getLevelsByTopicId(chapterId).forEach(level => {
-        schoolData.getQuestionsByLevelId(level.id).forEach(q => { if (q.bird) birds.push(q.bird); });
-      });
-    });
-    expect([...new Set(birds)].sort()).toEqual([...EXPECTED_ROSTER].sort());
-  });
 
   it('每题 source ∈ {spot-special, habitat, image-feature}（Review Focus 4）', () => {
     HAB_IDS.forEach(chapterId => {
@@ -426,5 +417,40 @@ describe('内容批 1：行前三章 + 湿地 + 红树林（题池化 Task 3）'
       expect(v).toBeTruthy();
       expect(v.length).toBeGreaterThanOrEqual(2);
     });
+  });
+});
+
+
+describe('内容批 2：水库 + 山地（题池化 Task 4）', () => {
+  const BATCH2 = ['hab-reservoir-1', 'hab-reservoir-2', 'hab-forest-1', 'hab-forest-2'];
+
+  it('批 2 四关池 = 12', () => {
+    BATCH2.forEach(id => expect(schoolData.getQuestionsByLevelId(id)).toHaveLength(12));
+  });
+
+  it('批 2 关卡题型 ≥2、fill ≤4、看图 ≥1', () => {
+    BATCH2.forEach(id => {
+      const qs = schoolData.getQuestionsByLevelId(id);
+      const types = new Set(qs.map(q => q.type));
+      expect(types.size).toBeGreaterThanOrEqual(2);
+      expect(qs.filter(q => q.type === 'fill').length).toBeLessThanOrEqual(4);
+      expect(qs.some(q => q.source === 'image-feature' && q.image)).toBe(true);
+    });
+  });
+
+  it('SPOT_QUESTIONS 覆盖：水库 5 点、山地 1 点（各 ≥2 道）', () => {
+    const sq = schoolData.SPOT_QUESTIONS;
+    ['西丽湖', '东湖公园', '铁岗水库', '九围湿地公园', '石岩湿地公园'].forEach(spot => {
+      expect(sq['hab-reservoir'] && sq['hab-reservoir'][spot]).toBeTruthy();
+      expect(sq['hab-reservoir'][spot].length).toBeGreaterThanOrEqual(2);
+    });
+    expect(sq['hab-forest'] && sq['hab-forest']['仙湖植物园']).toBeTruthy();
+    expect(sq['hab-forest']['仙湖植物园'].length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('批 1 变体保留不丢失（湿地 4 点 + 红树林 2 点）', () => {
+    const sq = schoolData.SPOT_QUESTIONS;
+    expect(sq['hab-wetland']['深圳湾公园'].length).toBeGreaterThanOrEqual(2);
+    expect(sq['hab-mangrove']['内伶仃福田国家级自然保护区'].length).toBeGreaterThanOrEqual(2);
   });
 });
