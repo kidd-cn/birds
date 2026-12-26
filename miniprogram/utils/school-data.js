@@ -102,7 +102,7 @@ const CHAPTERS = [
 
 const LEVELS = [
   {
-    id: 'prep-1', chapterId: 'prep', name: '观鸟装备', order: 1,
+    id: 'prep-1', topicId: 'prep', name: '观鸟装备', order: 1,
     questions: [
       {
         id: 'eq-1-q1', type: 'choice', text: '观鸟时，双筒望远镜放大倍率多少合适？', image: null,
@@ -133,7 +133,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 'prep-2', chapterId: 'prep', name: '户外与湿地安全', order: 2,
+    id: 'prep-2', topicId: 'prep', name: '户外与湿地安全', order: 2,
     questions: [
       {
         id: 'sf-1-q1', type: 'choice', text: '观鸟时，以下哪种做法不利于安全？', image: null,
@@ -164,7 +164,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 'prep-3', chapterId: 'prep', name: '文明观鸟与记录', order: 3,
+    id: 'prep-3', topicId: 'prep', name: '文明观鸟与记录', order: 3,
     questions: [
       {
         id: 'bh-1-q1', type: 'choice', text: '观鸟时，以下哪种行为是正确的？', image: null,
@@ -195,7 +195,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 'hab-wetland-1', chapterId: 'hab-wetland', name: '深圳湾·冬候鸟的餐桌', order: 1, anchorSpot: '深圳湾公园',
+    id: 'hab-wetland-1', topicId: 'hab-wetland', name: '深圳湾·冬候鸟的餐桌', order: 1, anchorSpot: '深圳湾公园',
     questions: [
       {
         id: 'hab-wetland-1-q1', type: 'choice', bird: '黑脸琵鹭', source: 'image-feature',
@@ -234,7 +234,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 'hab-wetland-2', chapterId: 'hab-wetland', name: '深圳湾·辨认水鸟', order: 2, anchorSpot: '深圳湾公园',
+    id: 'hab-wetland-2', topicId: 'hab-wetland', name: '深圳湾·辨认水鸟', order: 2, anchorSpot: '深圳湾公园',
     questions: [
       {
         id: 'hab-wetland-2-q1', type: 'choice', bird: '针尾鸭', source: 'image-feature',
@@ -270,7 +270,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 'hab-mangrove-1', chapterId: 'hab-mangrove', name: '福田红树林·保护区的明星', order: 1, anchorSpot: '福田红树林生态公园',
+    id: 'hab-mangrove-1', topicId: 'hab-mangrove', name: '福田红树林·保护区的明星', order: 1, anchorSpot: '福田红树林生态公园',
     questions: [
       {
         id: 'hab-mangrove-1-q1', type: 'choice', bird: '黄胸鹀', source: 'spot-special',
@@ -309,7 +309,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 'hab-mangrove-2', chapterId: 'hab-mangrove', name: '福田红树林·过客与留居', order: 2, anchorSpot: '福田红树林生态公园',
+    id: 'hab-mangrove-2', topicId: 'hab-mangrove', name: '福田红树林·过客与留居', order: 2, anchorSpot: '福田红树林生态公园',
     questions: [
       {
         id: 'hab-mangrove-2-q1', type: 'choice', bird: '弯嘴滨鹬', source: 'image-feature',
@@ -348,7 +348,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 'hab-reservoir-1', chapterId: 'hab-reservoir', name: '西丽湖·水面游泳好手', order: 1, anchorSpot: '西丽湖',
+    id: 'hab-reservoir-1', topicId: 'hab-reservoir', name: '西丽湖·水面游泳好手', order: 1, anchorSpot: '西丽湖',
     questions: [
       {
         id: 'hab-reservoir-1-q1', type: 'choice', bird: '小䴙䴘', source: 'image-feature',
@@ -387,7 +387,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 'hab-reservoir-2', chapterId: 'hab-reservoir', name: '西丽湖·岸边守望者', order: 2, anchorSpot: '西丽湖',
+    id: 'hab-reservoir-2', topicId: 'hab-reservoir', name: '西丽湖·岸边守望者', order: 2, anchorSpot: '西丽湖',
     questions: [
       {
         id: 'hab-reservoir-2-q1', type: 'choice', bird: '夜鹭', source: 'spot-special',
@@ -422,7 +422,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 'hab-forest-1', chapterId: 'hab-forest', name: '仙湖·林间枝头（上）', order: 1, anchorSpot: '仙湖植物园',
+    id: 'hab-forest-1', topicId: 'hab-forest', name: '仙湖·林间枝头（上）', order: 1, anchorSpot: '仙湖植物园',
     questions: [
       {
         id: 'hab-forest-1-q1', type: 'choice', bird: '叉尾太阳鸟', source: 'image-feature',
@@ -461,7 +461,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 'hab-forest-2', chapterId: 'hab-forest', name: '仙湖·林间枝头（下）', order: 2, anchorSpot: '仙湖植物园',
+    id: 'hab-forest-2', topicId: 'hab-forest', name: '仙湖·林间枝头（下）', order: 2, anchorSpot: '仙湖植物园',
     questions: [
       {
         id: 'hab-forest-2-q1', type: 'choice', bird: '红嘴蓝鹊', source: 'spot-special',
@@ -500,7 +500,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 'hab-park-1', chapterId: 'hab-park', name: '洪湖·荷塘边的邻居（上）', order: 1, anchorSpot: '洪湖公园',
+    id: 'hab-park-1', topicId: 'hab-park', name: '洪湖·荷塘边的邻居（上）', order: 1, anchorSpot: '洪湖公园',
     questions: [
       {
         id: 'hab-park-1-q1', type: 'choice', bird: '普通翠鸟', source: 'image-feature',
@@ -539,7 +539,7 @@ const LEVELS = [
     ]
   },
   {
-    id: 'hab-park-2', chapterId: 'hab-park', name: '洪湖·荷塘边的邻居（下）', order: 2, anchorSpot: '洪湖公园',
+    id: 'hab-park-2', topicId: 'hab-park', name: '洪湖·荷塘边的邻居（下）', order: 2, anchorSpot: '洪湖公园',
     questions: [
       {
         id: 'hab-park-2-q1', type: 'choice', bird: '红耳鹎', source: 'image-feature',
@@ -659,7 +659,7 @@ function migrateProgress(stored) {
 function getTopics() {
   const progress = getProgress();
   return CHAPTERS.map(chapter => {
-    const chapterLevels = LEVELS.filter(l => l.chapterId === chapter.id);
+    const chapterLevels = LEVELS.filter(l => l.topicId === chapter.id);
     const completedCount = chapterLevels.filter(l =>
       progress.completedLevels.includes(l.id)
     ).length;
@@ -687,7 +687,7 @@ function getTopicById(topicId) {
 function getLevelsByTopicId(topicId) {
   const progress = getProgress();
   return LEVELS
-    .filter(l => l.chapterId === topicId)
+    .filter(l => l.topicId === topicId)
     .map(level => ({
       ...level,
       isUnlocked: progress.unlockedLevels.includes(level.id),
@@ -717,7 +717,7 @@ function getQuestionsByLevelId(levelId) {
 
 function getNextLevel(topicId, currentOrder) {
   const chapterLevels = LEVELS
-    .filter(l => l.chapterId === topicId)
+    .filter(l => l.topicId === topicId)
     .sort((a, b) => a.order - b.order);
 
   const nextLevel = chapterLevels.find(l => l.order === currentOrder + 1);
@@ -786,14 +786,14 @@ function completeLevel(levelId, score) {
   let nextLevelId = null;
 
   if (level) {
-    const nextLevel = getNextLevel(level.chapterId, level.order);
+    const nextLevel = getNextLevel(level.topicId, level.order);
     if (nextLevel && !progress.unlockedLevels.includes(nextLevel.id)) {
       progress.unlockedLevels.push(nextLevel.id);
       nextLevelId = nextLevel.id;
     }
 
     if (!nextLevel) {
-      const currentChapter = CHAPTERS.find(t => t.id === level.chapterId);
+      const currentChapter = CHAPTERS.find(t => t.id === level.topicId);
       if (currentChapter) {
         const nextChapter = CHAPTERS.find(t => t.order === currentChapter.order + 1);
         if (nextChapter && !progress.unlockedLevels.includes(nextChapter.levels[0])) {
@@ -801,10 +801,10 @@ function completeLevel(levelId, score) {
           nextLevelId = nextChapter.levels[0];
         }
 
-        const chapterLevels = LEVELS.filter(l => l.chapterId === level.chapterId);
+        const chapterLevels = LEVELS.filter(l => l.topicId === level.topicId);
         const allChapterCompleted = chapterLevels.every(l => progress.completedLevels.includes(l.id));
         if (allChapterCompleted) {
-          const badgeKey = `${level.chapterId}-master`;
+          const badgeKey = `${level.topicId}-master`;
           if (!progress.badges) progress.badges = [];
           if (!progress.badges.includes(badgeKey)) {
             progress.badges.push(badgeKey);

@@ -28,7 +28,7 @@ describe('v2 结构', () => {
     expect(byId['hab-forest'].anchorSpot).toBe('仙湖植物园');
     expect(byId['hab-park'].anchorSpot).toBe('洪湖公园');
     schoolData.TOPICS.forEach(t => {
-      expect(t.levels).toHaveLength(schoolData.LEVELS.filter(l => l.chapterId === t.id).length);
+      expect(t.levels).toHaveLength(schoolData.LEVELS.filter(l => l.topicId === t.id).length);
     });
   });
 
