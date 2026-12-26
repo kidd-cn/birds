@@ -7,7 +7,8 @@ Page({
     totalCompleted: 0,
     totalTopics: 0,
     currentPoints: 0,
-    rank: { title: '观鸟学徒', level: 1, icon: '🎓' }
+    rank: { title: '观鸟学徒', level: 1, icon: '🎓' },
+    resumeLevel: null
   },
 
   onLoad() {
@@ -31,7 +32,23 @@ Page({
       totalCompleted: progress.completedLevels.length,
       totalTopics: schoolData.LEVELS.length,
       currentPoints: pointsSystem.getCurrentPoints(),
-      rank: schoolData.getRankTitle(progress.completedLevels.length)
+      rank: schoolData.getRankTitle(progress.completedLevels.length),
+      // 续关入口：有进度且未全完成时，一键直达首个未完成关（跳转图鉴/地图断栈后的一键回归）
+      resumeLevel: this.getResumeLevel(progress)
+    });
+  },
+
+  getResumeLevel(progress) {
+    const done = progress.completedLevels || [];
+    if (done.length === 0 || done.length >= schoolData.LEVELS.length) return null;
+    const firstIncomplete = schoolData.LEVELS.find(l => !done.includes(l.id));
+    return firstIncomplete ? { id: firstIncomplete.id, name: firstIncomplete.name } : null;
+  },
+
+  goResume() {
+    if (!this.data.resumeLevel) return;
+    wx.navigateTo({
+      url: `/pages/birding-school/level-detail/level-detail?levelId=${this.data.resumeLevel.id}`
     });
   },
 

@@ -10,6 +10,10 @@
     </view>
   </view>
 
+  <view class="resume-section" wx:if="{{resumeLevel}}">
+    <button class="resume-btn" bindtap="goResume">▶ 继续研学：{{resumeLevel.name}}</button>
+  </view>
+
   <progress-map topics="{{topics}}" bind:topicTap="onTopicTap" />
 
   <view class="tip-section">

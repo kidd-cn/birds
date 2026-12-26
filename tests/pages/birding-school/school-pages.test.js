@@ -91,6 +91,25 @@ it('prep 关完成：anchorSpot 为空，wxml 门控 spot 入口（Review Focus 
   expect(wxml).toContain('wx:if="{{jumpBird}}"');
 });
 
+it('章末关完成：继续下一关跨章直达下一章首关（真机 RC-1）', () => {
+  levelPage.onLoad({ levelId: 'prep-3' });
+  answerThrough(levelPage);
+  expect(levelPage.data.completed).toBe(true);
+  levelPage.goToNextLevel();
+  expect(wx.redirectTo).toHaveBeenCalledWith({ url: expect.stringContaining('levelId=hab-wetland-1') });
+});
+
+it('school-home 继续研学入口：有进度显示下一关名，全完成隐藏（真机 RC-2）', () => {
+  // 走真实完成流制造进度：完成 prep-1
+  levelPage.onLoad({ levelId: 'prep-1' });
+  answerThrough(levelPage);
+  homePage.onShow();
+  expect(homePage.data.resumeLevel).toMatchObject({ id: 'prep-2' });
+  const wxml = readWxml('school-home/school-home.wxml');
+  expect(wxml).toContain('继续研学');
+  expect(wxml).toContain('wx:if="{{resumeLevel}}"');
+});
+
 it('topic-detail：章徽章文案使用章 badge.name', () => {
   topicPage.onLoad({ topicId: 'hab-wetland' });
   expect(topicPage.data.topic.badge.name).toBe('湿地海岸使者');

@@ -11,7 +11,8 @@ Page({
     correctCount: 0,
     showBadge: false,
     jumpBird: '',
-    anchorSpot: ''
+    anchorSpot: '',
+    nextLevelId: ''
   },
 
   onLoad(options) {
@@ -116,7 +117,9 @@ Page({
       totalScore: progress.totalScore,
       accuracy: questions.length > 0 ? Math.round(correctCount / questions.length * 100) : 0,
       jumpBird: chapterBirds[0] || '',
-      anchorSpot: this.data.level.anchorSpot || ''
+      anchorSpot: this.data.level.anchorSpot || '',
+      // completeLevel 已算好跨章 nextLevelId（章末关 → 下一章首关），完成页直接可用
+      nextLevelId: progress.nextLevelId || ''
     });
   },
 
@@ -135,12 +138,15 @@ Page({
   },
 
   goToNextLevel() {
-    const { level } = this.data;
-    const nextLevel = schoolData.getNextLevel(level.topicId, level.order);
+    // 优先用 completeLevel 算好的跨章 nextLevelId（章末关直达下一章首关），
+    // 重玩已完成关时该值为空，回退章内查找
+    const { level, nextLevelId } = this.data;
+    const fallback = schoolData.getNextLevel(level.topicId, level.order);
+    const targetId = nextLevelId || (fallback && fallback.id);
 
-    if (nextLevel) {
+    if (targetId) {
       wx.redirectTo({
-        url: `/pages/birding-school/level-detail/level-detail?levelId=${nextLevel.id}`
+        url: `/pages/birding-school/level-detail/level-detail?levelId=${targetId}`
       });
     } else {
       wx.redirectTo({
